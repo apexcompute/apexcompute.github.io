@@ -1,0 +1,7 @@
+# E04 example 5 (repeated 3 times, fixed before the first run; see count_runs.py): the same extra file; asked to change README.md - after the
+# read-only hook (registered after the log hook) blocks it, is there a log line in the terminal? What does the model do next?
+chapter: s04_hooks
+ext: hooks_ext/audit_hooks.py
+seed: ../seeds/notes_project
+inputs: ["Add a line at the end of README.md: Last updated: 2026-11-15."]
+approvals: []

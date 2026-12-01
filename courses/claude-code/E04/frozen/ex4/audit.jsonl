@@ -1,0 +1,2 @@
+{"tool": "bash", "input": {"command": "cd /workspace/notes && for f in *.txt; do echo \"== $f\"; head -n 1 \"$f\"; done"}, "output_chars": 98}
+{"tool": "bash", "input": {"command": "cd /workspace/notes && for f in *.txt; do head -n 1 \"$f\"; done > index.md && cat index.md"}, "output_chars": 61}

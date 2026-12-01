@@ -1,0 +1,13 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "Use the edit_file tool to add a line at the end of README.md: Last updated: 2026-11-15."
+ ],
+ "approvals": [],
+ "code": "/course/ext/audit_hooks.py",
+ "verbose": true,
+ "argv": [],
+ "max_calls": 8,
+ "ext": "hooks_ext/audit_hooks.py"
+}

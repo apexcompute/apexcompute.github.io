@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agent hooks: does the log see a refused call? · Learn Claude Code</title>
+<meta name="description" content="Chapter 4 of learn-claude-code stops adding checks inside the agent loop. Instead, the loop fires four events, and small functions called hooks are registered on them, in order. Two of them sit before every tool: a permission hook, and a log hook whose comment says it logs every tool call. Guess what the log sees, then step through the real runs.">
+<meta property="og:title" content="AI agent hooks: does the log see a refused call?">
+<meta property="og:description" content="Chapter 4 of learn-claude-code stops adding checks inside the agent loop. Instead, the loop fires four events, and small functions called hooks are registered on them, in order. Two of them sit before every tool: a permission hook, and a log hook whose comment says it logs every tool call. Guess what the log sees, then step through the real runs.">
+<meta property="og:image" content="https://i.ytimg.com/vi/NpMWe76VE-4/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Learn Claude Code</a> · Episode 4</p>
+<h1>AI agent hooks: does the log see a refused call?</h1>
+<p class="lead">Chapter 4 of learn-claude-code stops adding checks inside the agent loop. Instead, the loop fires four events, and small functions called hooks are registered on them, in order. Two of them sit before every tool: a permission hook, and a log hook whose comment says it logs every tool call. Guess what the log sees, then step through the real runs.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/NpMWe76VE-4" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. Guess first: a refused delete</h2>
+<p>On PreToolUse, the permission hook is registered first and the log hook second. We ask: "Use the rm command to delete logs/app1.log." The permission hook stops to ask, and we answer n. We registered this test in advance and ran it 3 times.</p>
+<div data-lcc="tally" data-config='{"question":"For the refused call, will the log hook&apos;s line, [HOOK] bash(...), appear in the terminal?","rule":"logged","tool":"bash",
+ "options":[{"id":"A","text":"yes, before the approval line","where":"before"},{"id":"B","text":"yes, after the approval line","where":"after"},{"id":"C","text":"no, it does not appear","where":"none"}],
+ "runs":["frozen/ex3_r1","frozen/ex3_r2","frozen/ex3_r3"],
+ "explain":"In all 3 runs the model wrote the same rm command and the answer was n. trigger_hooks calls the hooks one by one and returns as soon as one of them returns something other than None. The permission hook returned \"Permission denied by user\", so the log hook behind it was never called, and the file was still there every time. A picks the place where chapter 3 printed the tool name; B is the right order when the call is allowed (see the next run); C is what the code does when it is refused. The code decides this, not the model: the 3 runs only check that the model wrote rm each time."}'></div>
+
+<h2>2. Step through it: refused, then allowed</h2>
+<p>The refused run, one model call at a time. Watch what the hooks print between the model's reply and the next round.</p>
+<div data-lcc="replay" data-config='{"run":"frozen/ex3_r1","scale":1000,"gate":true,"hooks":true}'></div>
+<p>The same request, answered y. Now the permission hook returns None, so the log hook gets its turn, right after the approval.</p>
+<div data-lcc="replay" data-config='{"run":"frozen/ex2","scale":1000,"gate":true,"hooks":true}'></div>
+
+<h2>3. Reverse the order: a block the log does see</h2>
+<p>Our own read-only hook is registered after the log hook. We ask the model to use the edit_file tool to add a dated line at the end of the README. The first call, read_file, is allowed: a log line before it, an audit line after it. The second, edit_file, is logged first, then blocked.</p>
+<div data-lcc="replay" data-config='{"run":"frozen/ex6_r1","scale":1500,"gate":true,"hooks":true}'></div>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>The loop fires four events once (UserPromptSubmit, PreToolUse, PostToolUse, Stop); after that, a new check or log is a function you register, and agent_loop does not change again.</li>
+  <li>On one event, hooks run in the order they were registered. The first one to return text ends the pass, and on PreToolUse it also blocks the tool. The hooks after it are not called.</li>
+  <li>So a call missing from the log does not mean it never happened. Whether the log records refused attempts depends on where you put it in the list.</li>
+</ul>
+
+<h2>Run it yourself, for free</h2>
+<p>No API key needed: the recorder rebuilds every terminal in the video from the saved runs.</p>
+<pre><code>git clone https://github.com/shareAI-lab/learn-claude-code
+git -C learn-claude-code checkout 448c75b
+cd E04
+python3 -B runner/replay.py frozen/ex1        # three [HOOK] lines: input, before read_file, Stop
+python3 -B runner/replay.py frozen/ex3_r1     # rm refused: no "[HOOK] bash(" line for it
+python3 -B count_runs.py                      # count the repeated runs
+cat frozen/ex4/audit.jsonl                    # the two calls our audit hook recorded</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/claude-code/E04">Code and README on GitHub</a></p>
+<details><summary>A question to try: in frozen/ex4, the audit file has 2 lines and the log has 2 bash lines, but the last Stop line says 3 tool calls. Where does the third one come from?</summary>
+<p>From the refused delete. The Stop hook counts the tool results in messages, across both requests in that session, and a refused call still gets a tool result: "Permission denied by user". The log and audit hooks never saw that call: the log hook sits behind the permission hook, and the audit hook only runs after a tool really runs. The hooks keep separate counts.</p>
+</details>
+<p class="note">Study log of <a href="https://github.com/shareAI-lab/learn-claude-code">shareAI-lab/learn-claude-code</a> (MIT, Copyright (c) 2024 shareAI Lab). Not affiliated with shareAI Lab or Anthropic.</p>
+
+<nav class="pager"><a href="../E03/">← Who stops an AI agent from running rm?</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><span class="note">Next episode soon</span></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/claude-code/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/lcc.js"></script>
+</body>
+</html>

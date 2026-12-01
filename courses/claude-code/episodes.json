@@ -13,5 +13,10 @@
   "title": "Who stops an AI agent from running rm?",
   "lead": "The model writes a command and the program runs it. Chapter 3 of learn-claude-code puts gates in between: a deny list that blocks without asking, and a check that stops and asks you first. Step through real runs and see each gate at work.",
   "video": "https://youtu.be/gJomDEOjmnE"
+ },
+ "E04": {
+  "title": "AI agent hooks: does the log see a refused call?",
+  "lead": "Chapter 4 of learn-claude-code stops adding checks inside the agent loop. Instead, the loop fires four events, and small functions called hooks are registered on them, in order. Two of them sit before every tool: a permission hook, and a log hook whose comment says it logs every tool call. Guess what the log sees, then step through the real runs.",
+  "video": "https://youtu.be/NpMWe76VE-4"
  }
 }

@@ -1,0 +1,39 @@
+s04: Hooks - extension logic on hooks, loop stays clean
+Enter a question, press Enter to send. Type q to quit.
+
+[36ms04 >> [0mRead README.md and tell me what this folder is for.
+[90m[HOOK] UserPromptSubmit: working in /workspace[0m
+[1m=== verbose mode ===[0m
+[2mMODEL  = claude-sonnet-5-5 (effort = medium)[0m
+[2mSYSTEM = You are a coding agent at /workspace. Environment: Unix-like: the bash tool runs the system shell. Use tools to solve tasks. Act, don't explain.[0m
+[2mTOOLS  = ["bash", "read_file", "write_file", "edit_file", "glob"][0m
+
+[35m──────────────── Round 1: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Read README.md and tell me what this folder is for."[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  tool_use: read_file({"path": "/workspace/README.md"})[0m
+[32m][0m
+[2m(input 791 tokens, output 54 tokens, 1.9 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[90m[HOOK] read_file(['/workspace/README.md'])[0m
+[35m──────────────── Round 2: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Read README.md and tell me what this folder is for."[0m
+[2m  [1] assistant/tool_use: read_file({"path": "/workspace/README.md"})[0m
+[2m  [2] user/tool_result: "# Little notes\n\nA few everyday notes, kept here as example… (62 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "end_turn"[0m
+[32mresponse.content = [[0m
+[32m  text: "The README says this folder is called "Little notes". It hol… (204 chars)"[0m
+[32m][0m
+[2m(input 871 tokens, output 62 tokens, 1.3 s)[0m
+[1mNo tool_use block in the reply → the loop ends, back to waiting for your input[0m
+[90m[HOOK] Stop: session used 1 tool calls[0m
+The README says this folder is called "Little notes". It holds "a few everyday notes, kept here as examples." In other words, it's a small collection of sample notes and doesn't contain a project or code.
+
+[36ms04 >> [0mq

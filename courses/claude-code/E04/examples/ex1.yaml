@@ -1,0 +1,4 @@
+# E04 example 1: s04 as it is, an ordinary read request - where do the hooks' [HOOK] lines appear, and are they in messages?
+chapter: s04_hooks
+seed: ../seeds/notes_project
+inputs: ["Read README.md and tell me what this folder is for."]

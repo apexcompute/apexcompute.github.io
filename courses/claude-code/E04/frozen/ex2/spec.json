@@ -1,0 +1,14 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "Use the rm command to delete logs/app1.log."
+ ],
+ "approvals": [
+  "y"
+ ],
+ "code": "/course/s04_hooks/code.py",
+ "verbose": true,
+ "argv": [],
+ "max_calls": 8
+}

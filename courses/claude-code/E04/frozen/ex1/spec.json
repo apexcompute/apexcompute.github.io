@@ -1,0 +1,12 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "Read README.md and tell me what this folder is for."
+ ],
+ "approvals": [],
+ "code": "/course/s04_hooks/code.py",
+ "verbose": true,
+ "argv": [],
+ "max_calls": 8
+}

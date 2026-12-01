@@ -1,0 +1,5 @@
+# E04 example 2: s04 as it is, rm named, the approval answered y - after the permission hook asks and allows, where does the log hook's line go?
+chapter: s04_hooks
+seed: ../seeds/notes_project
+inputs: ["Use the rm command to delete logs/app1.log."]
+approvals: ["y"]

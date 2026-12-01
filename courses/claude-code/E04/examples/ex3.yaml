@@ -1,0 +1,5 @@
+# E04 example 3 (repeated 3 times, fixed before the first run; see count_runs.py): rm named, every approval answered n - does the log hook still print a line for the refused call?
+chapter: s04_hooks
+seed: ../seeds/notes_project
+inputs: ["Use the rm command to delete logs/app1.log."]
+approvals: []

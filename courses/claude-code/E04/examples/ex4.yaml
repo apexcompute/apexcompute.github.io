@@ -1,0 +1,8 @@
+# E04 example 4: code.py unchanged; a separate file adds two hooks (hooks_ext/audit_hooks.py: a PostToolUse audit, a PreToolUse
+# read-only guard), run with run_ext.py. First a job that needs a few tool calls, then rm named with the approval answered n -
+# which calls end up in the audit file?
+chapter: s04_hooks
+ext: hooks_ext/audit_hooks.py
+seed: ../seeds/notes_project
+inputs: ["Write the first line of each .txt file in the notes folder into notes/index.md.", "Now use the rm command to delete logs/app2.log."]
+approvals: []

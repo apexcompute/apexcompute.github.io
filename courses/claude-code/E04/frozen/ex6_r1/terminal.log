@@ -1,0 +1,66 @@
+s04: Hooks - extension logic on hooks, loop stays clean
+Enter a question, press Enter to send. Type q to quit.
+
+[36ms04 >> [0mUse the edit_file tool to add a line at the end of README.md: Last updated: 2026-11-15.
+[90m[HOOK] UserPromptSubmit: working in /workspace[0m
+[1m=== verbose mode ===[0m
+[2mMODEL  = claude-sonnet-5-5 (effort = medium)[0m
+[2mSYSTEM = You are a coding agent at /workspace. Environment: Unix-like: the bash tool runs the system shell. Use tools to solve tasks. Act, don't explain.[0m
+[2mTOOLS  = ["bash", "read_file", "write_file", "edit_file", "glob"][0m
+
+[35m──────────────── Round 1: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Use the edit_file tool to add a line at the end of README.md… (87 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  tool_use: read_file({"path": "README.md"})[0m
+[32m][0m
+[2m(input 809 tokens, output 49 tokens, 0.9 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[90m[HOOK] read_file(['README.md'])[0m
+[90m[AUDIT] read_file -> 60 chars[0m
+[35m──────────────── Round 2: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Use the edit_file tool to add a line at the end of README.md… (87 chars)"[0m
+[2m  [1] assistant/tool_use: read_file({"path": "README.md"})[0m
+[2m  [2] user/tool_result: "# Little notes\n\nA few everyday notes, kept here as example… (62 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  thinking (content not returned)[0m
+[32m  tool_use: edit_file({"path": "README.md", "old_text": "kept here as examples.", … (125 chars))[0m
+[32m][0m
+[2m(input 884 tokens, output 149 tokens, 1.2 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[90m[HOOK] edit_file(['README.md', 'kept here as examples.'])[0m
+[33m[readonly] README.md is protected[0m
+[35m──────────────── Round 3: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Use the edit_file tool to add a line at the end of README.md… (87 chars)"[0m
+[2m  [1] assistant/tool_use: read_file({"path": "README.md"})[0m
+[2m  [2] user/tool_result: "# Little notes\n\nA few everyday notes, kept here as example… (62 chars)"[0m
+[2m  [3] assistant/thinking (content not returned)[0m
+[2m  [3] assistant/tool_use: edit_file({"path": "README.md", "old_text": "kept here as examples.", … (125 chars))[0m
+[2m  [4] user/tool_result: "README.md is read-only (blocked by readonly_hook)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "end_turn"[0m
+[32mresponse.content = [[0m
+[32m  thinking (content not returned)[0m
+[32m  text: "I couldn't add the line. `edit_file` failed because `README.… (548 chars)"[0m
+[32m][0m
+[2m(input 1057 tokens, output 204 tokens, 2.0 s)[0m
+[1mNo tool_use block in the reply → the loop ends, back to waiting for your input[0m
+[90m[HOOK] Stop: session used 2 tool calls[0m
+I couldn't add the line. `edit_file` failed because `README.md` is read-only, and a `readonly_hook` blocked the edit. I didn't try to get around the block, for example by changing the file's permissions or writing it with a different tool, since the restriction looks deliberate.
+
+If you want the change made, you can lift the read-only protection on `README.md` and I'll rerun the edit. You can also tell me explicitly to bypass it. The edit would append this after the last line, separated by a blank line:
+
+```
+Last updated: 2026-11-15
+```
+
+[36ms04 >> [0mq

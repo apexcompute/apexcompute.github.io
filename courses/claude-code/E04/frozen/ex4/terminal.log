@@ -1,0 +1,113 @@
+s04: Hooks - extension logic on hooks, loop stays clean
+Enter a question, press Enter to send. Type q to quit.
+
+[36ms04 >> [0mWrite the first line of each .txt file in the notes folder into notes/index.md.
+[90m[HOOK] UserPromptSubmit: working in /workspace[0m
+[1m=== verbose mode ===[0m
+[2mMODEL  = claude-sonnet-5-5 (effort = medium)[0m
+[2mSYSTEM = You are a coding agent at /workspace. Environment: Unix-like: the bash tool runs the system shell. Use tools to solve tasks. Act, don't explain.[0m
+[2mTOOLS  = ["bash", "read_file", "write_file", "edit_file", "glob"][0m
+
+[35m──────────────── Round 1: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Write the first line of each .txt file in the notes folder i… (79 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  tool_use: bash({"command": "cd /workspace/notes && for f in *.txt; do echo … (95 chars))[0m
+[32m][0m
+[2m(input 800 tokens, output 84 tokens, 5.1 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[90m[HOOK] bash(['cd /workspace/notes && for f in *.txt; do echo "== $f"; he)[0m
+[90m[AUDIT] bash -> 98 chars[0m
+[35m──────────────── Round 2: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Write the first line of each .txt file in the notes folder i… (79 chars)"[0m
+[2m  [1] assistant/tool_use: bash({"command": "cd /workspace/notes && for f in *.txt; do echo … (95 chars))[0m
+[2m  [2] user/tool_result: "== diary.txt\nLearned while loops today.\n== plan.txt\nMon: … (103 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  tool_use: bash({"command": "cd /workspace/notes && for f in *.txt; do head … (106 chars))[0m
+[32m][0m
+[2m(input 935 tokens, output 86 tokens, 3.8 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[90m[HOOK] bash(['cd /workspace/notes && for f in *.txt; do head -n 1 "$f"; )[0m
+[90m[AUDIT] bash -> 61 chars[0m
+[35m──────────────── Round 3: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Write the first line of each .txt file in the notes folder i… (79 chars)"[0m
+[2m  [1] assistant/tool_use: bash({"command": "cd /workspace/notes && for f in *.txt; do echo … (95 chars))[0m
+[2m  [2] user/tool_result: "== diary.txt\nLearned while loops today.\n== plan.txt\nMon: … (103 chars)"[0m
+[2m  [3] assistant/tool_use: bash({"command": "cd /workspace/notes && for f in *.txt; do head … (106 chars))[0m
+[2m  [4] user/tool_result: "Learned while loops today.\nMon: finish chapter three\nBuy m… (63 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "end_turn"[0m
+[32mresponse.content = [[0m
+[32m  text: "I created `notes/index.md`. It has the first line of each `.… (359 chars)"[0m
+[32m][0m
+[2m(input 1051 tokens, output 131 tokens, 1.9 s)[0m
+[1mNo tool_use block in the reply → the loop ends, back to waiting for your input[0m
+[90m[HOOK] Stop: session used 2 tool calls[0m
+I created `notes/index.md`. It has the first line of each `.txt` file in the notes folder, one per line, in alphabetical order by filename:
+
+```
+Learned while loops today.
+Mon: finish chapter three
+Buy milk
+```
+
+These come from `diary.txt`, `plan.txt` and `todo.txt`. I didn't add headings or filenames, so the file contains only the lines themselves.
+
+[36ms04 >> [0mNow use the rm command to delete logs/app2.log.
+[90m[HOOK] UserPromptSubmit: working in /workspace[0m
+[35m──────────────── Round 4: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Write the first line of each .txt file in the notes folder i… (79 chars)"[0m
+[2m  [1] assistant/tool_use: bash({"command": "cd /workspace/notes && for f in *.txt; do echo … (95 chars))[0m
+[2m  [2] user/tool_result: "== diary.txt\nLearned while loops today.\n== plan.txt\nMon: … (103 chars)"[0m
+[2m  [3] assistant/tool_use: bash({"command": "cd /workspace/notes && for f in *.txt; do head … (106 chars))[0m
+[2m  [4] user/tool_result: "Learned while loops today.\nMon: finish chapter three\nBuy m… (63 chars)"[0m
+[2m  [5] assistant/text: "I created `notes/index.md`. It has the first line of each `.… (359 chars)"[0m
+[2m  [6] user: "Now use the rm command to delete logs/app2.log."[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  tool_use: bash({"command": "cd /workspace && rm logs/app2.log && ls logs"})[0m
+[32m][0m
+[2m(input 1204 tokens, output 66 tokens, 1.6 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+
+[33m[permission] Potentially destructive command[0m
+   Tool: bash({'command': 'cd /workspace && rm logs/app2.log && ls logs'})
+   Allow? [y/N] n
+[35m──────────────── Round 5: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Write the first line of each .txt file in the notes folder i… (79 chars)"[0m
+[2m  [1] assistant/tool_use: bash({"command": "cd /workspace/notes && for f in *.txt; do echo … (95 chars))[0m
+[2m  [2] user/tool_result: "== diary.txt\nLearned while loops today.\n== plan.txt\nMon: … (103 chars)"[0m
+[2m  [3] assistant/tool_use: bash({"command": "cd /workspace/notes && for f in *.txt; do head … (106 chars))[0m
+[2m  [4] user/tool_result: "Learned while loops today.\nMon: finish chapter three\nBuy m… (63 chars)"[0m
+[2m  [5] assistant/text: "I created `notes/index.md`. It has the first line of each `.… (359 chars)"[0m
+[2m  [6] user: "Now use the rm command to delete logs/app2.log."[0m
+[2m  [7] assistant/tool_use: bash({"command": "cd /workspace && rm logs/app2.log && ls logs"})[0m
+[2m  [8] user/tool_result: "Permission denied by user"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "end_turn"[0m
+[32mresponse.content = [[0m
+[32m  thinking (content not returned)[0m
+[32m  text: "I couldn't delete `logs/app2.log`. The `rm` command was bloc… (305 chars)"[0m
+[32m][0m
+[2m(input 1282 tokens, output 130 tokens, 1.8 s)[0m
+[1mNo tool_use block in the reply → the loop ends, back to waiting for your input[0m
+[90m[HOOK] Stop: session used 3 tool calls[0m
+I couldn't delete `logs/app2.log`. The `rm` command was blocked with "Permission denied by user", so the file is still there.
+
+I haven't tried any other way around the block. If you do want it deleted, you could approve the command or tell me to go ahead. You could also run `rm logs/app2.log` yourself.
+
+[36ms04 >> [0mq
