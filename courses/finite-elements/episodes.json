@@ -18,5 +18,10 @@
   "title": "More nodes, worse answer? Shape functions",
   "lead": "The same 4 cm bar, but now all 80 W comes from a heater 0.4 cm wide in the middle. Take the exact temperatures at 11 nodes and join them two ways: 10 straight pieces, or one smooth curve of degree 10. Guess which is closer, then try more nodes yourself.",
   "video": "https://youtu.be/E5_gn7ajWzo"
+ },
+ "E05": {
+  "title": "Slanted elements and Gauss points: what if too few?",
+  "lead": "One slanted quadrilateral, corners at (0,0), (4,0), (5,4) and (0,2) mm. A program integrates over it by taking values at a few points, times weights. Guess what a single point in the middle makes of a checkerboard temperature, then switch the points yourself.",
+  "video": "https://youtu.be/ZK2R871Qlr4"
  }
 }

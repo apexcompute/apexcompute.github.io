@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slanted elements and Gauss points: what if too few? · Finite Elements from Scratch</title>
+<meta name="description" content="One slanted quadrilateral, corners at (0,0), (4,0), (5,4) and (0,2) mm. A program integrates over it by taking values at a few points, times weights. Guess what a single point in the middle makes of a checkerboard temperature, then switch the points yourself.">
+<meta property="og:title" content="Slanted elements and Gauss points: what if too few?">
+<meta property="og:description" content="One slanted quadrilateral, corners at (0,0), (4,0), (5,4) and (0,2) mm. A program integrates over it by taking values at a few points, times weights. Guess what a single point in the middle makes of a checkerboard temperature, then switch the points yourself.">
+<meta property="og:image" content="https://i.ytimg.com/vi/ZK2R871Qlr4/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Finite Elements from Scratch</a> · Episode 5</p>
+<h1>Slanted elements and Gauss points: what if too few?</h1>
+<p class="lead">One slanted quadrilateral, corners at (0,0), (4,0), (5,4) and (0,2) mm. A program integrates over it by taking values at a few points, times weights. Guess what a single point in the middle makes of a checkerboard temperature, then switch the points yourself.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/ZK2R871Qlr4" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. Guess first</h2>
+<p>Give the corners a checkerboard: corners 1 and 3 one degree higher, corners 2 and 4 one degree lower. With 2 × 2 points, the small table times this temperature gives 1.114, −0.619, 0.495 and −0.991 W, and T transpose K T (each entry times its corner's temperature, added up) is 3.22 W·K. Now build the table with only one point, at the center. What is T transpose K T?</p>
+<div data-fea="quiz" data-config='{"answer":"C",
+ "options":[{"id":"A","text":"still about 3.2"},{"id":"B","text":"smaller than 3.2, but not 0"},{"id":"C","text":"exactly 0"},{"id":"D","text":"larger than 3.2"}],
+ "explain":{"A":"One point did get the area (13 mm²) and the ramp temperature exactly right, so it is a fair hunch. But the center can’t stand for every pattern: at the center the checkerboard has slope 0 in both directions, so one point sees 0, not an average.",
+  "B":"Half right: one point does see less. But it doesn’t see a little less, it misses the whole pattern. At the center both slopes of the checkerboard are 0, and 0 times anything is 0.",
+  "C":"At the center, the left end of the middle line averages corners 1 and 4 (1 and −1, so 0), and the right end averages corners 2 and 3 (also 0): the slope across is 0, and the slope up is 0 the same way. One point sees only those two slopes, so T transpose K T is exactly 0, and K T is 0 at all four corners.",
+  "D":"One point does carry all the weight, but the center is where the checkerboard is flattest: both slopes are 0 there. The table sees nothing, not more."},
+ "after":"Check it below: pick the checkerboard and switch between 1 point and 2 × 2."}'></div>
+
+<h2>2. Switch the integration points</h2>
+<p>The element with its corner temperatures and the integration points, mapped from the unit square. The table under it builds the 4 × 4 small table (k t = 1 W/K) with each rule. Try the ramp too: one point gets it exactly right. Then try the exercise point (0.25, 0.25).</p>
+<div data-fea="quad" data-config='{"start":"checker","rule":"one"}'></div>
+<p>On a whole trapezoid plate (6 × 6 elements, 2 W in at the middle of the top edge, the bottom at 20 °C), one point turns the temperature into a checkerboard, off by up to 2.05 K from 2 × 2 points. The heat still balances: 2 W out through the bottom both times.</p>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>Every quadrilateral is the same unit square moved into shape by the four shape functions (the reference element). The Jacobian matrix says where one small step on the square lands; its determinant is how much area grows: 8, 16, 18 and 10 at the corners, 13 in the middle.</li>
+  <li>Gaussian quadrature takes values at a few points, times weights. Two points on a line get everything up to cubes exact; on the square, 2 × 2 points.</li>
+  <li>Too few points is not "a little less accurate": a whole temperature pattern becomes invisible, and the heat balance can't catch it. Once there are enough points, more only change the last few digits (2 × 2 is off by 0.7 % from 10 × 10 on this element, 3 × 3 by 0.02 %).</li>
+</ul>
+
+<h2>Run it yourself</h2>
+<p>One NumPy script repeats the five steps for one element and the whole plate, and prints the 1-point, 2 × 2 and 3 × 3 results side by side.</p>
+<pre><code>python3 quad_e05.py
+python3 quad_e05.py --part element --one-point 0.25,0.25     # the exercise below</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/finite-elements/E05">Code and README on GitHub</a></p>
+<details><summary>Exercise: keep one point, but put it at (0.25, 0.25) on the square instead of the center. Is the area still 13 mm²? Can the checkerboard be seen now? (Choose "1 point at (0.25, 0.25)" in the figure above to check.)</summary>
+<p>The area becomes 10.5 mm², and the checkerboard is seen: T transpose K T = 1.905 W·K (2 × 2 gives 3.219). One point has weight 1, so it takes the growth factor at (0.25, 0.25), 10.5, for the whole element; only at the center is it the average, 13. Wherever one point goes, it fixes one thing and breaks another, so four-corner elements usually use 2 × 2.</p>
+</details>
+
+<nav class="pager"><a href="../E04/">← More nodes, worse answer? Shape functions</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><span class="note">Next episode soon</span></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/finite-elements/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/fea.js"></script>
+</body>
+</html>
