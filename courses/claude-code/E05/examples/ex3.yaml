@@ -1,0 +1,4 @@
+# E05 example 3: a three-step job that runs tests and fixes failures (as in the s05 README problem: a test fails midway), given to s05
+chapter: s05_todo_write
+seed: ../seeds/calc_project
+inputs: ["calc.py is a small module, and test_calc.py is its test. Please do three things: add a one-line docstring to each function in calc.py; run the tests and fix the ones that fail; finally, add a short section to README.md on how to use the module."]

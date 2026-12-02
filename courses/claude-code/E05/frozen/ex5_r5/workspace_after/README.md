@@ -1,0 +1,16 @@
+# calc
+
+A very small Python module, used for examples.
+
+## Usage
+
+```python
+from calc import add, average, largest, median
+
+add(2, 3)              # 5
+average([2, 4, 6])     # 4.0
+largest([3, 9, 1])     # 9
+median([4, 1, 3, 2])   # 2.5
+```
+
+Run the tests with `python -m unittest`.

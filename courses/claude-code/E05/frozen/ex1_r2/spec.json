@@ -1,0 +1,12 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "Tidy up the notes folder: in todo.txt, change \"Buy milk\" to \"Buy soy milk\"; add a line \"Sun: rest\" at the end of plan.txt; create notes/index.md that lists the name of each file in notes and its first line; finally, check that all three changes are right."
+ ],
+ "approvals": [],
+ "code": "/course/s05_todo_write/code.py",
+ "verbose": true,
+ "argv": [],
+ "max_calls": 8
+}

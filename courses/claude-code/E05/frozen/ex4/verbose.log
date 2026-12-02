@@ -1,0 +1,73 @@
+s04: Hooks - extension logic on hooks, loop stays clean
+Enter a question, press Enter to send. Type q to quit.
+
+[36ms04 >> [0mcalc.py is a small module, and test_calc.py is its test. Please do three things: add a one-line docstring to each function in calc.py; run the tests and fix the ones that fail; finally, add a short section to README.md on how to use the module.
+[90m[HOOK] UserPromptSubmit: working in /workspace[0m
+[1m=== verbose mode ===[0m
+[2mMODEL  = claude-sonnet-5-5 (effort = medium)[0m
+[2mSYSTEM = You are a coding agent at /workspace. Environment: Unix-like: the bash tool runs the system shell. Use tools to solve tasks. Act, don't explain.[0m
+[2mTOOLS  = ["bash", "read_file", "write_file", "edit_file", "glob"][0m
+
+[35m──────────────── Round 1: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "calc.py is a small module, and test_calc.py is its test. Ple… (244 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  tool_use: read_file({"path": "calc.py"})[0m
+[32m  tool_use: read_file({"path": "test_calc.py"})[0m
+[32m  tool_use: bash({"command": "cat README.md; python -m pytest -q 2>&1 | tail … (65 chars))[0m
+[32m][0m
+[2m(input 850 tokens, output 166 tokens, 1.8 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[90m[HOOK] read_file(['calc.py'])[0m
+[90m[HOOK] read_file(['test_calc.py'])[0m
+[90m[HOOK] bash(['cat README.md; python -m pytest -q 2>&1 | tail -30'])[0m
+[35m──────────────── Round 2: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "calc.py is a small module, and test_calc.py is its test. Ple… (244 chars)"[0m
+[2m  [1] assistant/tool_use: read_file({"path": "calc.py"})[0m
+[2m  [1] assistant/tool_use: read_file({"path": "test_calc.py"})[0m
+[2m  [1] assistant/tool_use: bash({"command": "cat README.md; python -m pytest -q 2>&1 | tail … (65 chars))[0m
+[2m  [2] user/tool_result: "def add(a, b):\n    return a + b\n\n\ndef average(numbers):\… (237 chars)"[0m
+[2m  [2] user/tool_result: "import unittest\n\nfrom calc import add, average, largest\n\… (375 chars)"[0m
+[2m  [2] user/tool_result: "# calc\n\nA very small Python module, used for examples.\n/u… (103 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  tool_use: bash({"command": "cat > calc.py <<'E'\ndef add(a, b):\n    \"\"\"… (727 chars))[0m
+[32m][0m
+[2m(input 1363 tokens, output 319 tokens, 3.1 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[90m[HOOK] bash(['cat > calc.py <<\'E\'\ndef add(a, b):\n    """Return the s)[0m
+[35m──────────────── Round 3: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "calc.py is a small module, and test_calc.py is its test. Ple… (244 chars)"[0m
+[2m  [1] assistant/tool_use: read_file({"path": "calc.py"})[0m
+[2m  [1] assistant/tool_use: read_file({"path": "test_calc.py"})[0m
+[2m  [1] assistant/tool_use: bash({"command": "cat README.md; python -m pytest -q 2>&1 | tail … (65 chars))[0m
+[2m  [2] user/tool_result: "def add(a, b):\n    return a + b\n\n\ndef average(numbers):\… (237 chars)"[0m
+[2m  [2] user/tool_result: "import unittest\n\nfrom calc import add, average, largest\n\… (375 chars)"[0m
+[2m  [2] user/tool_result: "# calc\n\nA very small Python module, used for examples.\n/u… (103 chars)"[0m
+[2m  [3] assistant/tool_use: bash({"command": "cat > calc.py <<'E'\ndef add(a, b):\n    \"\"\"… (727 chars))[0m
+[2m  [4] user/tool_result: "...\n-------------------------------------------------------… (104 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "end_turn"[0m
+[32mresponse.content = [[0m
+[32m  text: "All three tasks are done, and the tests now pass (3 of 3, ru… (556 chars)"[0m
+[32m][0m
+[2m(input 1719 tokens, output 205 tokens, 2.3 s)[0m
+[1mNo tool_use block in the reply → the loop ends, back to waiting for your input[0m
+[90m[HOOK] Stop: session used 4 tool calls[0m
+All three tasks are done, and the tests now pass (3 of 3, run with `python -m unittest` because pytest isn't installed).
+
+- **Docstrings:** I added a one-line docstring to `add`, `average` and `largest` in `calc.py`.
+- **Test fixes:** two functions had bugs.
+  - `average` added 1 to its result, so I removed the `+ 1`.
+  - `largest` used `<` and returned the smallest value, so I changed it to `>`.
+- **README:** I added a "Usage" section to `README.md` with a short example of each function. It also says to run the tests with `python -m unittest`.
+
+[36ms04 >> [0mq

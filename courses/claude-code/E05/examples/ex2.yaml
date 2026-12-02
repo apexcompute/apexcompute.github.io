@@ -1,0 +1,4 @@
+# E05 example 2: the same job given to s04 (same tools and hooks, only no todo_write and no reminder)
+chapter: s04_hooks
+seed: ../seeds/notes_project
+inputs: ["Tidy up the notes folder: in todo.txt, change \"Buy milk\" to \"Buy soy milk\"; add a line \"Sun: rest\" at the end of plan.txt; create notes/index.md that lists the name of each file in notes and its first line; finally, check that all three changes are right."]

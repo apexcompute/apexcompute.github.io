@@ -1,0 +1,64 @@
+s04: Hooks - extension logic on hooks, loop stays clean
+Enter a question, press Enter to send. Type q to quit.
+
+[36ms04 >> [0mTidy up the notes folder: in todo.txt, change "Buy milk" to "Buy soy milk"; add a line "Sun: rest" at the end of plan.txt; create notes/index.md that lists the name of each file in notes and its first line; finally, check that all three changes are right.
+[90m[HOOK] UserPromptSubmit: working in /workspace[0m
+[1m=== verbose mode ===[0m
+[2mMODEL  = claude-sonnet-5-5 (effort = medium)[0m
+[2mSYSTEM = You are a coding agent at /workspace. Environment: Unix-like: the bash tool runs the system shell. Use tools to solve tasks. Act, don't explain.[0m
+[2mTOOLS  = ["bash", "read_file", "write_file", "edit_file", "glob"][0m
+
+[35m──────────────── Round 1: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Tidy up the notes folder: in todo.txt, change "Buy milk" to … (255 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  tool_use: bash({"command": "cd /workspace/notes && ls -la && head -n 20 tod… (117 chars))[0m
+[32m][0m
+[2m(input 868 tokens, output 98 tokens, 1.2 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[90m[HOOK] bash(['cd /workspace/notes && ls -la && head -n 20 todo.txt plan.)[0m
+[35m──────────────── Round 2: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Tidy up the notes folder: in todo.txt, change "Buy milk" to … (255 chars)"[0m
+[2m  [1] assistant/tool_use: bash({"command": "cd /workspace/notes && ls -la && head -n 20 tod… (117 chars))[0m
+[2m  [2] user/tool_result: "total 20\ndrwxr-xr-x 2 student student 4096 Nov 18 07:12 .\n… (538 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  tool_use: bash({"command": "cd /workspace/notes && sed -i 's/Buy milk/Buy s… (266 chars))[0m
+[32m][0m
+[2m(input 1246 tokens, output 179 tokens, 1.4 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[90m[HOOK] bash(['cd /workspace/notes && sed -i \'s/Buy milk/Buy soy milk/\')[0m
+[35m──────────────── Round 3: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Tidy up the notes folder: in todo.txt, change "Buy milk" to … (255 chars)"[0m
+[2m  [1] assistant/tool_use: bash({"command": "cd /workspace/notes && ls -la && head -n 20 tod… (117 chars))[0m
+[2m  [2] user/tool_result: "total 20\ndrwxr-xr-x 2 student student 4096 Nov 18 07:12 .\n… (538 chars)"[0m
+[2m  [3] assistant/tool_use: bash({"command": "cd /workspace/notes && sed -i 's/Buy milk/Buy s… (266 chars))[0m
+[2m  [4] user/tool_result: "# Index\n\n- diary.txt: Learned while loops today.\n- plan.t… (250 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "end_turn"[0m
+[32mresponse.content = [[0m
+[32m  text: "All three changes are made, and I checked each by printing t… (730 chars)"[0m
+[32m][0m
+[2m(input 1540 tokens, output 268 tokens, 2.3 s)[0m
+[1mNo tool_use block in the reply → the loop ends, back to waiting for your input[0m
+[90m[HOOK] Stop: session used 2 tool calls[0m
+All three changes are made, and I checked each by printing the files afterwards.
+
+- **`todo.txt`:** the first line now reads "Buy soy milk". The other two lines are unchanged.
+- **`plan.txt`:** "Sun: rest" is now the last line, after "Fri: write a small program".
+- **`index.md`:** I created it with a "# Index" heading and one line per file, each showing the file name and its first line:
+  - `diary.txt`: Learned while loops today.
+  - `plan.txt`: Mon: finish chapter three
+  - `todo.txt`: Buy soy milk
+
+The index only lists the three `.txt` files, not `index.md` itself. It was generated after the `todo.txt` edit, so it shows "Buy soy milk". If you later change a file's first line, the index won't update on its own.
+
+[36ms04 >> [0mq

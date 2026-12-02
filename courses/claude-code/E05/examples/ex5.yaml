@@ -1,0 +1,4 @@
+# E05 example 5: a five-step job that asks for a test run after every step, given to s05. Once the steps are split up, does the reminder appear, and what does the model do after it?
+chapter: s05_todo_write
+seed: ../seeds/calc_project
+inputs: ["calc.py is a small module, and test_calc.py is its test. Please go one step at a time. After each step, run the tests once and look at the result before the next step: 1. fix average; 2. fix largest; 3. add a median function, and write a test for it in test_calc.py; 4. add a one-line docstring to each function; 5. add a section to README.md on how to use the module."]

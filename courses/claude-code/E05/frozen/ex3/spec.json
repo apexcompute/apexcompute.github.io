@@ -1,0 +1,12 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "calc.py is a small module, and test_calc.py is its test. Please do three things: add a one-line docstring to each function in calc.py; run the tests and fix the ones that fail; finally, add a short section to README.md on how to use the module."
+ ],
+ "approvals": [],
+ "code": "/course/s05_todo_write/code.py",
+ "verbose": true,
+ "argv": [],
+ "max_calls": 12
+}
