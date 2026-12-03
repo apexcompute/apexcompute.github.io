@@ -23,5 +23,10 @@
   "title": "Slanted elements and Gauss points: what if too few?",
   "lead": "One slanted quadrilateral, corners at (0,0), (4,0), (5,4) and (0,2) mm. A program integrates over it by taking values at a few points, times weights. Guess what a single point in the middle makes of a checkerboard temperature, then switch the points yourself.",
   "video": "https://youtu.be/ZK2R871Qlr4"
+ },
+ "E06": {
+  "title": "What does an FEM program store? A hot chip in 2D",
+  "lead": "A 65 W silicon chip under an aluminum heat sink, one cross-section, 2277 nodes and 3840 triangles. The big table is 2277 × 2277, more than 5.18 million cells. Guess how much of it the program stores, then build a small one yourself, one element at a time.",
+  "video": "https://youtu.be/lqoL5LiWBW0"
  }
 }

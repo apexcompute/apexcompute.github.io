@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does an FEM program store? A hot chip in 2D · Finite Elements from Scratch</title>
+<meta name="description" content="A 65 W silicon chip under an aluminum heat sink, one cross-section, 2277 nodes and 3840 triangles. The big table is 2277 × 2277, more than 5.18 million cells. Guess how much of it the program stores, then build a small one yourself, one element at a time.">
+<meta property="og:title" content="What does an FEM program store? A hot chip in 2D">
+<meta property="og:description" content="A 65 W silicon chip under an aluminum heat sink, one cross-section, 2277 nodes and 3840 triangles. The big table is 2277 × 2277, more than 5.18 million cells. Guess how much of it the program stores, then build a small one yourself, one element at a time.">
+<meta property="og:image" content="https://i.ytimg.com/vi/lqoL5LiWBW0/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Finite Elements from Scratch</a> · Episode 6</p>
+<h1>What does an FEM program store? A hot chip in 2D</h1>
+<p class="lead">A 65 W silicon chip under an aluminum heat sink, one cross-section, 2277 nodes and 3840 triangles. The big table is 2277 × 2277, more than 5.18 million cells. Guess how much of it the program stores, then build a small one yourself, one element at a time.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/lqoL5LiWBW0" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. Guess first</h2>
+<p>Back in episode 3 the bar had 5 nodes, and each row of its 5 × 5 big table had at most 3 nonzero cells. Now there are 2277 nodes. Of the 5.18 million cells, about what share does the program need to store?</p>
+<div data-fea="quiz" data-config='{"answer":"D",
+ "options":[{"id":"A","text":"about half"},{"id":"B","text":"about a tenth"},{"id":"C","text":"about 1 percent"},{"id":"D","text":"a few per thousand"}],
+ "explain":{"A":"What is right in A: every temperature does depend on every other. Add 1 W at node 1 and all 2247 nodes without a fixed temperature warm up, the farthest by 0.0064 K. Yet node 1 stores only 4 cells. The table records heat passed directly between neighbours; the equations, solved together, link neighbours of neighbours into one web.",
+  "B":"B takes nearby too broadly. A node’s row only gets the nodes it shares an element with, not the rows above and below it.",
+  "C":"C mixes up two counts: the entries written and the cells they fill. A middle node has 6 triangles around it, each writing 3 entries into its row, 18 in all, but they keep landing in the same cells. In the small example below, row 2, column 2 gets one entry from each of three elements and is still one cell.",
+  "D":"A middle node has 6 neighbours, so its row has 1 + 6 = 7 cells out of 2277, about 3 per thousand. The program stores 14509 cells, 0.28 % of the table, at most 7 per row: about 0.18 MB, against 41.5 MB for the full table."},
+ "after":"Build the small example below and watch which cells never get a number."}'></div>
+
+<h2>2. Build the big table one element at a time</h2>
+<p>Two 1 mm squares: the left one chip (k t = 3 W/K), the right one aluminum (k t = 4 W/K), cut into four triangles. Each element's 3 × 3 small table lands where the rows and columns of its three global node numbers cross.</p>
+<div data-fea="tiny" data-config='{}'></div>
+<p>Row 2, column 5 collects −1.5 from the chip and −2 from the aluminum: the edge from node 2 to node 5 is where the two materials meet. Cells (1, 5) and (2, 6) are stored but hold 0: along a square's diagonal the two slopes are perpendicular.</p>
+
+<h2>3. Grow the mesh</h2>
+<p>The same cut on a square plate with more and more squares per side. The stored cells grow with the number of nodes; the full table grows with its square.</p>
+<div data-fea="sparsity" data-config='{"start":10}'></div>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>A mesh is two tables: a node table (x, y for each node) and an element table (three node numbers, plus a material, for each element).</li>
+  <li>Each element works with local numbers 1, 2, 3; its small table goes into the big table by the global numbers of those corners. Where two materials meet, both add to the same cells, each with its own k.</li>
+  <li>Two nodes that never share an element give a cell that is always 0, so the big table is sparse. The chip run: 65 W out at the fin tips, a 27.083 K average rise at the fin roots by hand and by the program, and 76.108 °C at the middle of the chip's bottom face (for this simplified model only: fin tips fixed at 35 °C, 2D, the chip thickened to 2 mm).</li>
+</ul>
+
+<h2>Run it yourself</h2>
+<p>One script with NumPy and SciPy follows the five steps of episode 3: mesh, small tables, a sparse big table assembled from a log of entries, fixed temperatures, solve.</p>
+<pre><code>python3 chip_e06.py --no-refine
+python3 chip_e06.py --part tiny          # the small example, element by element
+python3 chip_e06.py --k-chip 1 --no-refine   # the exercise below</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/finite-elements/E06">Code and README on GitHub</a></p>
+<details><summary>Exercise: replace the chip with a material that conducts heat poorly, k = 1 W/(m·K). How many degrees does the highest temperature rise? Does the average temperature rise at the fin roots change?</summary>
+<p>The highest temperature goes from about 76 °C to 279.563 °C: the heat first has to cross the 2 mm thick, poorly conducting chip, and that layer alone takes about 200 K. The average rise at the fin roots stays 27.083 K: all 65 W still leaves through the 6 fins, and what the fins need depends only on the fins. The mesh, the element table and the stored cells don't change; only the k of the 256 chip elements does.</p>
+</details>
+
+<nav class="pager"><a href="../E05/">← Slanted elements and Gauss points: what if too few?</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><span class="note">Next episode soon</span></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/finite-elements/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/fea.js"></script>
+</body>
+</html>
