@@ -1,0 +1,7 @@
+# E06 example 1: read it yourself. The same s06 code (it has the task tool); the request says "don't use task", so the
+# parent agent reads the seven .py files in shop/ itself. Then a shipping question that needs a detail from the code.
+chapter: s06_subagent
+seed: ../seeds/shop_project
+inputs:
+  - "Don't use task. Look through each .py file in shop/ yourself, and tell me in one sentence what each file does."
+  - "An order is $150 after discounts, weighs 7.5 kg, and ships to Alaska. What is the shipping fee?"

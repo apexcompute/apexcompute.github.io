@@ -1,0 +1,7 @@
+# E06 example 2: hand it to a subagent. The same s06 code; the request says "use task to send a subagent", the rest is
+# word for word the same; the second question is the same as in example 1.
+chapter: s06_subagent
+seed: ../seeds/shop_project
+inputs:
+  - "Use task to send a subagent to look through each .py file in shop/, and tell me in one sentence what each file does."
+  - "An order is $150 after discounts, weighs 7.5 kg, and ships to Alaska. What is the shipping fee?"

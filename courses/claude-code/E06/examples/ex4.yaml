@@ -1,0 +1,6 @@
+# E06 example 4 (exploration): can one parent agent send several subagents? The request asks for one subagent per file;
+# do they run one after another, or at the same time?
+chapter: s06_subagent
+seed: ../seeds/shop_project
+inputs:
+  - "Send one subagent for each .py file in shop/. Each subagent looks at only one file and says in one sentence what it does. Then give me a summary of the results."

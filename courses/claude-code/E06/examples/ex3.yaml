@@ -1,0 +1,7 @@
+# E06 example 3 (exploration): the request doesn't say whether to use task; which way does the parent agent choose?
+# The second question is the same.
+chapter: s06_subagent
+seed: ../seeds/shop_project
+inputs:
+  - "Look through each .py file in shop/, and tell me in one sentence what each file does."
+  - "An order is $150 after discounts, weighs 7.5 kg, and ships to Alaska. What is the shipping fee?"

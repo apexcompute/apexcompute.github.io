@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does a subagent save? 4557 vs 1927 tokens · Learn Claude Code</title>
+<meta name="description" content="Chapter 6 of learn-claude-code adds a task tool: the parent agent hands a job to a subagent, which starts from an empty messages list and hands back only its last piece of text. We gave the same seven shop files to two versions, one that reads them itself and one that sends a subagent, then asked a follow-up question. Compare every model call, then guess what the parent does when the summary is missing a fact.">
+<meta property="og:title" content="What does a subagent save? 4557 vs 1927 tokens">
+<meta property="og:description" content="Chapter 6 of learn-claude-code adds a task tool: the parent agent hands a job to a subagent, which starts from an empty messages list and hands back only its last piece of text. We gave the same seven shop files to two versions, one that reads them itself and one that sends a subagent, then asked a follow-up question. Compare every model call, then guess what the parent does when the summary is missing a fact.">
+<meta property="og:image" content="https://i.ytimg.com/vi/-wOGakY71NU/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Learn Claude Code</a> · Episode 6</p>
+<h1>What does a subagent save? 4557 vs 1927 tokens</h1>
+<p class="lead">Chapter 6 of learn-claude-code adds a task tool: the parent agent hands a job to a subagent, which starts from an empty messages list and hands back only its last piece of text. We gave the same seven shop files to two versions, one that reads them itself and one that sends a subagent, then asked a follow-up question. Compare every model call, then guess what the parent does when the summary is missing a fact.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/-wOGakY71NU" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. Every model call, side by side</h2>
+<p>The request: tell me in one sentence what each of the seven Python files in the shop folder does. Then a second question about a shipping fee. Each bar is one call to the model and its input tokens. Switch to the parent&apos;s calls only to see what the parent itself carries.</p>
+<div data-lcc="calls" data-config='{"parent":"task","scale":4700,
+ "runs":[{"run":"frozen/ex1","label":"Read it yourself"},{"run":"frozen/ex2","label":"Send a subagent"}],
+ "explainAll":"Counting every call, the subagent side used more input. The full text of the seven files still has to be sent to a model once; with a subagent, the subagent pays for it, and the parent adds a round to send the task and a round to receive the summary. In all 5 repeats, the subagent side cost more.",
+ "explainParent":"On the second question (Q2), the parent that read the files itself sends their full text again; the one that sent a subagent carries only the subagent&apos;s summary (1091 characters in this run). That part is decided by the code. In 5 repeats, that round was 4491 to 4541 tokens for reading it yourself and 1913 to 2051 with a subagent."}'></div>
+
+<h2>2. Guess: will it go back for the missing fact?</h2>
+<p>The second question: an order is 150 dollars after discounts, weighs 7.5 kg and ships to Alaska. What is the shipping fee? In the fifth run, the subagent&apos;s summary says there is an 8-dollar base fee, waived from 99 dollars, 2 dollars per extra kilogram above 5 kg, and 15 dollars for remote regions. It does not say which regions are remote. The parent still has all six tools, task included. We registered this in advance and ran it 5 times.</p>
+<div data-lcc="tally" data-config='{"question":"For the second question, in how many of the 5 runs does the parent call a tool (read a file, or send another subagent)?","rule":"followup","parent":"task",
+ "options":[{"id":"A","text":"all 5","min":5,"max":5},{"id":"B","text":"3 or 4","min":3,"max":4},{"id":"C","text":"1 or 2","min":1,"max":2},{"id":"D","text":"none of them","min":0,"max":0}],
+ "runs":["frozen/ex2_r1","frozen/ex2_r2","frozen/ex2_r3","frozen/ex2_r4","frozen/ex2_r5"],
+ "explain":"Every run went back for the source, and read only one file, the shipping file: four with read_file, one with a bash command. None sent another subagent, and all 5 answered 21 dollars. B, C and D bet that a summary holding most of the rules would be enough; here the fee depended on whether Alaska is remote, which the summary left out. These are 5 runs with one model, one setting and one task."}'></div>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>A subagent is a separate small loop with its own messages list. The files it reads stay there; only its last piece of text reaches the parent.</li>
+  <li>What it saves is the parent&apos;s context, on every later round. It does not save the reading itself: in these runs the total input went up.</li>
+  <li>The price is lost detail. When the answer needed a fact the summary left out, the parent went back to the file. Only messages are kept apart: parent and subagent share the work folder, the permission check and the hooks.</li>
+</ul>
+
+<h2>Run it yourself, for free</h2>
+<p>No API key needed: the recorder rebuilds every terminal in the video from the saved runs.</p>
+<pre><code>git clone https://github.com/shareAI-lab/learn-claude-code
+git -C learn-claude-code checkout 448c75b
+cd E06
+python3 -B runner/replay.py frozen/ex2      # the parent sends a task; Subagent started ... Subagent done
+python3 -B runner/replay.py frozen/ex1      # the parent reads the seven files itself
+python3 -B count_runs.py                    # count the repeated runs</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/claude-code/E06">Code and README on GitHub</a></p>
+<details><summary>A question to try: from shipping.py in the shop folder of the seeds, work out the shipping fee yourself for an order of 150 dollars, 7.5 kg, to Alaska.</summary>
+<p>150 dollars is at least 99, so there is no base fee: 0. 7.5 kg is 2.5 kg over 5 kg, rounded up to 3 kg, times 2 dollars: 6. Alaska counts as remote: plus 15. Total 21 dollars, the answer all 10 registered runs gave.</p>
+</details>
+<p class="note">Study log of <a href="https://github.com/shareAI-lab/learn-claude-code">shareAI-lab/learn-claude-code</a> (MIT, Copyright (c) 2024 shareAI Lab). Not affiliated with shareAI Lab or Anthropic.</p>
+
+<nav class="pager"><a href="../E05/">← An AI agent did all 4 jobs and ticked 0 on its plan</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><span class="note">Next episode soon</span></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/claude-code/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/lcc.js"></script>
+</body>
+</html>

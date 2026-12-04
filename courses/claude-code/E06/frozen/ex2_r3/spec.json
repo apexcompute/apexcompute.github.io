@@ -1,0 +1,13 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "Use task to send a subagent to look through each .py file in shop/, and tell me in one sentence what each file does.",
+  "An order is $150 after discounts, weighs 7.5 kg, and ships to Alaska. What is the shipping fee?"
+ ],
+ "approvals": [],
+ "code": "/course/s06_subagent/code.py",
+ "verbose": true,
+ "argv": [],
+ "max_calls": 12
+}

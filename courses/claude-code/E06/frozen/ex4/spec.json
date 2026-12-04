@@ -1,0 +1,12 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "Send one subagent for each .py file in shop/. Each subagent looks at only one file and says in one sentence what it does. Then give me a summary of the results."
+ ],
+ "approvals": [],
+ "code": "/course/s06_subagent/code.py",
+ "verbose": true,
+ "argv": [],
+ "max_calls": 24
+}
