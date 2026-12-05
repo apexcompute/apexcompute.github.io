@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed tips vs air cooling: which matrix cells change? · Finite Elements from Scratch</title>
+<meta name="description" content="Last time the fin tips were held at 35 °C and the chip peaked at 76.1 °C. Real fins hand their heat to the air. Work out on a 3-node rod which cells of the big table and the right-hand side each boundary condition changes, guess the air case first, then switch the right end yourself.">
+<meta property="og:title" content="Fixed tips vs air cooling: which matrix cells change?">
+<meta property="og:description" content="Last time the fin tips were held at 35 °C and the chip peaked at 76.1 °C. Real fins hand their heat to the air. Work out on a 3-node rod which cells of the big table and the right-hand side each boundary condition changes, guess the air case first, then switch the right end yourself.">
+<meta property="og:image" content="https://i.ytimg.com/vi/zzB_KSHhydY/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Finite Elements from Scratch</a> · Episode 7</p>
+<h1>Fixed tips vs air cooling: which matrix cells change?</h1>
+<p class="lead">Last time the fin tips were held at 35 °C and the chip peaked at 76.1 °C. Real fins hand their heat to the air. Work out on a 3-node rod which cells of the big table and the right-hand side each boundary condition changes, guess the air case first, then switch the right end yourself.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/zzB_KSHhydY" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. Guess first</h2>
+<p>The rod from episode 2, two elements: big table rows 1, −1, 0 / −1, 2, −1 / 0, −1, 1, right-hand side 20, 40, 20, left end held at 20 °C. Now air at 20 °C blows across the right end, carrying off 2 W per degree the end is hotter than the air (h<sub>c</sub> times the area = 2 W/K). Written into the equations, which cells change?</p>
+<div data-fea="quiz" data-config='{"answer":"C",
+ "options":[{"id":"A","text":"only the third cell of the right-hand side"},{"id":"B","text":"only the cell in row 3, column 3 of the big table"},{"id":"C","text":"both that cell and the third cell of the right-hand side"},{"id":"D","text":"like a fixed temperature, all of row 3 and column 3"}],
+ "explain":{"A":"Half right: the outflow is at the edge, as a given heat flow was. But it isn’t a known number. It depends on T3, and the T3 part stays on the left, in the big table.",
+  "B":"Half right too: the T3 part goes into row 3, column 3. But the known air temperature, 20 °C, gives 2 × 20 = 40 W on the right-hand side.",
+  "C":"Row 3 was −T2 + T3 = 20. Subtract the outflow 2 × (T3 − 20): −T2 + 3 T3 = 60. So row 3, column 3 goes from 1 to 3 and the third cell of the right-hand side from 20 to 60. The air acts like episode 1’s spring tied to a wall at 20 °C.",
+  "D":"A fixed temperature pins T3 and drops that row. With air, node 3’s heat balance stays, with one more term, and nothing is crossed out."},
+ "after":"Check it below with \"air at 20 °C\": T2 = 48 °C, T3 = 36 °C, 48 W out at the left end and 32 W into the air."}'></div>
+
+<h2>2. Switch the right end</h2>
+<p>The same rod (k A / h = 1 W/K per element, 40 W made in each, the left end at 20 °C). Highlighted cells are the ones the right end changes. Add a contact resistance at the middle node and the table grows to 4 × 4: node 2 splits into 2 and 2′, joined by a spring of A / R<sub>t</sub>.</p>
+<div data-fea="rodbc" data-config='{"end":"air"}'></div>
+<p>Insulated changes nothing. A given heat flow changes only the right-hand side (40 W out gives back episode 2's 20, 40, 20 °C). Air changes one diagonal cell and the right-hand side. A fixed temperature crosses out a row and a column. With a contact resistance of 2 W/K and the right end insulated, the temperatures are 20, 80, 100 and 120 °C: the 40 W made in the right half needs a 20 degree jump to cross.</p>
+
+<h2>3. The chip with air</h2>
+<p>Back on the chip, the fin tips are no longer fixed: fin sides and tops, the base top between the fins and the base ends (600 edges, 60 cm²) face air at 35 °C. The hottest spot depends heavily on the heat transfer coefficient h<sub>c</sub>, a number the conduction program can't work out itself:</p>
+<div class="scroll"><table class="k">
+<tr><th>h<sub>c</sub> (W/(m²·K))</th><td>50</td><td>100</td><td>250</td><td>500</td><td>1000</td></tr>
+<tr><th>hottest spot (°C)</th><td>273.31</td><td>164.66</td><td>98.86</td><td>76.15</td><td>63.83</td></tr>
+<tr><th>surface average above the air (K)</th><td>216.67</td><td>108.33</td><td>43.33</td><td>21.67</td><td>10.83</td></tr>
+</table></div>
+<p>The episode uses 250. Adding the thermal paste between chip and base (R<sub>t</sub> = 2 × 10<sup>−5</sup> m²·K/W, an illustrative value) raises the hottest spot from 98.9 °C to 102.8 °C.</p>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>In the end term from moving the derivative, the known part goes to the right-hand side and the part with the unknown temperature into the big table. A fixed temperature (Dirichlet) pins the node; a given heat flow (Neumann) changes only the right-hand side; air (Robin) changes a diagonal cell and the right-hand side.</li>
+  <li>Thermal contact resistance is an interface condition, not a fourth outer one: two sets of nodes at the interface, with a spring between them.</li>
+  <li>An outer edge with nothing written is insulated: forget a condition and the program won't complain. And a correct program is only half the job: where h<sub>c</sub> and R<sub>t</sub> come from decides the prediction (results hold for this simplified 2D model only).</li>
+</ul>
+
+<h2>Run it yourself</h2>
+<p>The chip script (NumPy and SciPy, reusing last episode's) prints which cells each case changes and checks energy conservation, the hand estimates and the 1D fin formula; a second script tries the penalty method.</p>
+<pre><code>python3 chip_e07.py --part bar                     # the rod, case by case
+python3 chip_e07.py --part chip --no-refine
+python3 chip_e07.py --part chip --no-refine --h-c 100   # the exercise below</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/finite-elements/E07">Code and README on GitHub</a></p>
+<details><summary>Exercise: lower the heat transfer coefficient from 250 to 100 W/(m²·K). Work out by hand how much hotter than the air the surface is on average (65 W over h<sub>c</sub> times 0.006 m²), then guess how hot the chip's hottest spot gets.</summary>
+<p>65 / (100 × 0.006) = 108.333 K, and the program gives the same. The hottest spot rises from 99 °C to 164.665 °C (168.605 °C with the paste layer). With h<sub>c</sub> 2.5 times smaller, the temperature difference to the air has to be 2.5 times larger to hand over the same 65 W.</p>
+</details>
+
+<nav class="pager"><a href="../E06/">← What does an FEM program store? A hot chip in 2D</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><span class="note">Next episode soon</span></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/finite-elements/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/fea.js"></script>
+</body>
+</html>
