@@ -1,0 +1,16 @@
+{
+ "example": "ex5",
+ "chapter": "s07_skill_loading",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "image": "lcc-course-en:v0.1",
+ "fork_head": "443220f",
+ "upstream": "448c75b",
+ "exit": 0,
+ "wall_seconds": 13.4,
+ "max_calls": 12,
+ "calls": 2,
+ "input_tokens": 17290,
+ "output_tokens": 1251,
+ "cost_usd_upper": 0.0471
+}

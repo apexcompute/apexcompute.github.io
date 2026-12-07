@@ -1,0 +1,4 @@
+# E07 example 7: example 6's second question alone, in a new session (no review history before it)
+chapter: s07_skill_loading
+seed: ../seeds/library_skills
+inputs: ["What does README.md say?"]

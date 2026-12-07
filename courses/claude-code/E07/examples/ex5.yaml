@@ -1,0 +1,5 @@
+# E07 example 5 (run with run_ext.py): the same request as example 2, with the full text of the four SKILL.md files in the system prompt instead of the catalog - how much more does every round carry?
+chapter: s07_skill_loading
+ext: allin_ext/all_in_system.py
+seed: ../seeds/library_skills
+inputs: ["Please review the code in library/loans.py."]

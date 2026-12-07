@@ -1,0 +1,12 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "What does README.md say?"
+ ],
+ "approvals": [],
+ "code": "/course/s07_skill_loading/code.py",
+ "verbose": true,
+ "argv": [],
+ "max_calls": 12
+}

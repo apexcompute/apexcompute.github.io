@@ -1,0 +1,13 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "Please review the code in library/loans.py."
+ ],
+ "approvals": [],
+ "code": "/course/ext/all_in_system.py",
+ "verbose": true,
+ "argv": [],
+ "max_calls": 12,
+ "ext": "allin_ext/all_in_system.py"
+}

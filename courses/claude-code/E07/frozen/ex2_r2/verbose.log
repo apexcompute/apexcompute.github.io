@@ -1,0 +1,78 @@
+s07: Skill Loading - catalog first, full content on demand
+Enter a question, press Enter to send. Type q to quit.
+
+[36ms07 >> [0mPlease review the code in library/loans.py.
+[90m[HOOK] UserPromptSubmit: working in /workspace[0m
+[1m=== verbose mode ===[0m
+[2mMODEL  = claude-sonnet-5-5 (effort = medium)[0m
+[2mSYSTEM = You are a coding agent at /workspace. Environment: Unix-like: the bash tool runs the system shell. Use tools to solve tasks. Act, don't explain.\n\nSkills available:\n- agent-builder: Design and build… (1277 chars)[0m
+[2mTOOLS  = ["bash", "read_file", "write_file", "edit_file", "glob", "load_skill"][0m
+
+[35m──────────────── Round 1: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Please review the code in library/loans.py."[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  tool_use: load_skill({"name": "code-review"})[0m
+[32m  tool_use: read_file({"path": "library/loans.py"})[0m
+[32m][0m
+[2m(input 1253 tokens, output 99 tokens, 0.9 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[90m[HOOK] load_skill(['code-review'])[0m
+[90m[HOOK] read_file(['library/loans.py'])[0m
+[35m──────────────── Round 2: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Please review the code in library/loans.py."[0m
+[2m  [1] assistant/tool_use: load_skill({"name": "code-review"})[0m
+[2m  [1] assistant/tool_use: read_file({"path": "library/loans.py"})[0m
+[2m  [2] user/tool_result: "---\nname: code-review\ndescription: Perform thorough code r… (4423 chars)"[0m
+[2m  [2] user/tool_result: """"Loan records for a small library: borrow a book, return i… (966 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "end_turn"[0m
+[32mresponse.content = [[0m
+[32m  text: "## Code Review: library/loans.py\n\n### Summary\nThis is a s… (2880 chars)"[0m
+[32m][0m
+[2m(input 3585 tokens, output 1039 tokens, 7.9 s)[0m
+[1mNo tool_use block in the reply → the loop ends, back to waiting for your input[0m
+[90m[HOOK] Stop: session used 2 tool calls[0m
+## Code Review: library/loans.py
+
+### Summary
+This is a small module and it has one security hole, one shared-state bug and one off-by-one error in the fine calculation. I read the file only and did not run it.
+
+### Critical Issues
+1. **SQL injection** (`find_member`, line 14): `name` is interpolated into the query with an f-string.
+   - Impact: Input such as `' OR '1'='1` returns arbitrary members, and a crafted string can read other data.
+   - Fix: `conn.execute("SELECT id, name FROM members WHERE name = ?", (name,))`
+
+2. **Mutable default argument** (`borrow`, line 18): `history=[]` is created once and shared by every call that doesn't pass its own list.
+   - Impact: Book IDs from unrelated calls pile up in one list. This leaks data between members and grows without bound.
+   - Fix: Use `history=None` and then `if history is None: history = []`. Alternatively, drop the parameter and return nothing.
+
+3. **Off-by-one in `overdue_days`** (line 26): `days - LOAN_DAYS + 1` charges a fine on the due date itself.
+   - Impact: A book borrowed on day 0 and returned on day 14 is on time under a 14-day loan. This code gives 1 overdue day and a $0.50 fine. Every overdue loan is also overcharged by one day.
+   - Fix: `return max(0, days - LOAN_DAYS)`
+
+### Improvements
+1. **No commit in `borrow`** (line 20): The INSERT is never committed, and `connect()` doesn't use autocommit. The loan is lost when the connection closes. Call `conn.commit()`, or use `with conn:`.
+2. **No `return_book` function**: The docstring says the module handles returns, but nothing records a return date. The `loans` table appears to have no `returned` column in the insert, so check the schema.
+3. **Float money** (line 7): `0.5 * days` is fine at this rate, but floats drift if the rate changes. Use `Decimal` or integer cents.
+4. **No input validation**: `returned < start` gives a negative `days`. `max(0, …)` hides this, so you may want to raise an error instead.
+5. **No `member_id` / `book_id` checks**: Nothing checks that the member exists or that the book isn't already on loan. Without a foreign key or unique constraint, a book can be double-borrowed.
+6. **Connection handling**: `connect()` returns a bare connection with no closing or context management. Document that callers must close it.
+7. **No tests**: Add tests for the boundary days (13, 14, 15), for injection input in `find_member`, and for `borrow` called twice with the default history.
+
+### Positive Notes
+- `borrow` already uses a parameterized INSERT.
+- The constants are named and commented.
+- The functions are small and easy to read, and `overdue_days` is separate from `fine`, so it can be tested on its own.
+
+### Verdict
+[ ] Ready to merge
+[ ] Needs minor changes
+[x] Needs major revision. Fix the SQL injection, the mutable default and the fine off-by-one before merging.
+
+[36ms07 >> [0mq

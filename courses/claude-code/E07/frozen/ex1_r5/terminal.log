@@ -1,0 +1,35 @@
+s07: Skill Loading - catalog first, full content on demand
+Enter a question, press Enter to send. Type q to quit.
+
+[36ms07 >> [0mWhat skills are available here?
+[90m[HOOK] UserPromptSubmit: working in /workspace[0m
+[1m=== verbose mode ===[0m
+[2mMODEL  = claude-sonnet-5-5 (effort = medium)[0m
+[2mSYSTEM = You are a coding agent at /workspace. Environment: Unix-like: the bash tool runs the system shell. Use tools to solve tasks. Act, don't explain.\n\nSkills available:\n- agent-builder: Design and build… (1277 chars)[0m
+[2mTOOLS  = ["bash", "read_file", "write_file", "edit_file", "glob", "load_skill"][0m
+
+[35m──────────────── Round 1: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "What skills are available here?"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "end_turn"[0m
+[32mresponse.content = [[0m
+[32m  text: "Four skills are available here:\n\n1. **agent-builder**: Des… (957 chars)"[0m
+[32m][0m
+[2m(input 1247 tokens, output 326 tokens, 2.2 s)[0m
+[1mNo tool_use block in the reply → the loop ends, back to waiting for your input[0m
+[90m[HOOK] Stop: session used 0 tool calls[0m
+Four skills are available here:
+
+1. **agent-builder**: Designs and builds AI agents for any domain. It covers agent architecture, agentic patterns, capabilities, subagents, planning, skill mechanisms, and how tools like Claude Code and Cursor work internally. Use it when you ask to create an agent, build an assistant, or design an autonomous AI system.
+
+2. **code-review**: Reviews code for security, performance, and maintainability. Use it when you ask to review code, check for bugs, or audit a codebase.
+
+3. **mcp-builder**: Builds MCP (Model Context Protocol) servers that give Claude new capabilities. Use it when you want to create an MCP server, add tools to Claude, or integrate external services.
+
+4. **pdf**: Processes PDF files. It can extract text, create PDFs, and merge documents. Use it when you ask to read, create, or work with PDFs.
+
+I can load the full instructions for any of them with `load_skill` if you'd like to use one.
+
+[36ms07 >> [0mq

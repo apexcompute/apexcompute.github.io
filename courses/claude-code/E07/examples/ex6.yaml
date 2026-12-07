@@ -1,0 +1,4 @@
+# E07 example 6: in one session, first the review, then an unrelated small question - is the loaded SKILL.md still in messages for the second question?
+chapter: s07_skill_loading
+seed: ../seeds/library_skills
+inputs: ["Please review the code in library/loans.py.", "What does README.md say?"]

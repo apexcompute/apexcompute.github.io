@@ -28,5 +28,10 @@
   "title": "What does a subagent save? 4557 vs 1927 tokens",
   "lead": "Chapter 6 of learn-claude-code adds a task tool: the parent agent hands a job to a subagent, which starts from an empty messages list and hands back only its last piece of text. We gave the same seven shop files to two versions, one that reads them itself and one that sends a subagent, then asked a follow-up question. Compare every model call, then guess what the parent does when the summary is missing a fact.",
   "video": "https://youtu.be/-wOGakY71NU"
+ },
+ "E07": {
+  "title": "Agent skills: put all the know-how in the prompt?",
+  "lead": "An agent needs know-how for its work, like how to review code. Chapter 7 of learn-claude-code puts only a catalog in the system prompt, one line per skill, and lets the model fetch a full file with a tool when it decides it needs one. See what the catalog costs, step through a real run, and guess what the model does when you say \"fix it\" instead of \"review it\".",
+  "video": "https://youtu.be/3KB8RAGFXoc"
  }
 }

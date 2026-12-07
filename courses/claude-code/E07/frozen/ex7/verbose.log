@@ -1,0 +1,43 @@
+s07: Skill Loading - catalog first, full content on demand
+Enter a question, press Enter to send. Type q to quit.
+
+[36ms07 >> [0mWhat does README.md say?
+[90m[HOOK] UserPromptSubmit: working in /workspace[0m
+[1m=== verbose mode ===[0m
+[2mMODEL  = claude-sonnet-5-5 (effort = medium)[0m
+[2mSYSTEM = You are a coding agent at /workspace. Environment: Unix-like: the bash tool runs the system shell. Use tools to solve tasks. Act, don't explain.\n\nSkills available:\n- agent-builder: Design and build… (1277 chars)[0m
+[2mTOOLS  = ["bash", "read_file", "write_file", "edit_file", "glob", "load_skill"][0m
+
+[35m──────────────── Round 1: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "What does README.md say?"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  tool_use: read_file({"path": "README.md"})[0m
+[32m][0m
+[2m(input 1247 tokens, output 49 tokens, 1.1 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[90m[HOOK] read_file(['README.md'])[0m
+[35m──────────────── Round 2: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "What does README.md say?"[0m
+[2m  [1] assistant/tool_use: read_file({"path": "README.md"})[0m
+[2m  [2] user/tool_result: "# library\n\nThe loans module of a small library, `library/l… (69 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "end_turn"[0m
+[32mresponse.content = [[0m
+[32m  text: "README.md contains only a short description:\n\n> # library\… (122 chars)"[0m
+[32m][0m
+[2m(input 1322 tokens, output 38 tokens, 0.6 s)[0m
+[1mNo tool_use block in the reply → the loop ends, back to waiting for your input[0m
+[90m[HOOK] Stop: session used 1 tool calls[0m
+README.md contains only a short description:
+
+> # library
+>
+> The loans module of a small library, `library/loans.py`.
+
+[36ms07 >> [0mq

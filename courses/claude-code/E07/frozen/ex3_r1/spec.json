@@ -1,0 +1,12 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "The overdue fine in library/loans.py is wrong: people who return their books on time are being fined too. Please fix it."
+ ],
+ "approvals": [],
+ "code": "/course/s07_skill_loading/code.py",
+ "verbose": true,
+ "argv": [],
+ "max_calls": 12
+}

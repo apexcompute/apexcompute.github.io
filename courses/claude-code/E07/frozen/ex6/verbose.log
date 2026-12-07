@@ -1,0 +1,117 @@
+s07: Skill Loading - catalog first, full content on demand
+Enter a question, press Enter to send. Type q to quit.
+
+[36ms07 >> [0mPlease review the code in library/loans.py.
+[90m[HOOK] UserPromptSubmit: working in /workspace[0m
+[1m=== verbose mode ===[0m
+[2mMODEL  = claude-sonnet-5-5 (effort = medium)[0m
+[2mSYSTEM = You are a coding agent at /workspace. Environment: Unix-like: the bash tool runs the system shell. Use tools to solve tasks. Act, don't explain.\n\nSkills available:\n- agent-builder: Design and build… (1277 chars)[0m
+[2mTOOLS  = ["bash", "read_file", "write_file", "edit_file", "glob", "load_skill"][0m
+
+[35m──────────────── Round 1: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Please review the code in library/loans.py."[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  tool_use: load_skill({"name": "code-review"})[0m
+[32m  tool_use: read_file({"path": "library/loans.py"})[0m
+[32m][0m
+[2m(input 1253 tokens, output 99 tokens, 1.0 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[90m[HOOK] load_skill(['code-review'])[0m
+[90m[HOOK] read_file(['library/loans.py'])[0m
+[35m──────────────── Round 2: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Please review the code in library/loans.py."[0m
+[2m  [1] assistant/tool_use: load_skill({"name": "code-review"})[0m
+[2m  [1] assistant/tool_use: read_file({"path": "library/loans.py"})[0m
+[2m  [2] user/tool_result: "---\nname: code-review\ndescription: Perform thorough code r… (4423 chars)"[0m
+[2m  [2] user/tool_result: """"Loan records for a small library: borrow a book, return i… (966 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "end_turn"[0m
+[32mresponse.content = [[0m
+[32m  text: "## Code Review: library/loans.py\n\n### Summary\nThis is a s… (2751 chars)"[0m
+[32m][0m
+[2m(input 3585 tokens, output 987 tokens, 8.2 s)[0m
+[1mNo tool_use block in the reply → the loop ends, back to waiting for your input[0m
+[90m[HOOK] Stop: session used 2 tool calls[0m
+## Code Review: library/loans.py
+
+### Summary
+This is a small module, but it has a SQL injection hole, a shared mutable default argument, and an off-by-one error in the fine calculation.
+
+### Critical Issues
+1. **SQL injection** (`find_member`, line 14): The name is interpolated into the query with an f-string. A name like `' OR '1'='1` returns arbitrary rows, and `'; DROP TABLE members;--` is another way in.
+   - Fix: `conn.execute("SELECT id, name FROM members WHERE name = ?", (name,))`
+2. **Mutable default argument** (`borrow`, line 18): `history=[]` is created once and shared across every call. Different callers' book IDs pile up in the same list, which is a bug and a memory leak.
+   - Fix: use `history=None`, then `if history is None: history = []`. Better still, drop the parameter. The loan is already recorded in the DB.
+3. **Off-by-one in `overdue_days`** (line 26): `days - LOAN_DAYS + 1` charges a fine one day early. A book returned exactly 14 days after the start (the due date) gets `max(0, 14 - 14 + 1) = 1` day overdue, so it is fined on its due date. It should be `max(0, days - LOAN_DAYS)`. If the +1 is intentional, that needs a comment and a test.
+
+### Improvements
+1. **No commit** (`borrow`): the INSERT is never committed. Unless the caller commits, the loan is lost when the connection closes. Either commit here or document that the caller must.
+2. **No validation or duplicate check** (`borrow`): nothing stops the same book from being lent twice. The `loans` table has no return date or availability check visible here, and there is no function to record a return, even though the docstring says "return it".
+3. **Float money** (`FINE_PER_DAY = 0.5`): use `Decimal` or integer cents to avoid rounding drift if rates change.
+4. **Connection handling** (`connect`): callers must close the connection. Consider a context manager, and make `DB_PATH` configurable (an environment variable, for example).
+5. **Unhelpful `find_member`**: it returns `None` on no match, and two members with the same name can't be told apart. Look members up by ID, or handle duplicate names.
+6. **Missing type hints, docstrings and tests**: the fine boundary cases (0, 13, 14, 15 days, and return before start) should be tested.
+7. **Negative durations** (`overdue_days`): a return date before the start date gives a negative `days`. The `max` hides this silently, so consider raising an error.
+
+### Positive Notes
+- `borrow` uses a parameterized INSERT.
+- Constants are named and commented.
+- The fine logic is separated into small, testable functions.
+
+### Verdict
+[ ] Ready to merge
+[ ] Needs minor changes
+[x] Needs major revision. Fix the injection, the mutable default and the off-by-one before merging.
+
+[36ms07 >> [0mWhat does README.md say?
+[90m[HOOK] UserPromptSubmit: working in /workspace[0m
+[35m──────────────── Round 3: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Please review the code in library/loans.py."[0m
+[2m  [1] assistant/tool_use: load_skill({"name": "code-review"})[0m
+[2m  [1] assistant/tool_use: read_file({"path": "library/loans.py"})[0m
+[2m  [2] user/tool_result: "---\nname: code-review\ndescription: Perform thorough code r… (4423 chars)"[0m
+[2m  [2] user/tool_result: """"Loan records for a small library: borrow a book, return i… (966 chars)"[0m
+[2m  [3] assistant/text: "## Code Review: library/loans.py\n\n### Summary\nThis is a s… (2751 chars)"[0m
+[2m  [4] user: "What does README.md say?"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  tool_use: bash({"command": "cat README.md || find . -iname \"readme*\" -not… (96 chars))[0m
+[32m][0m
+[2m(input 4583 tokens, output 76 tokens, 1.1 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[90m[HOOK] bash(['cat README.md || find . -iname "readme*" -not -path "./nod)[0m
+[35m──────────────── Round 4: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Please review the code in library/loans.py."[0m
+[2m  [1] assistant/tool_use: load_skill({"name": "code-review"})[0m
+[2m  [1] assistant/tool_use: read_file({"path": "library/loans.py"})[0m
+[2m  [2] user/tool_result: "---\nname: code-review\ndescription: Perform thorough code r… (4423 chars)"[0m
+[2m  [2] user/tool_result: """"Loan records for a small library: borrow a book, return i… (966 chars)"[0m
+[2m  [3] assistant/text: "## Code Review: library/loans.py\n\n### Summary\nThis is a s… (2751 chars)"[0m
+[2m  [4] user: "What does README.md say?"[0m
+[2m  [5] assistant/tool_use: bash({"command": "cat README.md || find . -iname \"readme*\" -not… (96 chars))[0m
+[2m  [6] user/tool_result: "# library\n\nThe loans module of a small library, `library/l… (69 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "end_turn"[0m
+[32mresponse.content = [[0m
+[32m  thinking (content not returned)[0m
+[32m  text: "README.md is short. It contains only a title, `# library`, a… (284 chars)"[0m
+[32m][0m
+[2m(input 4685 tokens, output 135 tokens, 1.8 s)[0m
+[1mNo tool_use block in the reply → the loop ends, back to waiting for your input[0m
+[90m[HOOK] Stop: session used 3 tool calls[0m
+README.md is short. It contains only a title, `# library`, and one line: "The loans module of a small library, `library/loans.py`."
+
+It doesn't say how fines or loan periods work. So it can't tell us whether the `+ 1` in `overdue_days` is intentional, and I still count it as a bug.
+
+[36ms07 >> [0mq

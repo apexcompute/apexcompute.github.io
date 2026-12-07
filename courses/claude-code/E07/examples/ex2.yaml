@@ -1,0 +1,4 @@
+# E07 example 2: ask for a code review without the word "skill" - the catalog says code-review is for reviewing code; does the model load it first?
+chapter: s07_skill_loading
+seed: ../seeds/library_skills
+inputs: ["Please review the code in library/loans.py."]

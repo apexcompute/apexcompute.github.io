@@ -1,0 +1,4 @@
+# E07 example 3: the same file, put as "fix a bug" - the code-review description also says check for bugs; does it load it this time?
+chapter: s07_skill_loading
+seed: ../seeds/library_skills
+inputs: ["The overdue fine in library/loans.py is wrong: people who return their books on time are being fined too. Please fix it."]

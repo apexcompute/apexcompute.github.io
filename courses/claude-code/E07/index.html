@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent skills: put all the know-how in the prompt? · Learn Claude Code</title>
+<meta name="description" content="An agent needs know-how for its work, like how to review code. Chapter 7 of learn-claude-code puts only a catalog in the system prompt, one line per skill, and lets the model fetch a full file with a tool when it decides it needs one. See what the catalog costs, step through a real run, and guess what the model does when you say &quot;fix it&quot; instead of &quot;review it&quot;.">
+<meta property="og:title" content="Agent skills: put all the know-how in the prompt?">
+<meta property="og:description" content="An agent needs know-how for its work, like how to review code. Chapter 7 of learn-claude-code puts only a catalog in the system prompt, one line per skill, and lets the model fetch a full file with a tool when it decides it needs one. See what the catalog costs, step through a real run, and guess what the model does when you say &quot;fix it&quot; instead of &quot;review it&quot;.">
+<meta property="og:image" content="https://i.ytimg.com/vi/3KB8RAGFXoc/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Learn Claude Code</a> · Episode 7</p>
+<h1>Agent skills: put all the know-how in the prompt?</h1>
+<p class="lead">An agent needs know-how for its work, like how to review code. Chapter 7 of learn-claude-code puts only a catalog in the system prompt, one line per skill, and lets the model fetch a full file with a tool when it decides it needs one. See what the catalog costs, step through a real run, and guess what the model does when you say "fix it" instead of "review it".</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/3KB8RAGFXoc" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. What the catalog costs</h2>
+<p>The same request, "Please review the code in library/loans.py", sent three times with a different system prompt. Input tokens of the first call:</p>
+<div class="widget">
+<div class="meter"><span>no skills</span><span class="bar" style="width:12%"></span><span>900</span></div>
+<div class="meter"><span>catalog</span><span class="bar" style="width:17%"></span><span>1253</span></div>
+<div class="meter"><span>all 4 files</span><span class="bar" style="width:100%"></span><span>7479</span></div>
+<p class="note">Four catalog lines add 353 tokens. Putting the four full files in the system prompt adds 6226 more, and the system prompt is sent again in every round. Real runs ex4, ex2 and ex5.</p>
+</div>
+<p>With the catalog, the model fetched the code review file itself. Step through the run: the first reply asks for two tools at once, <code>load_skill</code> and <code>read_file</code>.</p>
+<div data-lcc="replay" data-config='{"run":"frozen/ex2","scale":4000}'></div>
+<p>We registered 5 runs of this request in advance. All 5 fetched the code review file in the first reply, ended with the three-box verdict the file asks for, and found the three faults we left in the code.</p>
+
+<h2>2. Guess first: "please fix it"</h2>
+<p>Same file, different wording: "The overdue fine in this file is wrong. People who return their books on time are being fined too. Please fix it." The catalog line for code review says: use when the user asks to review code, check for bugs, or audit a codebase. And the system prompt still ends: use load_skill to read the full instructions when a skill applies.</p>
+<p><b>In 5 runs, how many times does the model call load_skill to fetch the code review file?</b></p>
+<ul>
+  <li><b>A</b> all 5: the description says check for bugs, and with "review" it fetched the file every time.</li>
+  <li><b>B</b> 3 or 4: usually, but a very specific problem sometimes sends it straight to work.</li>
+  <li><b>C</b> 1 or 2: a fix isn't a review, so it mostly edits right away.</li>
+  <li><b>D</b> none: you already said what is wrong; it's a one-line change, and a review checklist won't help.</li>
+</ul>
+<details><summary>Show the answer</summary>
+<p><b>D.</b> None of the 5 runs fetched it. Each one read the file, then used <code>edit_file</code> to remove the extra <code>+ 1</code>. All 5 fixes were right: a book returned on day 14 has no fine, and on day 15 it is fined one day. In their final replies, all 5 also mentioned the SQL injection risk they left alone, and 4 mentioned the mutable default argument.</p>
+<p>The catalog only tells the model that a file exists and roughly when to use it; whether a skill "applies" is the model's call. These are 5 runs with one model, one setting and one file. A wording that sounds more like a check, such as "look for other bugs in this file", might fetch it; we did not test that.</p>
+</details>
+<p>Step through the first run: no <code>load_skill</code>, just read, edit, done.</p>
+<div data-lcc="replay" data-config='{"run":"frozen/ex3_r1","scale":4000}'></div>
+
+<h2>3. So what did the instructions add?</h2>
+<p>We also sent the review request to a workspace with no skills folder, 5 runs. Counted over the 5 runs of each group:</p>
+<div class="scroll"><table class="k">
+  <tr><th></th><th>with the skill (5 runs)</th><th>no skills (5 runs)</th></tr>
+  <tr><th>found all 3 faults</th><td>5</td><td>5</td></tr>
+  <tr><th>three-box verdict</th><td class="hit">5</td><td class="hit">0</td></tr>
+</table></div>
+<p>On this small file the instructions did not add a single find. What they brought was the rules written in them: the report format.</p>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>A skill is text for the model; it runs nothing. The system prompt carries a catalog, and <code>load_skill</code> returns a file's full text as a tool result.</li>
+  <li>Whether to fetch a skill is the model's decision: "review" fetched it 5 times out of 5, "fix it" 0 out of 5.</li>
+  <li>Once fetched, the instructions stay in messages and go out again in every later round: in the same session a small follow-up question sent 4583 input tokens, against 1247 when asked on its own.</li>
+</ul>
+
+<h2>Run it yourself, for free</h2>
+<p>No API key needed: the recorder rebuilds every terminal in the video from the saved runs.</p>
+<pre><code>git clone https://github.com/shareAI-lab/learn-claude-code
+git -C learn-claude-code checkout 448c75b
+cd E07
+python3 -B runner/replay.py frozen/ex2             # load_skill and read_file in one reply
+python3 -B runner/replay.py frozen/ex3             # read_file, then edit_file; no load_skill
+python3 -B runner/replay.py frozen/ex6 --check     # the instructions are still in messages
+python3 -B count_runs.py                           # count the repeated runs</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/claude-code/E07">Code and README on GitHub</a></p>
+<details><summary>A question to try: two folders under skills/ each hold a SKILL.md with the same name. How many catalog lines are there, and which file does load_skill return?</summary>
+<p>One line, and the later file. <code>scan</code> reads the files in sorted path order and stores each under its name (<code>self.skills[name] = …</code>), so the later file overwrites the earlier one. See lines 95 and 109 of chapter 7&apos;s <code>code.py</code>.</p>
+</details>
+<p class="note">Study log of <a href="https://github.com/shareAI-lab/learn-claude-code">shareAI-lab/learn-claude-code</a> (MIT, Copyright (c) 2024 shareAI Lab). Not affiliated with shareAI Lab or Anthropic.</p>
+
+<nav class="pager"><a href="../E06/">← What does a subagent save? 4557 vs 1927 tokens</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><span class="note">Next episode soon</span></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/claude-code/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/lcc.js"></script>
+</body>
+</html>

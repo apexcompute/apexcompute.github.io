@@ -1,0 +1,4 @@
+# E07 example 1: only ask "what skills are there?" - the answer is in the catalog in the system prompt; does the model call load_skill?
+chapter: s07_skill_loading
+seed: ../seeds/library_skills
+inputs: ["What skills are available here?"]
