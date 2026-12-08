@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat balances, answer wrong: how to test FEM code · Finite Elements from Scratch</title>
+<meta name="description" content="Halve every small table on purpose and the heat books still balance: 65 W in, 65 W out. Yet the hottest spot moves from 98.9 °C to 117.3 °C. Here is how to catch that: make up an answer, refine the mesh, and watch how fast the error drops. Guess what one flipped sign does to that check.">
+<meta property="og:title" content="Heat balances, answer wrong: how to test FEM code">
+<meta property="og:description" content="Halve every small table on purpose and the heat books still balance: 65 W in, 65 W out. Yet the hottest spot moves from 98.9 °C to 117.3 °C. Here is how to catch that: make up an answer, refine the mesh, and watch how fast the error drops. Guess what one flipped sign does to that check.">
+<meta property="og:image" content="https://i.ytimg.com/vi/xkqcqrTrQ-4/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Finite Elements from Scratch</a> · Episode 8</p>
+<h1>Heat balances, answer wrong: how to test FEM code</h1>
+<p class="lead">Halve every small table on purpose and the heat books still balance: 65 W in, 65 W out. Yet the hottest spot moves from 98.9 °C to 117.3 °C. Here is how to catch that: make up an answer, refine the mesh, and watch how fast the error drops. Guess what one flipped sign does to that check.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/xkqcqrTrQ-4" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. Guess first</h2>
+<p>On an aluminum plate with a made-up answer, the correct program's overall temperature error drops to about a quarter each time the mesh is halved (4 mm down to 0.25 mm). Now flip one sign in last episode's blowing-air function: <code>f[e] += …</code> becomes <code>f[e] -= …</code>. Run the same refinement check. What happens to the overall temperature error?</p>
+<div data-fea="quiz" data-config='{"answer":"A",
+ "options":[{"id":"A","text":"it stalls: drops to some value and stops"},{"id":"B","text":"it still drops, but only by half each time (slope 1)"},{"id":"C","text":"you can&apos;t tell: a quarter each time, like the correct program"},{"id":"D","text":"the whole line shifts up, slope still 2"}],
+ "explain":{"A":"0.962, 0.975, 0.983, 0.985, 0.986 K on the five meshes: a flat line. Subtracting the coefficient times 35 °C is the same as air at −35 °C, so on every mesh the program solves a different problem: 14 W too little heat on the top edge, however fine the mesh.",
+  "B":"Each top-edge node&apos;s share of the mistake does shrink with the elements, but there are more nodes, and together it is still 14 W. The error does not drop at all.",
+  "C":"The mistake sits on one edge, but it changes the problem for the whole plate, so every point moves. Averaging over the area cannot remove it.",
+  "D":"Only the part of the error that comes from a coarse mesh shrinks at order 2. The flipped sign adds a floor that does not depend on the mesh; on fine meshes only the floor is left, and the line goes flat."},
+ "after":"The plot below shows both programs on the same axes."}'></div>
+
+<h2>2. The convergence plot</h2>
+<p>The same five meshes, both programs, from the run in the video. On log scales, halving the mesh moves a point one step left; a quarter of the error moves it two steps down. So the correct program lies on a line of slope 2: order 2 for temperature. The heat flow error halves each time instead (30.4, 15.3, 7.65, 3.83, 1.91 kW/m²): order 1.</p>
+<div class="widget">
+<svg viewBox="0 0 480 340" role="img" aria-label="Overall temperature error against mesh size on log scales: the correct program falls along a line of slope 2, the program with one flipped sign stays near 0.98 K"><line x1="62" y1="288" x2="462" y2="288" stroke="var(--muted)"/><line x1="62" y1="40" x2="62" y2="288" stroke="var(--muted)"/><text x="434.3" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">4</text><text x="348.1" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">2</text><text x="262.0" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">1</text><text x="175.9" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">0.5</text><text x="89.7" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">0.25</text><line x1="62" y1="268.2" x2="462" y2="268.2" stroke="var(--line)"/><text x="56" y="272.2" text-anchor="end" font-size="15" fill="var(--muted)">0.001</text><line x1="62" y1="202.6" x2="462" y2="202.6" stroke="var(--line)"/><text x="56" y="206.6" text-anchor="end" font-size="15" fill="var(--muted)">0.01</text><line x1="62" y1="137.0" x2="462" y2="137.0" stroke="var(--line)"/><text x="56" y="141.0" text-anchor="end" font-size="15" fill="var(--muted)">0.1</text><line x1="62" y1="71.3" x2="462" y2="71.3" stroke="var(--line)"/><text x="56" y="75.3" text-anchor="end" font-size="15" fill="var(--muted)">1</text><text x="262" y="332" text-anchor="middle" font-size="15" fill="var(--muted)">mesh size h (mm), log scale</text><text x="66" y="28" font-size="15" fill="var(--muted)">overall temperature error (K), log scale</text><polyline points="434.3,114.0 348.1,153.2 262.0,192.6 175.9,232.1 89.7,271.6" fill="none" stroke="var(--accent)" stroke-width="2.5"/><circle cx="434.3" cy="114.0" r="4.5" fill="var(--accent)"/><circle cx="348.1" cy="153.2" r="4.5" fill="var(--accent)"/><circle cx="262.0" cy="192.6" r="4.5" fill="var(--accent)"/><circle cx="175.9" cy="232.1" r="4.5" fill="var(--accent)"/><circle cx="89.7" cy="271.6" r="4.5" fill="var(--accent)"/><polyline points="434.3,72.4 348.1,72.0 262.0,71.8 175.9,71.8 89.7,71.7" fill="none" stroke="var(--s2)" stroke-width="2.5"/><rect x="429.8" y="67.9" width="9" height="9" fill="var(--s2)"/><rect x="343.6" y="67.5" width="9" height="9" fill="var(--s2)"/><rect x="257.5" y="67.3" width="9" height="9" fill="var(--s2)"/><rect x="171.4" y="67.3" width="9" height="9" fill="var(--s2)"/><rect x="85.2" y="67.2" width="9" height="9" fill="var(--s2)"/><text x="268.1" y="232.5" font-size="16" fill="var(--accent)">correct program</text><text x="268.1" y="252.5" font-size="16" fill="var(--accent)">slope 2</text><text x="70" y="95.7" font-size="16" fill="var(--s2)">one sign flipped: flat near 0.98 K</text></svg></div>
+<p>By eye you would not see the bug: on the 0.5 mm mesh the flipped program is off by at most 1.7 K, 2.8 % of the temperature range. The plot shows it at once.</p>
+<p>One more trap. Make up the same kind of answer, but with the air at 0 °C. Does the refinement check still catch the flipped sign?</p>
+<div data-fea="quiz" data-config='{"answer":"B",
+ "options":[{"id":"A","text":"the flipped sign still shows: the line goes flat"},{"id":"B","text":"the bug hides: same errors as the correct program on all five meshes"},{"id":"C","text":"the error grows as the mesh gets finer"}],
+ "explain":{"A":"The flipped line is f[e] −= h_c × T_air × …. With T_air = 0 that is 0 either way, so nothing changes.",
+  "B":"0.22354, 0.05655, 0.01419, 0.00355, 0.00089 K, identical for both programs. Whatever you want to check must not be exactly 0 in the made-up problem.",
+  "C":"Nothing in the program changes at all when the term it multiplies is 0."}}'></div>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>A heat balance checks where heat comes from and where it goes. A small table off by a constant factor slips past it, because no small-table number appears in the sum.</li>
+  <li>A manufactured solution: make up an answer, work back to the heat source and boundary values it needs, and see whether the program gets it back as the mesh is refined.</li>
+  <li>Matching orders (here 2 for temperature, 1 for heat flow on linear triangles) are strong evidence, not proof. They check the program and the discretization, not whether the physical model is right.</li>
+</ul>
+
+<h2>Run it yourself</h2>
+<p>One script makes up the answer, solves it on five meshes and prints the error table with the computed order; a second turns the checks into an automatic test.</p>
+<pre><code>python3 mms_e08.py --part plate
+python3 mms_e08.py --part plate --bug f-sign
+python3 test_e08.py
+python3 test_e08.py --bug f-sign
+python3 mms_e08.py --part plate --bug k-sign     # the exercise below</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/finite-elements/E08">Code and README on GitHub</a></p>
+<details><summary>Exercise: leave the right-hand side alone, and flip the sign of the blowing air's share in the big table instead. Guess first: does the error stall, or keep dropping? Near which number, larger or smaller than the 0.98 K of the flipped right-hand side?</summary>
+<p>It stalls too: 1.104, 1.084, 1.083, 1.083, 1.083 K, a little above the 0.98 K of the other bug. The heat flow error stops falling as well (36.5 down to 19.8 kW/m², order near 0). Any sign that changes the problem leaves a floor the mesh cannot remove.</p>
+</details>
+
+<nav class="pager"><a href="../E07/">← Fixed tips vs air cooling: which matrix cells change?</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><span class="note">Next episode soon</span></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/finite-elements/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/fea.js"></script>
+</body>
+</html>

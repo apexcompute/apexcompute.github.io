@@ -33,5 +33,10 @@
   "title": "Fixed tips vs air cooling: which matrix cells change?",
   "lead": "Last time the fin tips were held at 35 °C and the chip peaked at 76.1 °C. Real fins hand their heat to the air. Work out on a 3-node rod which cells of the big table and the right-hand side each boundary condition changes, guess the air case first, then switch the right end yourself.",
   "video": "https://youtu.be/zzB_KSHhydY"
+ },
+ "E08": {
+  "title": "Heat balances, answer wrong: how to test FEM code",
+  "lead": "Halve every small table on purpose and the heat books still balance: 65 W in, 65 W out. Yet the hottest spot moves from 98.9 °C to 117.3 °C. Here is how to catch that: make up an answer, refine the mesh, and watch how fast the error drops. Guess what one flipped sign does to that check.",
+  "video": "https://youtu.be/xkqcqrTrQ-4"
  }
 }
