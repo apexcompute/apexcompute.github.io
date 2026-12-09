@@ -33,5 +33,10 @@
   "title": "Agent skills: put all the know-how in the prompt?",
   "lead": "An agent needs know-how for its work, like how to review code. Chapter 7 of learn-claude-code puts only a catalog in the system prompt, one line per skill, and lets the model fetch a full file with a tool when it decides it needs one. See what the catalog costs, step through a real run, and guess what the model does when you say \"fix it\" instead of \"review it\".",
   "video": "https://youtu.be/3KB8RAGFXoc"
+ },
+ "E08": {
+  "title": "Context full: what does an agent throw away first?",
+  "lead": "Every round, the agent sends the model the whole conversation so far, and it only gets longer. Chapter 8 of learn-claude-code compacts it in four steps, cheapest first: persist big results to disk, trim old messages, replace old tool results with a path, and only then summarize. Step through a real run and watch the sizes change.",
+  "video": "https://youtu.be/XLI6cdTLz-Q"
  }
 }

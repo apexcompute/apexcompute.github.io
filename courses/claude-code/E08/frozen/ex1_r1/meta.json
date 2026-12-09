@@ -1,0 +1,16 @@
+{
+ "example": "ex1_r1",
+ "chapter": "s08_context_compact",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "image": "lcc-course-en:v0.1",
+ "fork_head": "443220f",
+ "upstream": "448c75b",
+ "exit": 1,
+ "wall_seconds": 5.4,
+ "max_calls": 21,
+ "calls": 2,
+ "input_tokens": 13408,
+ "output_tokens": 254,
+ "cost_usd_upper": 0.0294
+}

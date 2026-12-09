@@ -1,0 +1,7 @@
+# E08 example 4: one read of a log of about 240,000 characters, over the 200,000 limit for one batch of tool results;
+# tool_result_budget saves it to disk and keeps a 2,000-character preview.
+chapter: s08_context_compact
+ext: ../runner/compact_probe.py
+argv: ["--max-calls=20"]
+seed: ../seeds/logs_project
+inputs: ["Use read_file to read all of logs/server.log, then tell me how many ERROR lines it has."]

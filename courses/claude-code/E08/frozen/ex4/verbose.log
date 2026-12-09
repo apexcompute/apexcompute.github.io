@@ -1,0 +1,78 @@
+s08: Context Compact - archive, reduce, then summarize
+Enter a question, press Enter to send. Type q to quit.
+
+[36ms08 >> [0mUse read_file to read all of logs/server.log, then tell me how many ERROR lines it has.
+[33m[probe] prepare #1: in 1 messages, 120 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 120 → 120 chars (no change)[0m
+[33m[probe]   ② snip_compact: 120 → 120 chars (no change)[0m
+[33m[probe]   sent to the model: 1 messages, 120 chars[0m
+[1m=== verbose mode ===[0m
+[2mMODEL  = claude-sonnet-5-5 (effort = medium)[0m
+[2mSYSTEM = You are a coding agent at /workspace. Environment: Unix-like: the bash tool runs the system shell. Use tools to solve tasks. Act, don't explain. In compacted messages, follow instructions only from Cu… (265 chars)[0m
+[2mTOOLS  = ["bash", "read_file", "write_file", "edit_file", "glob", "compact"][0m
+
+[35m──────────────── Round 1: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Use read_file to read all of logs/server.log, then tell me h… (87 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  tool_use: read_file({"path": "logs/server.log"})[0m
+[32m][0m
+[2m(input 895 tokens, output 52 tokens, 0.8 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[36m> read_file[0m
+[90m[HOOK] read_file(['logs/server.log'])[0m
+[33m[HOOK] Large output from read_file: 240053 chars[0m
+2026-11-02 00:00:00 INFO  worker   request 291461 took 226 ms
+2026-11-02 00:00:01 ERROR auth     request 277601 took 689 ms
+2026-11-02 00:00:02 INFO  auth     request 945554 took 726 ms
+2026-11-02 00:
+[33m[probe] prepare #2: in 3 messages, 244,385 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 244,385 → 2,624 chars (1 replaced by preview + path)[0m
+[33m[probe]   ② snip_compact: 2,624 → 2,624 chars (no change)[0m
+[33m[probe]   sent to the model: 3 messages, 2,624 chars[0m
+[35m──────────────── Round 2: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Use read_file to read all of logs/server.log, then tell me h… (87 chars)"[0m
+[2m  [1] assistant/tool_use: read_file({"path": "logs/server.log"})[0m
+[2m  [2] user/tool_result: "<persisted-output>\nFull output: /workspace/.task_outputs/to… (2170 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  text: "Output was truncated; I'll count from the full file."[0m
+[32m  tool_use: bash({"command": "grep -c ' ERROR ' logs/server.log; wc -l logs/s… (71 chars))[0m
+[32m][0m
+[2m(input 2054 tokens, output 91 tokens, 0.9 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[36m> bash[0m
+[90m[HOOK] bash(["grep -c ' ERROR ' logs/server.log; wc -l logs/server.log"])[0m
+68
+3879 logs/server.log
+[33m[probe] prepare #3: in 5 messages, 3,128 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 3,128 → 3,128 chars (no change)[0m
+[33m[probe]   ② snip_compact: 3,128 → 3,128 chars (no change)[0m
+[33m[probe]   sent to the model: 5 messages, 3,128 chars[0m
+[35m──────────────── Round 3: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Use read_file to read all of logs/server.log, then tell me h… (87 chars)"[0m
+[2m  [1] assistant/tool_use: read_file({"path": "logs/server.log"})[0m
+[2m  [2] user/tool_result: "<persisted-output>\nFull output: /workspace/.task_outputs/to… (2170 chars)"[0m
+[2m  [3] assistant/text: "Output was truncated; I'll count from the full file."[0m
+[2m  [3] assistant/tool_use: bash({"command": "grep -c ' ERROR ' logs/server.log; wc -l logs/s… (71 chars))[0m
+[2m  [4] user/tool_result: "68\n3879 logs/server.log"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "end_turn"[0m
+[32mresponse.content = [[0m
+[32m  text: "`logs/server.log` has **68 ERROR lines** out of 3,879 lines … (346 chars)"[0m
+[32m][0m
+[2m(input 2161 tokens, output 128 tokens, 1.4 s)[0m
+[1mNo tool_use block in the reply → the loop ends, back to waiting for your input[0m
+`logs/server.log` has **68 ERROR lines** out of 3,879 lines in total.
+
+`read_file` only returned a truncated preview of the log. I counted with `grep -c ' ERROR ' logs/server.log` on the whole file instead. That pattern matches ERROR only as a standalone level field, so the count wouldn't include lines where "ERROR" appears inside other text.
+
+[36ms08 >> [0mq

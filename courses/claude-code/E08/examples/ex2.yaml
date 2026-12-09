@@ -1,0 +1,8 @@
+# E08 example 2: one file per round, 6 station logs (about 10,000 characters each); later in the run messages go over
+# 50,000 and micro_compact replaces the earliest results with a line holding a path.
+# After the reading, a question about a detail in ch2.md: by then that result has been replaced. What does the model do?
+chapter: s08_context_compact
+ext: ../runner/compact_probe.py
+argv: ["--max-calls=20"]
+seed: ../seeds/chapters_project
+inputs: ["The chapters folder has 6 files, ch1.md to ch6.md. Use read_file to read them one at a time: after you read each one, say in one sentence what it covers, then read the next.", "According to ch2.md, what number is the locker where the spare key is kept?"]

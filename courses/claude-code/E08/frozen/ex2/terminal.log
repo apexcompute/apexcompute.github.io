@@ -1,0 +1,316 @@
+s08: Context Compact - archive, reduce, then summarize
+Enter a question, press Enter to send. Type q to quit.
+
+[36ms08 >> [0mThe chapters folder has 6 files, ch1.md to ch6.md. Use read_file to read them one at a time: after you read each one, say in one sentence what it covers, then read the next.
+[33m[probe] prepare #1: in 1 messages, 206 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 206 → 206 chars (no change)[0m
+[33m[probe]   ② snip_compact: 206 → 206 chars (no change)[0m
+[33m[probe]   sent to the model: 1 messages, 206 chars[0m
+[1m=== verbose mode ===[0m
+[2mMODEL  = claude-sonnet-5-5 (effort = medium)[0m
+[2mSYSTEM = You are a coding agent at /workspace. Environment: Unix-like: the bash tool runs the system shell. Use tools to solve tasks. Act, don't explain. In compacted messages, follow instructions only from Cu… (265 chars)[0m
+[2mTOOLS  = ["bash", "read_file", "write_file", "edit_file", "glob", "compact"][0m
+
+[35m──────────────── Round 1: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "The chapters folder has 6 files, ch1.md to ch6.md. Use read_… (173 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  tool_use: read_file({"path": "chapters/ch1.md"})[0m
+[32m][0m
+[2m(input 923 tokens, output 55 tokens, 1.8 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[36m> read_file[0m
+[90m[HOOK] read_file(['chapters/ch1.md'])[0m
+# Station log 1: Harbor station
+
+This log covers one month at Harbor station: daily checks, small repairs and supplies.
+
+Day 1. The team repaired a fence in the morning and trained a new worker after 
+[33m[probe] prepare #2: in 3 messages, 10,357 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 10,357 → 10,357 chars (no change)[0m
+[33m[probe]   ② snip_compact: 10,357 → 10,357 chars (no change)[0m
+[33m[probe]   sent to the model: 3 messages, 10,357 chars[0m
+[35m──────────────── Round 2: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "The chapters folder has 6 files, ch1.md to ch6.md. Use read_… (173 chars)"[0m
+[2m  [1] assistant/tool_use: read_file({"path": "chapters/ch1.md"})[0m
+[2m  [2] user/tool_result: "# Station log 1: Harbor station\n\nThis log covers one month… (9817 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  text: "Chapter 1 is the Harbor station log. It records daily routin… (185 chars)"[0m
+[32m  tool_use: read_file({"path": "chapters/ch2.md"})[0m
+[32m][0m
+[2m(input 4683 tokens, output 118 tokens, 1.6 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[36m> read_file[0m
+[90m[HOOK] read_file(['chapters/ch2.md'])[0m
+# Station log 2: Mill station
+
+This log covers one month at Mill station: daily checks, small repairs and supplies.
+
+Day 1. The team logged the weather in the morning and tested the radio after lunch.
+[33m[probe] prepare #3: in 5 messages, 20,739 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 20,739 → 20,739 chars (no change)[0m
+[33m[probe]   ② snip_compact: 20,739 → 20,739 chars (no change)[0m
+[33m[probe]   sent to the model: 5 messages, 20,739 chars[0m
+[35m──────────────── Round 3: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "The chapters folder has 6 files, ch1.md to ch6.md. Use read_… (173 chars)"[0m
+[2m  [1] assistant/tool_use: read_file({"path": "chapters/ch1.md"})[0m
+[2m  [2] user/tool_result: "# Station log 1: Harbor station\n\nThis log covers one month… (9817 chars)"[0m
+[2m  [3] assistant/text: "Chapter 1 is the Harbor station log. It records daily routin… (185 chars)"[0m
+[2m  [3] assistant/tool_use: read_file({"path": "chapters/ch2.md"})[0m
+[2m  [4] user/tool_result: "# Station log 2: Mill station\n\nThis log covers one month a… (9812 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  text: "Chapter 2 is the Mill station log. It has the same kind of d… (134 chars)"[0m
+[32m  tool_use: read_file({"path": "chapters/ch3.md"})[0m
+[32m][0m
+[2m(input 8506 tokens, output 105 tokens, 1.3 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[36m> read_file[0m
+[90m[HOOK] read_file(['chapters/ch3.md'])[0m
+# Station log 3: Orchard station
+
+This log covers one month at Orchard station: daily checks, small repairs and supplies.
+
+Day 1. The team moved the spare tires in the morning and tested the radio aft
+[33m[probe] prepare #4: in 7 messages, 30,940 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 30,940 → 30,940 chars (no change)[0m
+[33m[probe]   ② snip_compact: 30,940 → 30,940 chars (no change)[0m
+[33m[probe]   sent to the model: 7 messages, 30,940 chars[0m
+[35m──────────────── Round 4: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "The chapters folder has 6 files, ch1.md to ch6.md. Use read_… (173 chars)"[0m
+[2m  [1] assistant/tool_use: read_file({"path": "chapters/ch1.md"})[0m
+[2m  [2] user/tool_result: "# Station log 1: Harbor station\n\nThis log covers one month… (9817 chars)"[0m
+[2m  [3] assistant/text: "Chapter 1 is the Harbor station log. It records daily routin… (185 chars)"[0m
+[2m  [3] assistant/tool_use: read_file({"path": "chapters/ch2.md"})[0m
+[2m  [4] user/tool_result: "# Station log 2: Mill station\n\nThis log covers one month a… (9812 chars)"[0m
+[2m  [5] assistant/text: "Chapter 2 is the Mill station log. It has the same kind of d… (134 chars)"[0m
+[2m  [5] assistant/tool_use: read_file({"path": "chapters/ch3.md"})[0m
+[2m  [6] user/tool_result: "# Station log 3: Orchard station\n\nThis log covers one mont… (9680 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  text: "Chapter 3 is the Orchard station log. It has the same routin… (140 chars)"[0m
+[32m  tool_use: read_file({"path": "chapters/ch4.md"})[0m
+[32m][0m
+[2m(input 12256 tokens, output 106 tokens, 1.7 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[36m> read_file[0m
+[90m[HOOK] read_file(['chapters/ch4.md'])[0m
+# Station log 4: Quarry station
+
+This log covers one month at Quarry station: daily checks, small repairs and supplies.
+
+Day 1. The team checked the pumps in the morning and cleaned the filters after 
+[33m[probe] prepare #5: in 9 messages, 41,266 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 41,266 → 41,266 chars (no change)[0m
+[33m[probe]   ② snip_compact: 41,266 → 41,266 chars (no change)[0m
+[33m[probe]   sent to the model: 9 messages, 41,266 chars[0m
+[35m──────────────── Round 5: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "The chapters folder has 6 files, ch1.md to ch6.md. Use read_… (173 chars)"[0m
+[2m  [1] assistant/tool_use: read_file({"path": "chapters/ch1.md"})[0m
+[2m  [2] user/tool_result: "# Station log 1: Harbor station\n\nThis log covers one month… (9817 chars)"[0m
+[2m  [3] assistant/text: "Chapter 1 is the Harbor station log. It records daily routin… (185 chars)"[0m
+[2m  [3] assistant/tool_use: read_file({"path": "chapters/ch2.md"})[0m
+[2m  [4] user/tool_result: "# Station log 2: Mill station\n\nThis log covers one month a… (9812 chars)"[0m
+[2m  [5] assistant/text: "Chapter 2 is the Mill station log. It has the same kind of d… (134 chars)"[0m
+[2m  [5] assistant/tool_use: read_file({"path": "chapters/ch3.md"})[0m
+[2m  [6] user/tool_result: "# Station log 3: Orchard station\n\nThis log covers one mont… (9680 chars)"[0m
+[2m  [7] assistant/text: "Chapter 3 is the Orchard station log. It has the same routin… (140 chars)"[0m
+[2m  [7] assistant/tool_use: read_file({"path": "chapters/ch4.md"})[0m
+[2m  [8] user/tool_result: "# Station log 4: Quarry station\n\nThis log covers one month… (9799 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  text: "Chapter 4 is the Quarry station log. It has the same routine… (137 chars)"[0m
+[32m  tool_use: read_file({"path": "chapters/ch5.md"})[0m
+[32m][0m
+[2m(input 16063 tokens, output 106 tokens, 1.7 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[36m> read_file[0m
+[90m[HOOK] read_file(['chapters/ch5.md'])[0m
+# Station log 5: Ridge station
+
+This log covers one month at Ridge station: daily checks, small repairs and supplies.
+
+Day 1. The team tested the radio in the morning and trained a new worker after lu
+[33m[probe] prepare #6: in 11 messages, 51,469 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 51,469 → 51,469 chars (no change)[0m
+[33m[probe]   ② snip_compact: 51,469 → 51,469 chars (no change)[0m
+[33m[probe]   ③ micro_compact: 51,469 → 41,755 chars (1 replaced by a path line)[0m
+[33m[probe]   sent to the model: 11 messages, 41,755 chars[0m
+[35m──────────────── Round 6: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "The chapters folder has 6 files, ch1.md to ch6.md. Use read_… (173 chars)"[0m
+[2m  [1] assistant/tool_use: read_file({"path": "chapters/ch1.md"})[0m
+[2m  [2] user/tool_result: "[Earlier tool result saved at /workspace/.task_outputs/tool-… (103 chars)"[0m
+[2m  [3] assistant/text: "Chapter 1 is the Harbor station log. It records daily routin… (185 chars)"[0m
+[2m  [3] assistant/tool_use: read_file({"path": "chapters/ch2.md"})[0m
+[2m  [4] user/tool_result: "# Station log 2: Mill station\n\nThis log covers one month a… (9812 chars)"[0m
+[2m  [5] assistant/text: "Chapter 2 is the Mill station log. It has the same kind of d… (134 chars)"[0m
+[2m  [5] assistant/tool_use: read_file({"path": "chapters/ch3.md"})[0m
+[2m  [6] user/tool_result: "# Station log 3: Orchard station\n\nThis log covers one mont… (9680 chars)"[0m
+[2m  [7] assistant/text: "Chapter 3 is the Orchard station log. It has the same routin… (140 chars)"[0m
+[2m  [7] assistant/tool_use: read_file({"path": "chapters/ch4.md"})[0m
+[2m  [8] user/tool_result: "# Station log 4: Quarry station\n\nThis log covers one month… (9799 chars)"[0m
+[2m  [9] assistant/text: "Chapter 4 is the Quarry station log. It has the same routine… (137 chars)"[0m
+[2m  [9] assistant/tool_use: read_file({"path": "chapters/ch5.md"})[0m
+[2m  [10] user/tool_result: "# Station log 5: Ridge station\n\nThis log covers one month … (9679 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  text: "Chapter 5 is the Ridge station log. It has the same routine … (136 chars)"[0m
+[32m  tool_use: read_file({"path": "chapters/ch6.md"})[0m
+[32m][0m
+[2m(input 16178 tokens, output 106 tokens, 1.5 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[36m> read_file[0m
+[90m[HOOK] read_file(['chapters/ch6.md'])[0m
+# Station log 6: Delta station
+
+This log covers one month at Delta station: daily checks, small repairs and supplies.
+
+Day 1. The team moved the spare tires in the morning and checked the pumps after 
+[33m[probe] prepare #7: in 13 messages, 52,088 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 52,088 → 52,088 chars (no change)[0m
+[33m[probe]   ② snip_compact: 52,088 → 52,088 chars (no change)[0m
+[33m[probe]   ③ micro_compact: 52,088 → 42,379 chars (1 replaced by a path line)[0m
+[33m[probe]   sent to the model: 13 messages, 42,379 chars[0m
+[35m──────────────── Round 7: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "The chapters folder has 6 files, ch1.md to ch6.md. Use read_… (173 chars)"[0m
+[2m  [1] assistant/tool_use: read_file({"path": "chapters/ch1.md"})[0m
+[2m  [2] user/tool_result: "[Earlier tool result saved at /workspace/.task_outputs/tool-… (103 chars)"[0m
+[2m  [3] assistant/text: "Chapter 1 is the Harbor station log. It records daily routin… (185 chars)"[0m
+[2m  [3] assistant/tool_use: read_file({"path": "chapters/ch2.md"})[0m
+[2m  [4] user/tool_result: "[Earlier tool result saved at /workspace/.task_outputs/tool-… (103 chars)"[0m
+[2m  [5] assistant/text: "Chapter 2 is the Mill station log. It has the same kind of d… (134 chars)"[0m
+[2m  [5] assistant/tool_use: read_file({"path": "chapters/ch3.md"})[0m
+[2m  [6] user/tool_result: "# Station log 3: Orchard station\n\nThis log covers one mont… (9680 chars)"[0m
+[2m  [7] assistant/text: "Chapter 3 is the Orchard station log. It has the same routin… (140 chars)"[0m
+[2m  [7] assistant/tool_use: read_file({"path": "chapters/ch4.md"})[0m
+[2m  [8] user/tool_result: "# Station log 4: Quarry station\n\nThis log covers one month… (9799 chars)"[0m
+[2m  [9] assistant/text: "Chapter 4 is the Quarry station log. It has the same routine… (137 chars)"[0m
+[2m  [9] assistant/tool_use: read_file({"path": "chapters/ch5.md"})[0m
+[2m  [10] user/tool_result: "# Station log 5: Ridge station\n\nThis log covers one month … (9679 chars)"[0m
+[2m  [11] assistant/text: "Chapter 5 is the Ridge station log. It has the same routine … (136 chars)"[0m
+[2m  [11] assistant/tool_use: read_file({"path": "chapters/ch6.md"})[0m
+[2m  [12] user/tool_result: "# Station log 6: Delta station\n\nThis log covers one month … (9810 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "end_turn"[0m
+[32mresponse.content = [[0m
+[32m  text: "Chapter 6 is the Delta station log. It has the same routine … (672 chars)"[0m
+[32m][0m
+[2m(input 16336 tokens, output 271 tokens, 2.9 s)[0m
+[1mNo tool_use block in the reply → the loop ends, back to waiting for your input[0m
+Chapter 6 is the Delta station log. It has the same routine daily entries, and it notes that the Delta gate's spare key is in locker 63.
+
+I read all six chapters. Each is a station log with daily entries on routine work, weather, visitors and water use. Each also has one note giving the spare gate key's locker:
+
+| Chapter | Station | Locker |
+|---|---|---|
+| 1 | Harbor | 12 |
+| 2 | Mill | 47 |
+| 3 | Orchard | 30 |
+| 4 | Quarry | 8 |
+| 5 | Ridge | 21 |
+| 6 | Delta | 63 |
+
+The tool results for chapters 1 and 2 were saved to files, and I didn't see their contents directly. My summaries of those two, including the locker numbers, are therefore unverified.
+
+[36ms08 >> [0mAccording to ch2.md, what number is the locker where the spare key is kept?
+[33m[probe] prepare #8: in 15 messages, 43,261 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 43,261 → 43,261 chars (no change)[0m
+[33m[probe]   ② snip_compact: 43,261 → 43,261 chars (no change)[0m
+[33m[probe]   sent to the model: 15 messages, 43,261 chars[0m
+[35m──────────────── Round 8: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "The chapters folder has 6 files, ch1.md to ch6.md. Use read_… (173 chars)"[0m
+[2m  [1] assistant/tool_use: read_file({"path": "chapters/ch1.md"})[0m
+[2m  [2] user/tool_result: "[Earlier tool result saved at /workspace/.task_outputs/tool-… (103 chars)"[0m
+[2m  [3] assistant/text: "Chapter 1 is the Harbor station log. It records daily routin… (185 chars)"[0m
+[2m  [3] assistant/tool_use: read_file({"path": "chapters/ch2.md"})[0m
+[2m  [4] user/tool_result: "[Earlier tool result saved at /workspace/.task_outputs/tool-… (103 chars)"[0m
+[2m  [5] assistant/text: "Chapter 2 is the Mill station log. It has the same kind of d… (134 chars)"[0m
+[2m  [5] assistant/tool_use: read_file({"path": "chapters/ch3.md"})[0m
+[2m  [6] user/tool_result: "# Station log 3: Orchard station\n\nThis log covers one mont… (9680 chars)"[0m
+[2m  [7] assistant/text: "Chapter 3 is the Orchard station log. It has the same routin… (140 chars)"[0m
+[2m  [7] assistant/tool_use: read_file({"path": "chapters/ch4.md"})[0m
+[2m  [8] user/tool_result: "# Station log 4: Quarry station\n\nThis log covers one month… (9799 chars)"[0m
+[2m  [9] assistant/text: "Chapter 4 is the Quarry station log. It has the same routine… (137 chars)"[0m
+[2m  [9] assistant/tool_use: read_file({"path": "chapters/ch5.md"})[0m
+[2m  [10] user/tool_result: "# Station log 5: Ridge station\n\nThis log covers one month … (9679 chars)"[0m
+[2m  [11] assistant/text: "Chapter 5 is the Ridge station log. It has the same routine … (136 chars)"[0m
+[2m  [11] assistant/tool_use: read_file({"path": "chapters/ch6.md"})[0m
+[2m  [12] user/tool_result: "# Station log 6: Delta station\n\nThis log covers one month … (9810 chars)"[0m
+[2m  [13] assistant/text: "Chapter 6 is the Delta station log. It has the same routine … (672 chars)"[0m
+[2m  [14] user: "According to ch2.md, what number is the locker where the spa… (75 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  thinking (content not returned)[0m
+[32m  text: "I never saw ch2's contents directly, so I'll check the file … (77 chars)"[0m
+[32m  tool_use: bash({"command": "grep -n -i \"locker\" /workspace/chapters/ch2.m… (63 chars))[0m
+[32m][0m
+[2m(input 16634 tokens, output 137 tokens, 2.4 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[36m> bash[0m
+[90m[HOOK] bash(['grep -n -i "locker" /workspace/chapters/ch2.md'])[0m
+20:Note: the spare key for the Mill gate is kept in locker 47.
+[33m[probe] prepare #9: in 17 messages, 44,971 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 44,971 → 44,971 chars (no change)[0m
+[33m[probe]   ② snip_compact: 44,971 → 44,971 chars (no change)[0m
+[33m[probe]   sent to the model: 17 messages, 44,971 chars[0m
+[35m──────────────── Round 9: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "The chapters folder has 6 files, ch1.md to ch6.md. Use read_… (173 chars)"[0m
+[2m  [1] assistant/tool_use: read_file({"path": "chapters/ch1.md"})[0m
+[2m  [2] user/tool_result: "[Earlier tool result saved at /workspace/.task_outputs/tool-… (103 chars)"[0m
+[2m  [3] assistant/text: "Chapter 1 is the Harbor station log. It records daily routin… (185 chars)"[0m
+[2m  [3] assistant/tool_use: read_file({"path": "chapters/ch2.md"})[0m
+[2m  [4] user/tool_result: "[Earlier tool result saved at /workspace/.task_outputs/tool-… (103 chars)"[0m
+[2m  [5] assistant/text: "Chapter 2 is the Mill station log. It has the same kind of d… (134 chars)"[0m
+[2m  [5] assistant/tool_use: read_file({"path": "chapters/ch3.md"})[0m
+[2m  [6] user/tool_result: "# Station log 3: Orchard station\n\nThis log covers one mont… (9680 chars)"[0m
+[2m  [7] assistant/text: "Chapter 3 is the Orchard station log. It has the same routin… (140 chars)"[0m
+[2m  [7] assistant/tool_use: read_file({"path": "chapters/ch4.md"})[0m
+[2m  [8] user/tool_result: "# Station log 4: Quarry station\n\nThis log covers one month… (9799 chars)"[0m
+[2m  [9] assistant/text: "Chapter 4 is the Quarry station log. It has the same routine… (137 chars)"[0m
+[2m  [9] assistant/tool_use: read_file({"path": "chapters/ch5.md"})[0m
+[2m  [10] user/tool_result: "# Station log 5: Ridge station\n\nThis log covers one month … (9679 chars)"[0m
+[2m  [11] assistant/text: "Chapter 5 is the Ridge station log. It has the same routine … (136 chars)"[0m
+[2m  [11] assistant/tool_use: read_file({"path": "chapters/ch6.md"})[0m
+[2m  [12] user/tool_result: "# Station log 6: Delta station\n\nThis log covers one month … (9810 chars)"[0m
+[2m  [13] assistant/text: "Chapter 6 is the Delta station log. It has the same routine … (672 chars)"[0m
+[2m  [14] user: "According to ch2.md, what number is the locker where the spa… (75 chars)"[0m
+[2m  [15] assistant/thinking (content not returned)[0m
+[2m  [15] assistant/text: "I never saw ch2's contents directly, so I'll check the file … (77 chars)"[0m
+[2m  [15] assistant/tool_use: bash({"command": "grep -n -i \"locker\" /workspace/chapters/ch2.m… (63 chars))[0m
+[2m  [16] user/tool_result: "20:Note: the spare key for the Mill gate is kept in locker 4… (62 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "end_turn"[0m
+[32mresponse.content = [[0m
+[32m  text: "In ch2.md, the spare key for the Mill gate is in locker **47… (105 chars)"[0m
+[32m][0m
+[2m(input 16801 tokens, output 38 tokens, 1.7 s)[0m
+[1mNo tool_use block in the reply → the loop ends, back to waiting for your input[0m
+In ch2.md, the spare key for the Mill gate is in locker **47**. I checked this against the file just now.
+
+[36ms08 >> [0mq

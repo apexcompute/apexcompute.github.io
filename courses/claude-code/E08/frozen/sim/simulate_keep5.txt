@@ -1,0 +1,35 @@
+(KEEP_RECENT_RESULTS set to 5, in this simulation only)
+
+===== scenario one_by_one =====
+[33m[probe] prepare #1: in 1 messages, 127 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 127 → 127 chars (no change)[0m
+[33m[probe]   ② snip_compact: 127 → 127 chars (no change)[0m
+[33m[probe]   sent to the model: 1 messages, 127 chars[0m
+[33m[probe] prepare #2: in 3 messages, 10,229 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 10,229 → 10,229 chars (no change)[0m
+[33m[probe]   ② snip_compact: 10,229 → 10,229 chars (no change)[0m
+[33m[probe]   sent to the model: 3 messages, 10,229 chars[0m
+[33m[probe] prepare #3: in 5 messages, 20,346 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 20,346 → 20,346 chars (no change)[0m
+[33m[probe]   ② snip_compact: 20,346 → 20,346 chars (no change)[0m
+[33m[probe]   sent to the model: 5 messages, 20,346 chars[0m
+[33m[probe] prepare #4: in 7 messages, 30,331 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 30,331 → 30,331 chars (no change)[0m
+[33m[probe]   ② snip_compact: 30,331 → 30,331 chars (no change)[0m
+[33m[probe]   sent to the model: 7 messages, 30,331 chars[0m
+[33m[probe] prepare #5: in 9 messages, 40,435 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 40,435 → 40,435 chars (no change)[0m
+[33m[probe]   ② snip_compact: 40,435 → 40,435 chars (no change)[0m
+[33m[probe]   sent to the model: 9 messages, 40,435 chars[0m
+[33m[probe] prepare #6: in 11 messages, 50,419 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 50,419 → 50,419 chars (no change)[0m
+[33m[probe]   ② snip_compact: 50,419 → 50,419 chars (no change)[0m
+[33m[probe]   ③ micro_compact: 50,419 → 50,419 chars (no change)[0m
+[33m[probe]      fit_tool_results: 50,419 → 33,064 chars (2 replaced by preview + path)[0m
+[33m[probe]   sent to the model: 11 messages, 33,064 chars[0m
+[33m[probe] prepare #7: in 13 messages, 43,179 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 43,179 → 43,179 chars (no change)[0m
+[33m[probe]   ② snip_compact: 43,179 → 43,179 chars (no change)[0m
+[33m[probe]   sent to the model: 13 messages, 43,179 chars[0m
+
+(the probe records are in probe.jsonl in a temporary folder)

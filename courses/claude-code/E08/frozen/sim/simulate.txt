@@ -1,0 +1,69 @@
+
+===== scenario two_big =====
+[33m[probe] prepare #1: in 3 messages, 54,915 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 54,915 → 54,915 chars (no change)[0m
+[33m[probe]   ② snip_compact: 54,915 → 54,915 chars (no change)[0m
+[33m[probe]   ③ micro_compact: 54,915 → 54,915 chars (no change)[0m
+[33m[probe]      fit_tool_results: 54,915 → 28,854 chars (1 replaced by preview + path)[0m
+[33m[probe]   sent to the model: 3 messages, 28,854 chars[0m
+
+===== scenario one_by_one =====
+[33m[probe] prepare #2: in 1 messages, 127 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 127 → 127 chars (no change)[0m
+[33m[probe]   ② snip_compact: 127 → 127 chars (no change)[0m
+[33m[probe]   sent to the model: 1 messages, 127 chars[0m
+[33m[probe] prepare #3: in 3 messages, 10,229 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 10,229 → 10,229 chars (no change)[0m
+[33m[probe]   ② snip_compact: 10,229 → 10,229 chars (no change)[0m
+[33m[probe]   sent to the model: 3 messages, 10,229 chars[0m
+[33m[probe] prepare #4: in 5 messages, 20,346 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 20,346 → 20,346 chars (no change)[0m
+[33m[probe]   ② snip_compact: 20,346 → 20,346 chars (no change)[0m
+[33m[probe]   sent to the model: 5 messages, 20,346 chars[0m
+[33m[probe] prepare #5: in 7 messages, 30,331 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 30,331 → 30,331 chars (no change)[0m
+[33m[probe]   ② snip_compact: 30,331 → 30,331 chars (no change)[0m
+[33m[probe]   sent to the model: 7 messages, 30,331 chars[0m
+[33m[probe] prepare #6: in 9 messages, 40,435 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 40,435 → 40,435 chars (no change)[0m
+[33m[probe]   ② snip_compact: 40,435 → 40,435 chars (no change)[0m
+[33m[probe]   sent to the model: 9 messages, 40,435 chars[0m
+[33m[probe] prepare #7: in 11 messages, 50,419 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 50,419 → 50,419 chars (no change)[0m
+[33m[probe]   ② snip_compact: 50,419 → 50,419 chars (no change)[0m
+[33m[probe]   ③ micro_compact: 50,419 → 40,695 chars (1 replaced by a path line)[0m
+[33m[probe]   sent to the model: 11 messages, 40,695 chars[0m
+[33m[probe] prepare #8: in 13 messages, 50,810 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 50,810 → 50,810 chars (no change)[0m
+[33m[probe]   ② snip_compact: 50,810 → 50,810 chars (no change)[0m
+[33m[probe]   ③ micro_compact: 50,810 → 41,091 chars (1 replaced by a path line)[0m
+[33m[probe]   sent to the model: 13 messages, 41,091 chars[0m
+
+===== scenario huge_one =====
+[33m[probe] prepare #9: in 3 messages, 244,254 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 244,254 → 2,483 chars (1 replaced by preview + path)[0m
+[33m[probe]   ② snip_compact: 2,483 → 2,483 chars (no change)[0m
+[33m[probe]   sent to the model: 3 messages, 2,483 chars[0m
+
+===== scenario many_small =====
+[33m[probe] prepare #10: in 49 messages, 5,978 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 5,978 → 5,978 chars (no change)[0m
+[33m[probe]   ② snip_compact: 5,978 → 5,978 chars (no change)[0m
+[33m[probe]   sent to the model: 49 messages, 5,978 chars[0m
+[33m[probe] prepare #11: in 51 messages, 6,225 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 6,225 → 6,225 chars (no change)[0m
+[33m[probe]   ② snip_compact: 6,225 → 3,674 chars (messages 51 → 30)[0m
+[33m[probe]   sent to the model: 30 messages, 3,674 chars[0m
+
+===== scenario long_text =====
+[33m[probe] prepare #12: in 25 messages, 57,348 chars (limit 50,000)[0m
+[33m[probe]   ① tool_result_budget: 57,348 → 57,348 chars (no change)[0m
+[33m[probe]   ② snip_compact: 57,348 → 57,348 chars (no change)[0m
+[33m[probe]   ③ micro_compact: 57,348 → 57,348 chars (no change)[0m
+[33m[probe]      fit_tool_results: 57,348 → 57,348 chars (no change)[0m
+[auto compact]
+[transcript saved: /tmp/s08sim_xbsmbi78/.transcripts/transcript_5dc4fa792e35423db79277c1163660bf.jsonl]
+[33m[probe]   ④ compact_history: 57,348 → 272 chars (messages 25 → 1)[0m
+[33m[probe]   sent to the model: 1 messages, 272 chars[0m
+
+(the probe records are in probe.jsonl in a temporary folder)

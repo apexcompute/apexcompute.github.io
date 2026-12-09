@@ -1,0 +1,244 @@
+# Warehouse Handbook v1
+
+Each rule has a number. Staff follow the newest version.
+
+R001  Bulk sacks for the west zone leave within 4 day(s); handling fee 4 dollars; records are kept for 7 days.
+R002  Pallets for the north zone leave within 2 day(s); handling fee 4 dollars; records are kept for 30 days.
+R003  Documents for the west zone leave within 1 day(s); handling fee 6 dollars; records are kept for 14 days.
+R004  Documents for the hill zone leave within 4 day(s); handling fee 7 dollars; records are kept for 7 days.
+R005  Pallets for the river zone leave within 4 day(s); handling fee 4 dollars; records are kept for 7 days.
+R006  Documents for the harbor zone leave within 4 day(s); handling fee 6 dollars; records are kept for 30 days.
+R007  Returns for the south zone leave within 1 day(s); handling fee 3 dollars; records are kept for 14 days.
+R008  Pallets for the river zone leave within 1 day(s); handling fee 5 dollars; records are kept for 7 days.
+R009  Spare parts for the south zone leave within 2 day(s); handling fee 7 dollars; records are kept for 7 days.
+R010  Parcels for the south zone leave within 4 day(s); handling fee 8 dollars; records are kept for 7 days.
+R011  Spare parts for the east zone leave within 4 day(s); handling fee 5 dollars; records are kept for 30 days.
+R012  Documents for the airport zone leave within 2 day(s); handling fee 4 dollars; records are kept for 30 days.
+R013  Bulk sacks for the south zone leave within 3 day(s); handling fee 8 dollars; records are kept for 14 days.
+R014  Returns for the west zone leave within 2 day(s); handling fee 5 dollars; records are kept for 30 days.
+R015  Pallets for the harbor zone leave within 2 day(s); handling fee 5 dollars; records are kept for 7 days.
+R016  Returns for the north zone leave within 3 day(s); handling fee 4 dollars; records are kept for 14 days.
+R017  Documents for the north zone leave within 3 day(s); handling fee 6 dollars; records are kept for 14 days.
+R018  Cold boxes for the river zone leave within 4 day(s); handling fee 3 dollars; records are kept for 7 days.
+R019  Fragile crates for the north zone leave within 2 day(s); handling fee 5 dollars; records are kept for 7 days.
+R020  Documents for the north zone leave within 3 day(s); handling fee 4 dollars; records are kept for 30 days.
+R021  Fragile crates for the river zone leave within 2 day(s); handling fee 6 dollars; records are kept for 30 days.
+R022  Documents for the hill zone leave within 4 day(s); handling fee 3 dollars; records are kept for 30 days.
+R023  Returns for the south zone leave within 1 day(s); handling fee 3 dollars; records are kept for 7 days.
+R024  Bulk sacks for the south zone leave within 2 day(s); handling fee 7 dollars; records are kept for 14 days.
+R025  Pallets for the east zone leave within 2 day(s); handling fee 3 dollars; records are kept for 7 days.
+R026  Documents for the airport zone leave within 1 day(s); handling fee 8 dollars; records are kept for 14 days.
+R027  Bulk sacks for the airport zone leave within 3 day(s); handling fee 3 dollars; records are kept for 30 days.
+R028  Fragile crates for the hill zone leave within 1 day(s); handling fee 7 dollars; records are kept for 7 days.
+R029  Cold boxes for the east zone leave within 3 day(s); handling fee 6 dollars; records are kept for 14 days.
+R030  Pallets for the south zone leave within 2 day(s); handling fee 7 dollars; records are kept for 7 days.
+R031  Spare parts for the hill zone leave within 2 day(s); handling fee 6 dollars; records are kept for 7 days.
+R032  Spare parts for the south zone leave within 2 day(s); handling fee 8 dollars; records are kept for 14 days.
+R033  Spare parts for the south zone leave within 4 day(s); handling fee 5 dollars; records are kept for 14 days.
+R034  Parcels for the west zone leave within 2 day(s); handling fee 3 dollars; records are kept for 14 days.
+R035  Pallets for the south zone leave within 2 day(s); handling fee 8 dollars; records are kept for 7 days.
+R036  Bulk sacks for the north zone leave within 4 day(s); handling fee 7 dollars; records are kept for 7 days.
+R037  Fragile crates for the west zone leave within 3 day(s); handling fee 7 dollars; records are kept for 14 days.
+R038  Parcels for the west zone leave within 3 day(s); handling fee 7 dollars; records are kept for 14 days.
+R039  Bulk sacks for the south zone leave within 4 day(s); handling fee 4 dollars; records are kept for 30 days.
+R040  Pallets for the harbor zone leave within 4 day(s); handling fee 8 dollars; records are kept for 14 days.
+R041  Returns for the airport zone leave within 3 day(s); handling fee 5 dollars; records are kept for 30 days.
+R042  Fragile crates for the south zone leave within 4 day(s); handling fee 5 dollars; records are kept for 14 days.
+R043  Fragile crates for the harbor zone leave within 3 day(s); handling fee 6 dollars; records are kept for 30 days.
+R044  Bulk sacks for the river zone leave within 3 day(s); handling fee 8 dollars; records are kept for 14 days.
+R045  Spare parts for the west zone leave within 1 day(s); handling fee 5 dollars; records are kept for 7 days.
+R046  Spare parts for the south zone leave within 3 day(s); handling fee 6 dollars; records are kept for 7 days.
+R047  Returns for the harbor zone leave within 3 day(s); handling fee 7 dollars; records are kept for 14 days.
+R048  Documents for the harbor zone leave within 2 day(s); handling fee 5 dollars; records are kept for 7 days.
+R049  Spare parts for the west zone leave within 2 day(s); handling fee 4 dollars; records are kept for 30 days.
+R050  Bulk sacks for the west zone leave within 4 day(s); handling fee 3 dollars; records are kept for 7 days.
+R051  Pallets for the river zone leave within 2 day(s); handling fee 7 dollars; records are kept for 14 days.
+R052  Cold boxes for the north zone leave within 1 day(s); handling fee 7 dollars; records are kept for 7 days.
+R053  Pallets for the harbor zone leave within 1 day(s); handling fee 6 dollars; records are kept for 14 days.
+R054  Pallets for the harbor zone leave within 2 day(s); handling fee 7 dollars; records are kept for 14 days.
+R055  Bulk sacks for the south zone leave within 1 day(s); handling fee 3 dollars; records are kept for 7 days.
+R056  Pallets for the airport zone leave within 2 day(s); handling fee 8 dollars; records are kept for 7 days.
+R057  Fragile crates for the airport zone leave within 3 day(s); handling fee 8 dollars; records are kept for 14 days.
+R058  Pallets for the airport zone leave within 1 day(s); handling fee 8 dollars; records are kept for 30 days.
+R059  Documents for the airport zone leave within 2 day(s); handling fee 4 dollars; records are kept for 14 days.
+R060  Cold boxes for the river zone leave within 4 day(s); handling fee 8 dollars; records are kept for 7 days.
+R061  Fragile crates for the south zone leave within 1 day(s); handling fee 5 dollars; records are kept for 7 days.
+R062  Fragile crates for the airport zone leave within 1 day(s); handling fee 3 dollars; records are kept for 7 days.
+R063  Cold boxes for the east zone leave within 3 day(s); handling fee 5 dollars; records are kept for 7 days.
+R064  Pallets for the hill zone leave within 1 day(s); handling fee 4 dollars; records are kept for 30 days.
+R065  Fragile crates for the east zone leave within 3 day(s); handling fee 4 dollars; records are kept for 14 days.
+R066  Cold boxes for the east zone leave within 2 day(s); handling fee 6 dollars; records are kept for 7 days.
+R067  Returns for the hill zone leave within 4 day(s); handling fee 6 dollars; records are kept for 30 days.
+R068  Spare parts for the airport zone leave within 3 day(s); handling fee 8 dollars; records are kept for 30 days.
+R069  Returns for the east zone leave within 3 day(s); handling fee 8 dollars; records are kept for 14 days.
+R070  Returns for the east zone leave within 4 day(s); handling fee 8 dollars; records are kept for 30 days.
+R071  Fragile crates for the harbor zone leave within 4 day(s); handling fee 4 dollars; records are kept for 14 days.
+R072  Pallets for the hill zone leave within 3 day(s); handling fee 6 dollars; records are kept for 7 days.
+R073  Bulk sacks for the north zone leave within 3 day(s); handling fee 5 dollars; records are kept for 14 days.
+R074  Cold boxes for the north zone leave within 1 day(s); handling fee 3 dollars; records are kept for 7 days.
+R075  Cold boxes for the hill zone leave within 4 day(s); handling fee 7 dollars; records are kept for 30 days.
+R076  Bulk sacks for the south zone leave within 1 day(s); handling fee 7 dollars; records are kept for 30 days.
+R077  Bulk sacks for the airport zone leave within 1 day(s); handling fee 5 dollars; records are kept for 30 days.
+R078  Spare parts for the south zone leave within 2 day(s); handling fee 8 dollars; records are kept for 7 days.
+R079  Bulk sacks for the hill zone leave within 3 day(s); handling fee 5 dollars; records are kept for 14 days.
+R080  Parcels for the airport zone leave within 2 day(s); handling fee 8 dollars; records are kept for 30 days.
+R081  Parcels for the airport zone leave within 1 day(s); handling fee 4 dollars; records are kept for 30 days.
+R082  Spare parts for the airport zone leave within 3 day(s); handling fee 6 dollars; records are kept for 30 days.
+R083  Returns for the east zone leave within 2 day(s); handling fee 8 dollars; records are kept for 14 days.
+R084  Spare parts for the north zone leave within 3 day(s); handling fee 7 dollars; records are kept for 30 days.
+R085  Spare parts for the harbor zone leave within 3 day(s); handling fee 5 dollars; records are kept for 14 days.
+R086  Spare parts for the hill zone leave within 1 day(s); handling fee 6 dollars; records are kept for 30 days.
+R087  Bulk sacks for the hill zone leave within 2 day(s); handling fee 7 dollars; records are kept for 30 days.
+R088  Bulk sacks for the south zone leave within 4 day(s); handling fee 5 dollars; records are kept for 14 days.
+R089  Fragile crates for the river zone leave within 2 day(s); handling fee 4 dollars; records are kept for 30 days.
+R090  Pallets for the north zone leave within 3 day(s); handling fee 4 dollars; records are kept for 7 days.
+R091  Returns for the river zone leave within 2 day(s); handling fee 3 dollars; records are kept for 7 days.
+R092  Spare parts for the north zone leave within 2 day(s); handling fee 5 dollars; records are kept for 14 days.
+R093  Parcels for the north zone leave within 1 day(s); handling fee 8 dollars; records are kept for 7 days.
+R094  Returns for the harbor zone leave within 1 day(s); handling fee 3 dollars; records are kept for 7 days.
+R095  Bulk sacks for the airport zone leave within 1 day(s); handling fee 6 dollars; records are kept for 7 days.
+R096  Pallets for the north zone leave within 2 day(s); handling fee 6 dollars; records are kept for 30 days.
+R097  Pallets for the river zone leave within 4 day(s); handling fee 7 dollars; records are kept for 7 days.
+R098  Cold boxes for the south zone leave within 3 day(s); handling fee 7 dollars; records are kept for 14 days.
+R099  Returns for the north zone leave within 4 day(s); handling fee 8 dollars; records are kept for 30 days.
+R100  Parcels for the west zone leave within 3 day(s); handling fee 3 dollars; records are kept for 14 days.
+R101  Cold boxes for the airport zone leave within 2 day(s); handling fee 3 dollars; records are kept for 14 days.
+R102  Returns for the harbor zone leave within 3 day(s); handling fee 7 dollars; records are kept for 14 days.
+R103  Documents for the north zone leave within 2 day(s); handling fee 8 dollars; records are kept for 30 days.
+R104  Fragile crates for the west zone leave within 1 day(s); handling fee 8 dollars; records are kept for 14 days.
+R105  Bulk sacks for the east zone leave within 2 day(s); handling fee 8 dollars; records are kept for 7 days.
+R106  Bulk sacks for the river zone leave within 4 day(s); handling fee 6 dollars; records are kept for 30 days.
+R107  Cold boxes for the airport zone leave within 2 day(s); handling fee 6 dollars; records are kept for 7 days.
+R108  Bulk sacks for the west zone leave within 2 day(s); handling fee 7 dollars; records are kept for 7 days.
+R109  Documents for the west zone leave within 2 day(s); handling fee 5 dollars; records are kept for 30 days.
+R110  Returns for the east zone leave within 1 day(s); handling fee 6 dollars; records are kept for 14 days.
+R111  Fragile crates for the east zone leave within 4 day(s); handling fee 3 dollars; records are kept for 14 days.
+R112  Bulk sacks for the river zone leave within 3 day(s); handling fee 3 dollars; records are kept for 7 days.
+R113  Spare parts for the river zone leave within 4 day(s); handling fee 7 dollars; records are kept for 7 days.
+R114  Bulk sacks for the hill zone leave within 2 day(s); handling fee 3 dollars; records are kept for 7 days.
+R115  Bulk sacks for the airport zone leave within 4 day(s); handling fee 7 dollars; records are kept for 7 days.
+R116  Pallets for the east zone leave within 1 day(s); handling fee 6 dollars; records are kept for 14 days.
+R117  Parcels for the south zone leave within 2 day(s); handling fee 4 dollars; records are kept for 30 days.
+R118  Parcels for the south zone leave within 3 day(s); handling fee 5 dollars; records are kept for 14 days.
+R119  Spare parts for the airport zone leave within 2 day(s); handling fee 6 dollars; records are kept for 30 days.
+R120  Parcels for the harbor zone leave within 4 day(s); handling fee 6 dollars; records are kept for 30 days.
+R121  Parcels for the west zone leave within 4 day(s); handling fee 6 dollars; records are kept for 30 days.
+R122  Cold boxes for the hill zone leave within 1 day(s); handling fee 7 dollars; records are kept for 30 days.
+R123  Bulk sacks for the east zone leave within 3 day(s); handling fee 7 dollars; records are kept for 30 days.
+R124  Pallets for the river zone leave within 4 day(s); handling fee 7 dollars; records are kept for 7 days.
+R125  Cold boxes for the harbor zone leave within 3 day(s); handling fee 5 dollars; records are kept for 30 days.
+R126  Documents for the north zone leave within 3 day(s); handling fee 3 dollars; records are kept for 7 days.
+R127  Spare parts for the hill zone leave within 3 day(s); handling fee 8 dollars; records are kept for 7 days.
+R128  Pallets for the hill zone leave within 1 day(s); handling fee 8 dollars; records are kept for 14 days.
+R129  Cold boxes for the south zone leave within 4 day(s); handling fee 3 dollars; records are kept for 30 days.
+R130  Cold boxes for the south zone leave within 2 day(s); handling fee 8 dollars; records are kept for 14 days.
+R131  Fragile crates for the airport zone leave within 2 day(s); handling fee 6 dollars; records are kept for 7 days.
+R132  Parcels for the river zone leave within 3 day(s); handling fee 5 dollars; records are kept for 7 days.
+R133  Parcels for the hill zone leave within 1 day(s); handling fee 6 dollars; records are kept for 30 days.
+R134  Returns for the airport zone leave within 3 day(s); handling fee 3 dollars; records are kept for 7 days.
+R135  Spare parts for the west zone leave within 4 day(s); handling fee 7 dollars; records are kept for 14 days.
+R136  Cold boxes for the south zone leave within 1 day(s); handling fee 5 dollars; records are kept for 7 days.
+R137  Spare parts for the river zone leave within 3 day(s); handling fee 8 dollars; records are kept for 30 days.
+R138  Pallets for the river zone leave within 4 day(s); handling fee 6 dollars; records are kept for 30 days.
+R139  Cold boxes for the river zone leave within 1 day(s); handling fee 8 dollars; records are kept for 7 days.
+R140  Spare parts for the west zone leave within 2 day(s); handling fee 5 dollars; records are kept for 30 days.
+R141  Fragile crates for the east zone leave within 1 day(s); handling fee 5 dollars; records are kept for 14 days.
+R142  Cold boxes for the south zone leave within 3 day(s); handling fee 7 dollars; records are kept for 14 days.
+R143  Cold boxes for the harbor zone leave within 2 day(s); handling fee 6 dollars; records are kept for 7 days.
+R144  Cold boxes for the south zone leave within 2 day(s); handling fee 3 dollars; records are kept for 7 days.
+R145  Spare parts for the east zone leave within 3 day(s); handling fee 7 dollars; records are kept for 14 days.
+R146  Spare parts for the south zone leave within 3 day(s); handling fee 3 dollars; records are kept for 14 days.
+R147  Spare parts for the hill zone leave within 4 day(s); handling fee 5 dollars; records are kept for 14 days.
+R148  Returns for the west zone leave within 1 day(s); handling fee 7 dollars; records are kept for 30 days.
+R149  Parcels for the south zone leave within 3 day(s); handling fee 8 dollars; records are kept for 30 days.
+R150  Parcels for the river zone leave within 3 day(s); handling fee 8 dollars; records are kept for 14 days.
+R151  Cold boxes for the north zone leave within 1 day(s); handling fee 7 dollars; records are kept for 14 days.
+R152  Parcels for the north zone leave within 1 day(s); handling fee 8 dollars; records are kept for 7 days.
+R153  Cold boxes for the airport zone leave within 2 day(s); handling fee 5 dollars; records are kept for 14 days.
+R154  Pallets for the airport zone leave within 2 day(s); handling fee 8 dollars; records are kept for 7 days.
+R155  Returns for the west zone leave within 1 day(s); handling fee 8 dollars; records are kept for 14 days.
+R156  Fragile crates for the north zone leave within 1 day(s); handling fee 3 dollars; records are kept for 14 days.
+R157  Cold boxes for the airport zone leave within 3 day(s); handling fee 4 dollars; records are kept for 7 days.
+R158  Bulk sacks for the airport zone leave within 4 day(s); handling fee 7 dollars; records are kept for 7 days.
+R159  Returns for the airport zone leave within 2 day(s); handling fee 3 dollars; records are kept for 30 days.
+R160  Parcels for the harbor zone leave within 1 day(s); handling fee 7 dollars; records are kept for 30 days.
+R161  Cold boxes for the harbor zone leave within 3 day(s); handling fee 7 dollars; records are kept for 30 days.
+R162  Parcels for the west zone leave within 2 day(s); handling fee 8 dollars; records are kept for 7 days.
+R163  Bulk sacks for the east zone leave within 3 day(s); handling fee 6 dollars; records are kept for 30 days.
+R164  Bulk sacks for the harbor zone leave within 3 day(s); handling fee 8 dollars; records are kept for 30 days.
+R165  Bulk sacks for the east zone leave within 4 day(s); handling fee 6 dollars; records are kept for 30 days.
+R166  Bulk sacks for the west zone leave within 1 day(s); handling fee 7 dollars; records are kept for 14 days.
+R167  Returns for the north zone leave within 3 day(s); handling fee 7 dollars; records are kept for 7 days.
+R168  Parcels for the harbor zone leave within 1 day(s); handling fee 7 dollars; records are kept for 14 days.
+R169  Fragile crates for the river zone leave within 1 day(s); handling fee 8 dollars; records are kept for 7 days.
+R170  Parcels for the east zone leave within 3 day(s); handling fee 5 dollars; records are kept for 30 days.
+R171  Documents for the west zone leave within 2 day(s); handling fee 6 dollars; records are kept for 14 days.
+R172  Documents for the harbor zone leave within 4 day(s); handling fee 6 dollars; records are kept for 30 days.
+R173  Documents for the south zone leave within 3 day(s); handling fee 6 dollars; records are kept for 14 days.
+R174  Parcels for the river zone leave within 2 day(s); handling fee 4 dollars; records are kept for 30 days.
+R175  Documents for the east zone leave within 4 day(s); handling fee 5 dollars; records are kept for 7 days.
+R176  Bulk sacks for the harbor zone leave within 1 day(s); handling fee 5 dollars; records are kept for 7 days.
+R177  Documents for the river zone leave within 3 day(s); handling fee 6 dollars; records are kept for 14 days.
+R178  Spare parts for the north zone leave within 2 day(s); handling fee 7 dollars; records are kept for 7 days.
+R179  Cold boxes for the airport zone leave within 2 day(s); handling fee 4 dollars; records are kept for 7 days.
+R180  Documents for the north zone leave within 2 day(s); handling fee 7 dollars; records are kept for 7 days.
+R181  Returns for the east zone leave within 3 day(s); handling fee 3 dollars; records are kept for 7 days.
+R182  Pallets for the hill zone leave within 3 day(s); handling fee 3 dollars; records are kept for 30 days.
+R183  Pallets for the harbor zone leave within 2 day(s); handling fee 8 dollars; records are kept for 30 days.
+R184  Pallets for the north zone leave within 3 day(s); handling fee 5 dollars; records are kept for 14 days.
+R185  Cold boxes for the harbor zone leave within 1 day(s); handling fee 8 dollars; records are kept for 30 days.
+R186  Documents for the east zone leave within 1 day(s); handling fee 3 dollars; records are kept for 14 days.
+R187  Bulk sacks for the hill zone leave within 4 day(s); handling fee 4 dollars; records are kept for 30 days.
+R188  Bulk sacks for the north zone leave within 4 day(s); handling fee 5 dollars; records are kept for 14 days.
+R189  Cold boxes for the river zone leave within 3 day(s); handling fee 6 dollars; records are kept for 7 days.
+R190  Fragile crates for the south zone leave within 3 day(s); handling fee 4 dollars; records are kept for 30 days.
+R191  Parcels for the river zone leave within 4 day(s); handling fee 5 dollars; records are kept for 7 days.
+R192  Bulk sacks for the harbor zone leave within 3 day(s); handling fee 6 dollars; records are kept for 7 days.
+R193  Parcels for the north zone leave within 4 day(s); handling fee 3 dollars; records are kept for 30 days.
+R194  Fragile crates for the west zone leave within 1 day(s); handling fee 3 dollars; records are kept for 14 days.
+R195  Cold boxes for the east zone leave within 4 day(s); handling fee 6 dollars; records are kept for 30 days.
+R196  Parcels for the south zone leave within 3 day(s); handling fee 5 dollars; records are kept for 7 days.
+R197  Pallets for the airport zone leave within 3 day(s); handling fee 5 dollars; records are kept for 30 days.
+R198  Spare parts for the harbor zone leave within 2 day(s); handling fee 4 dollars; records are kept for 7 days.
+R199  Fragile crates for the south zone leave within 4 day(s); handling fee 5 dollars; records are kept for 7 days.
+R200  Documents for the south zone leave within 3 day(s); handling fee 6 dollars; records are kept for 30 days.
+R201  Cold boxes for the south zone leave within 3 day(s); handling fee 6 dollars; records are kept for 30 days.
+R202  Spare parts for the airport zone leave within 4 day(s); handling fee 6 dollars; records are kept for 30 days.
+R203  Pallets for the hill zone leave within 4 day(s); handling fee 5 dollars; records are kept for 14 days.
+R204  Documents for the airport zone leave within 3 day(s); handling fee 5 dollars; records are kept for 14 days.
+R205  Parcels for the hill zone leave within 2 day(s); handling fee 3 dollars; records are kept for 14 days.
+R206  Parcels for the south zone leave within 2 day(s); handling fee 3 dollars; records are kept for 7 days.
+R207  Fragile crates for the south zone leave within 4 day(s); handling fee 6 dollars; records are kept for 14 days.
+R208  Pallets for the west zone leave within 3 day(s); handling fee 7 dollars; records are kept for 14 days.
+R209  Spare parts for the harbor zone leave within 2 day(s); handling fee 7 dollars; records are kept for 14 days.
+R210  Returns for the airport zone leave within 3 day(s); handling fee 4 dollars; records are kept for 14 days.
+R211  Parcels for the harbor zone leave within 1 day(s); handling fee 3 dollars; records are kept for 30 days.
+R212  Documents for the west zone leave within 2 day(s); handling fee 7 dollars; records are kept for 7 days.
+R213  Pallets for the east zone leave within 2 day(s); handling fee 5 dollars; records are kept for 14 days.
+R214  Cold boxes for the hill zone leave within 2 day(s); handling fee 8 dollars; records are kept for 14 days.
+R215  Documents for the harbor zone leave within 4 day(s); handling fee 8 dollars; records are kept for 7 days.
+R216  Parcels for the east zone leave within 4 day(s); handling fee 3 dollars; records are kept for 7 days.
+R217  Spare parts for the airport zone leave within 1 day(s); handling fee 6 dollars; records are kept for 14 days.
+R218  Parcels for the south zone leave within 1 day(s); handling fee 5 dollars; records are kept for 30 days.
+R219  Documents for the east zone leave within 3 day(s); handling fee 3 dollars; records are kept for 14 days.
+R220  Parcels for the airport zone leave within 1 day(s); handling fee 7 dollars; records are kept for 7 days.
+R221  Cold boxes for the hill zone leave within 4 day(s); handling fee 4 dollars; records are kept for 14 days.
+R222  Documents for the hill zone leave within 3 day(s); handling fee 5 dollars; records are kept for 14 days.
+R223  Bulk sacks for the harbor zone leave within 1 day(s); handling fee 4 dollars; records are kept for 30 days.
+R224  Documents for the east zone leave within 3 day(s); handling fee 4 dollars; records are kept for 7 days.
+R225  Returns for the harbor zone leave within 1 day(s); handling fee 4 dollars; records are kept for 14 days.
+R226  Cold boxes for the harbor zone leave within 4 day(s); handling fee 6 dollars; records are kept for 7 days.
+R227  Documents for the west zone leave within 3 day(s); handling fee 5 dollars; records are kept for 7 days.
+R228  Fragile crates for the harbor zone leave within 4 day(s); handling fee 7 dollars; records are kept for 7 days.
+R229  Pallets for the hill zone leave within 2 day(s); handling fee 3 dollars; records are kept for 7 days.
+R230  Cold boxes for the south zone leave within 3 day(s); handling fee 7 dollars; records are kept for 30 days.
+R231  Parcels for the west zone leave within 4 day(s); handling fee 4 dollars; records are kept for 14 days.
+R232  Returns for the airport zone leave within 4 day(s); handling fee 4 dollars; records are kept for 7 days.
+R233  Documents for the river zone leave within 4 day(s); handling fee 7 dollars; records are kept for 14 days.
+R234  Documents for the north zone leave within 2 day(s); handling fee 5 dollars; records are kept for 14 days.
+R235  Pallets for the harbor zone leave within 4 day(s); handling fee 3 dollars; records are kept for 7 days.
+R236  Cold boxes for the hill zone leave within 3 day(s); handling fee 4 dollars; records are kept for 14 days.
+R237  Cold boxes for the east zone leave within 3 day(s); handling fee 5 dollars; records are kept for 30 days.
+R238  Pallets for the east zone leave within 1 day(s); handling fee 7 dollars; records are kept for 14 days.
+R239  Pallets for the hill zone leave within 1 day(s); handling fee 5 dollars; records are kept for 7 days.
+R240  Spare parts for the east zone leave within 2 day(s); handling fee 8 dollars; records are kept for 7 days.

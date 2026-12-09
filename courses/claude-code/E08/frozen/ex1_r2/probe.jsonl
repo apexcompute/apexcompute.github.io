@@ -1,0 +1,16 @@
+{"step": "prepare_in", "msgs": 1, "chars": 247, "prepare": 1}
+{"step": "tool_result_budget", "msgs_before": 1, "msgs_after": 1, "chars_before": 247, "chars_after": 247, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 1}
+{"step": "snip_compact", "msgs_before": 1, "msgs_after": 1, "chars_before": 247, "chars_after": 247, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 1}
+{"step": "prepare_out", "msgs": 1, "chars": 247, "prepare": 1}
+{"step": "prepare_in", "msgs": 3, "chars": 55248, "prepare": 2}
+{"step": "tool_result_budget", "msgs_before": 3, "msgs_after": 3, "chars_before": 55248, "chars_after": 55248, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 2}
+{"step": "snip_compact", "msgs_before": 3, "msgs_after": 3, "chars_before": 55248, "chars_after": 55248, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 2}
+{"step": "micro_compact", "msgs_before": 3, "msgs_after": 3, "chars_before": 55248, "chars_after": 55248, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 2}
+{"step": "fit_tool_results", "msgs_before": 3, "msgs_after": 3, "chars_before": 55248, "chars_after": 29197, "new_previews": 1, "new_paths": 0, "new_list": false, "prepare": 2}
+{"step": "prepare_out", "msgs": 3, "chars": 29197, "prepare": 2}
+{"step": "prepare_in", "msgs": 5, "chars": 57996, "prepare": 3}
+{"step": "tool_result_budget", "msgs_before": 5, "msgs_after": 5, "chars_before": 57996, "chars_after": 57996, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 3}
+{"step": "snip_compact", "msgs_before": 5, "msgs_after": 5, "chars_before": 57996, "chars_after": 57996, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 3}
+{"step": "micro_compact", "msgs_before": 5, "msgs_after": 5, "chars_before": 57996, "chars_after": 57996, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 3}
+{"step": "fit_tool_results", "msgs_before": 5, "msgs_after": 5, "chars_before": 57996, "chars_after": 31945, "new_previews": 1, "new_paths": 0, "new_list": false, "prepare": 3}
+{"step": "prepare_out", "msgs": 5, "chars": 31945, "prepare": 3}

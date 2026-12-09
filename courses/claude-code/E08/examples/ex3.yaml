@@ -1,0 +1,7 @@
+# E08 example 3: after reading two files, the model is asked to call the compact tool, which goes through compact_history
+# (the same function as the automatic summary); then a question about a detail that is only in the original file.
+chapter: s08_context_compact
+ext: ../runner/compact_probe.py
+argv: ["--max-calls=20"]
+seed: ../seeds/chapters_project
+inputs: ["Use read_file to read chapters/ch1.md and chapters/ch2.md, and say in one sentence what each one covers.", "Let's put those two aside for now. Please call the compact tool to compress the conversation so far.", "According to ch2.md, what number is the locker where the spare key is kept?"]

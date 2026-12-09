@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context full: what does an agent throw away first? · Learn Claude Code</title>
+<meta name="description" content="Every round, the agent sends the model the whole conversation so far, and it only gets longer. Chapter 8 of learn-claude-code compacts it in four steps, cheapest first: persist big results to disk, trim old messages, replace old tool results with a path, and only then summarize. Step through a real run and watch the sizes change.">
+<meta property="og:title" content="Context full: what does an agent throw away first?">
+<meta property="og:description" content="Every round, the agent sends the model the whole conversation so far, and it only gets longer. Chapter 8 of learn-claude-code compacts it in four steps, cheapest first: persist big results to disk, trim old messages, replace old tool results with a path, and only then summarize. Step through a real run and watch the sizes change.">
+<meta property="og:image" content="https://i.ytimg.com/vi/XLI6cdTLz-Q/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Learn Claude Code</a> · Episode 8</p>
+<h1>Context full: what does an agent throw away first?</h1>
+<p class="lead">Every round, the agent sends the model the whole conversation so far, and it only gets longer. Chapter 8 of learn-claude-code compacts it in four steps, cheapest first: persist big results to disk, trim old messages, replace old tool results with a path, and only then summarize. Step through a real run and watch the sizes change.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/XLI6cdTLz-Q" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. A 240,053-character log, cut to a preview</h2>
+<p>We asked the model to read <code>logs/server.log</code> with <code>read_file</code>, the whole file at once, and count the lines with ERROR. Before the next call, step 1 (persist) saved the result to a file and left only a tag, the path and the first 2,000 characters in messages: 244,385 characters down to 2,624. Step through the run and look at what the model gets in round 2.</p>
+<div data-lcc="replay" data-config='{"run":"frozen/ex4","scale":2500}'></div>
+<p>The model says the output was cut short and runs one <code>grep -c</code> on the original file: 68. Step 1 threw away only the copy in messages; the full text is on disk, and the original file is still there too.</p>
+
+<h2>2. Six logs, one at a time</h2>
+<p>Six station logs, each a little under 10,000 characters. The model reads them one by one. Each bar is the size of messages, in characters, as prepare receives it before a call, and after prepare has run. The limit is 50,000 characters; step 3 stops at 40,000.</p>
+<div class="widget">
+<div class="meter"><span>call 2</span><span class="bar" style="width:17%"></span><span>10,357</span></div>
+<div class="meter"><span>call 3</span><span class="bar" style="width:35%"></span><span>20,739</span></div>
+<div class="meter"><span>call 4</span><span class="bar" style="width:52%"></span><span>30,940</span></div>
+<div class="meter"><span>call 5</span><span class="bar" style="width:69%"></span><span>41,266</span></div>
+<div class="meter"><span>call 6 in</span><span class="bar" style="width:86%"></span><span>51,469</span></div>
+<div class="meter"><span>call 6 out</span><span class="bar" style="width:70%"></span><span>41,755</span></div>
+<div class="meter"><span>call 7 in</span><span class="bar" style="width:87%"></span><span>52,088</span></div>
+<div class="meter"><span>call 7 out</span><span class="bar" style="width:71%"></span><span>42,379</span></div>
+<p class="note">Before call 6 the fifth log has just come in: the model has not seen it, so it doesn't count. Of the four it has seen, the 3 most recent stay, so only the first log is replaced by one line with a path. Before call 7, the second log goes the same way. Real run ex2, sizes from a probe outside the chapter's code.</p>
+</div>
+<p>Then we asked: in the second log, which locker holds the spare key? Only a path to that log was left in messages. The model said it never saw the log directly (not true: it got the full text in call 3), ran <code>grep</code> on the original file and answered 47. Its own sentence from when it read the log, "the spare key is in locker 47", had stayed in messages all along: step 3 replaces tool results, not the model&apos;s words.</p>
+
+<h2>3. Guess first: two handbooks at once</h2>
+<p>Two versions of one handbook, v1 and v2, each just under 27,000 characters; v2 changes 3 of its 240 rules. We ask the model to read both in full with <code>read_file</code> and say what changed. Together they are a little over the limit: before call 2, messages is 55,248 characters. Nothing has been seen yet, so step 3 can't act, and fit replaces v1 with a 1,000-character preview and a path (down to 29,197). In run 1 the model then reads v1 back in full.</p>
+<p><b>We ran this 5 times, with a fresh program each time. In how many runs did any request to the model carry both full copies at once?</b></p>
+<ul>
+  <li><b>A</b> all 5: the two files are only about 5,000 characters over, so the next prepare could shorten something else.</li>
+  <li><b>B</b> some runs: it depends on the order of the reads.</li>
+  <li><b>C</b> none: reading one copy back pushes messages over again, and the pipeline replaces a copy again.</li>
+</ul>
+<details><summary>Show the answer</summary>
+<p><b>C.</b> In none of the 5 runs did a request carry both full copies.</p>
+<div class="scroll"><table class="k">
+  <tr><th>run</th><th>what happened</th></tr>
+  <tr><th>1–4</th><td>read v1 back; before call 3 messages is over again (57,894 in run 1) and fit replaces one full copy again (in run 1, v2, which sits first); then the API refuses call 3</td></tr>
+  <tr><th>5</th><td>did not read v1 back; ran <code>diff</code> on the two files and found all three changes (rules 7, 118, 231)</td></tr>
+</table></div>
+<p>Why the refusal? With reasoning effort set to medium, the reply to call 2 started with a thinking block, which the API seals together with everything in front of it. The replaced v2 result sat in front of that block, so the history had changed, and the API answered with an invalid-signature error. The code only catches "prompt is too long", so the program stopped. The chapter doesn&apos;t mention thinking blocks; going by the error message, any rewrite in front of such a block could run into this. These are 5 runs with one model, one setting and these two files.</p>
+</details>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>The order is cheapest first: persist, trim, replace old results, and only then a summary. The first three steps call no model, and every result they replace keeps a path.</li>
+  <li>Going over 50,000 characters doesn&apos;t always mean a summary: in our runs, step 3 or fit brought messages back under the limit, and auto compact never printed.</li>
+  <li>"Can be found again" only means the path is still there. Going back for it is the model&apos;s choice; here it went to the original file with grep.</li>
+</ul>
+
+<h2>Run it yourself, for free</h2>
+<p>No API key needed: the recorder rebuilds every terminal in the video from the saved runs.</p>
+<pre><code>git clone https://github.com/shareAI-lab/learn-claude-code
+git -C learn-claude-code checkout 448c75b
+cd E08
+python3 -B runner/replay.py frozen/ex1_r1        # handbook run 1: fit replaces v1, then the refused call
+python3 -B count_compact.py                      # one line per run in frozen/</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/claude-code/E08">Code and README on GitHub</a></p>
+<details><summary>A question to try: in the six-log run, before call 6, change the number of seen results that are kept from 3 to 5. Does step 3 still replace anything? How does messages, at 51,469, get back under the limit?</summary>
+<p>Step 3 replaces nothing: only 4 logs have been seen, and keeping the 5 most recent leaves none to replace. Messages is still over 50,000, so <code>fit_tool_results</code>, which does not care whether a result was seen, replaces the biggest results with 1,000-character previews plus paths until it is under 40,000. The simulation in the code folder (<code>frozen/sim/simulate_keep5.txt</code>) shows 2 results replaced, 50,419 down to 33,064 characters.</p>
+</details>
+<p class="note">Study log of <a href="https://github.com/shareAI-lab/learn-claude-code">shareAI-lab/learn-claude-code</a> (MIT, Copyright (c) 2024 shareAI Lab). Not affiliated with shareAI Lab or Anthropic.</p>
+
+<nav class="pager"><a href="../E07/">← Agent skills: put all the know-how in the prompt?</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><span class="note">Next episode soon</span></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/claude-code/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/lcc.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "Use read_file to read chapters/ch1.md and chapters/ch2.md, and say in one sentence what each one covers.",
+  "Let's put those two aside for now. Please call the compact tool to compress the conversation so far.",
+  "According to ch2.md, what number is the locker where the spare key is kept?"
+ ],
+ "approvals": [],
+ "code": "/course/ext/compact_probe.py",
+ "verbose": true,
+ "argv": [
+  "--max-calls=20"
+ ],
+ "max_calls": 21,
+ "ext": "probe_ext/compact_probe.py"
+}

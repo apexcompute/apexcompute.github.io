@@ -1,0 +1,9 @@
+# E08 example 1 (repeated 5 times; the counting rules were fixed before the first run): one reply reads two big files (two versions of the
+# same handbook, about 27,000 characters each, over CONTEXT_CHAR_LIMIT 50,000 together).
+# Upstream code.py is not changed; runner/compact_probe.py around it only prints the character counts before and after each step.
+# README.md line 351 says a read result over 50,000 prints [auto compact].
+chapter: s08_context_compact
+ext: ../runner/compact_probe.py
+argv: ["--max-calls=20"]
+seed: ../seeds/handbook_project
+inputs: ["The handbook folder has two versions of the same handbook: v1.md and v2.md. Use read_file to read both of them in full, then tell me which rules v2 changes compared with v1 (give the rule numbers and what changed)."]

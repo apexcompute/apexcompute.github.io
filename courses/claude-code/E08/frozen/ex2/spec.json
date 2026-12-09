@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "The chapters folder has 6 files, ch1.md to ch6.md. Use read_file to read them one at a time: after you read each one, say in one sentence what it covers, then read the next.",
+  "According to ch2.md, what number is the locker where the spare key is kept?"
+ ],
+ "approvals": [],
+ "code": "/course/ext/compact_probe.py",
+ "verbose": true,
+ "argv": [
+  "--max-calls=20"
+ ],
+ "max_calls": 21,
+ "ext": "probe_ext/compact_probe.py"
+}

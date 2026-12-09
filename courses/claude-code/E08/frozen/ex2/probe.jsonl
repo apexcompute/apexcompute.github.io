@@ -1,0 +1,38 @@
+{"step": "prepare_in", "msgs": 1, "chars": 206, "prepare": 1}
+{"step": "tool_result_budget", "msgs_before": 1, "msgs_after": 1, "chars_before": 206, "chars_after": 206, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 1}
+{"step": "snip_compact", "msgs_before": 1, "msgs_after": 1, "chars_before": 206, "chars_after": 206, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 1}
+{"step": "prepare_out", "msgs": 1, "chars": 206, "prepare": 1}
+{"step": "prepare_in", "msgs": 3, "chars": 10357, "prepare": 2}
+{"step": "tool_result_budget", "msgs_before": 3, "msgs_after": 3, "chars_before": 10357, "chars_after": 10357, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 2}
+{"step": "snip_compact", "msgs_before": 3, "msgs_after": 3, "chars_before": 10357, "chars_after": 10357, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 2}
+{"step": "prepare_out", "msgs": 3, "chars": 10357, "prepare": 2}
+{"step": "prepare_in", "msgs": 5, "chars": 20739, "prepare": 3}
+{"step": "tool_result_budget", "msgs_before": 5, "msgs_after": 5, "chars_before": 20739, "chars_after": 20739, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 3}
+{"step": "snip_compact", "msgs_before": 5, "msgs_after": 5, "chars_before": 20739, "chars_after": 20739, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 3}
+{"step": "prepare_out", "msgs": 5, "chars": 20739, "prepare": 3}
+{"step": "prepare_in", "msgs": 7, "chars": 30940, "prepare": 4}
+{"step": "tool_result_budget", "msgs_before": 7, "msgs_after": 7, "chars_before": 30940, "chars_after": 30940, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 4}
+{"step": "snip_compact", "msgs_before": 7, "msgs_after": 7, "chars_before": 30940, "chars_after": 30940, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 4}
+{"step": "prepare_out", "msgs": 7, "chars": 30940, "prepare": 4}
+{"step": "prepare_in", "msgs": 9, "chars": 41266, "prepare": 5}
+{"step": "tool_result_budget", "msgs_before": 9, "msgs_after": 9, "chars_before": 41266, "chars_after": 41266, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 5}
+{"step": "snip_compact", "msgs_before": 9, "msgs_after": 9, "chars_before": 41266, "chars_after": 41266, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 5}
+{"step": "prepare_out", "msgs": 9, "chars": 41266, "prepare": 5}
+{"step": "prepare_in", "msgs": 11, "chars": 51469, "prepare": 6}
+{"step": "tool_result_budget", "msgs_before": 11, "msgs_after": 11, "chars_before": 51469, "chars_after": 51469, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 6}
+{"step": "snip_compact", "msgs_before": 11, "msgs_after": 11, "chars_before": 51469, "chars_after": 51469, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 6}
+{"step": "micro_compact", "msgs_before": 11, "msgs_after": 11, "chars_before": 51469, "chars_after": 41755, "new_previews": 0, "new_paths": 1, "new_list": false, "prepare": 6}
+{"step": "prepare_out", "msgs": 11, "chars": 41755, "prepare": 6}
+{"step": "prepare_in", "msgs": 13, "chars": 52088, "prepare": 7}
+{"step": "tool_result_budget", "msgs_before": 13, "msgs_after": 13, "chars_before": 52088, "chars_after": 52088, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 7}
+{"step": "snip_compact", "msgs_before": 13, "msgs_after": 13, "chars_before": 52088, "chars_after": 52088, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 7}
+{"step": "micro_compact", "msgs_before": 13, "msgs_after": 13, "chars_before": 52088, "chars_after": 42379, "new_previews": 0, "new_paths": 1, "new_list": false, "prepare": 7}
+{"step": "prepare_out", "msgs": 13, "chars": 42379, "prepare": 7}
+{"step": "prepare_in", "msgs": 15, "chars": 43261, "prepare": 8}
+{"step": "tool_result_budget", "msgs_before": 15, "msgs_after": 15, "chars_before": 43261, "chars_after": 43261, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 8}
+{"step": "snip_compact", "msgs_before": 15, "msgs_after": 15, "chars_before": 43261, "chars_after": 43261, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 8}
+{"step": "prepare_out", "msgs": 15, "chars": 43261, "prepare": 8}
+{"step": "prepare_in", "msgs": 17, "chars": 44971, "prepare": 9}
+{"step": "tool_result_budget", "msgs_before": 17, "msgs_after": 17, "chars_before": 44971, "chars_after": 44971, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 9}
+{"step": "snip_compact", "msgs_before": 17, "msgs_after": 17, "chars_before": 44971, "chars_after": 44971, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 9}
+{"step": "prepare_out", "msgs": 17, "chars": 44971, "prepare": 9}

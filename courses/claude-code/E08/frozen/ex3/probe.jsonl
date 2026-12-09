@@ -1,0 +1,30 @@
+{"step": "prepare_in", "msgs": 1, "chars": 137, "prepare": 1}
+{"step": "tool_result_budget", "msgs_before": 1, "msgs_after": 1, "chars_before": 137, "chars_after": 137, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 1}
+{"step": "snip_compact", "msgs_before": 1, "msgs_after": 1, "chars_before": 137, "chars_after": 137, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 1}
+{"step": "prepare_out", "msgs": 1, "chars": 137, "prepare": 1}
+{"step": "prepare_in", "msgs": 3, "chars": 20367, "prepare": 2}
+{"step": "tool_result_budget", "msgs_before": 3, "msgs_after": 3, "chars_before": 20367, "chars_after": 20367, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 2}
+{"step": "snip_compact", "msgs_before": 3, "msgs_after": 3, "chars_before": 20367, "chars_after": 20367, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 2}
+{"step": "prepare_out", "msgs": 3, "chars": 20367, "prepare": 2}
+{"step": "prepare_in", "msgs": 5, "chars": 20975, "prepare": 3}
+{"step": "tool_result_budget", "msgs_before": 5, "msgs_after": 5, "chars_before": 20975, "chars_after": 20975, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 3}
+{"step": "snip_compact", "msgs_before": 5, "msgs_after": 5, "chars_before": 20975, "chars_after": 20975, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 3}
+{"step": "prepare_out", "msgs": 5, "chars": 20975, "prepare": 3}
+{"step": "compact_history", "msgs_before": 7, "msgs_after": 1, "chars_before": 21325, "chars_after": 1830, "new_previews": 0, "new_paths": 0, "new_list": true, "prepare": 3}
+{"step": "prepare_in", "msgs": 1, "chars": 1830, "prepare": 4}
+{"step": "tool_result_budget", "msgs_before": 1, "msgs_after": 1, "chars_before": 1830, "chars_after": 1830, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 4}
+{"step": "snip_compact", "msgs_before": 1, "msgs_after": 1, "chars_before": 1830, "chars_after": 1830, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 4}
+{"step": "prepare_out", "msgs": 1, "chars": 1830, "prepare": 4}
+{"step": "compact_history", "msgs_before": 3, "msgs_after": 1, "chars_before": 2180, "chars_after": 1958, "new_previews": 0, "new_paths": 0, "new_list": true, "prepare": 4}
+{"step": "prepare_in", "msgs": 1, "chars": 1958, "prepare": 5}
+{"step": "tool_result_budget", "msgs_before": 1, "msgs_after": 1, "chars_before": 1958, "chars_after": 1958, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 5}
+{"step": "snip_compact", "msgs_before": 1, "msgs_after": 1, "chars_before": 1958, "chars_after": 1958, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 5}
+{"step": "prepare_out", "msgs": 1, "chars": 1958, "prepare": 5}
+{"step": "prepare_in", "msgs": 3, "chars": 2297, "prepare": 6}
+{"step": "tool_result_budget", "msgs_before": 3, "msgs_after": 3, "chars_before": 2297, "chars_after": 2297, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 6}
+{"step": "snip_compact", "msgs_before": 3, "msgs_after": 3, "chars_before": 2297, "chars_after": 2297, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 6}
+{"step": "prepare_out", "msgs": 3, "chars": 2297, "prepare": 6}
+{"step": "prepare_in", "msgs": 5, "chars": 3889, "prepare": 7}
+{"step": "tool_result_budget", "msgs_before": 5, "msgs_after": 5, "chars_before": 3889, "chars_after": 3889, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 7}
+{"step": "snip_compact", "msgs_before": 5, "msgs_after": 5, "chars_before": 3889, "chars_after": 3889, "new_previews": 0, "new_paths": 0, "new_list": false, "prepare": 7}
+{"step": "prepare_out", "msgs": 5, "chars": 3889, "prepare": 7}

@@ -1,0 +1,15 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "Use read_file to read all of logs/server.log, then tell me how many ERROR lines it has."
+ ],
+ "approvals": [],
+ "code": "/course/ext/compact_probe.py",
+ "verbose": true,
+ "argv": [
+  "--max-calls=20"
+ ],
+ "max_calls": 21,
+ "ext": "probe_ext/compact_probe.py"
+}

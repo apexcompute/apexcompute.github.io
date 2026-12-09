@@ -1,0 +1,15 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "The handbook folder has two versions of the same handbook: v1.md and v2.md. Use read_file to read both of them in full, then tell me which rules v2 changes compared with v1 (give the rule numbers and what changed)."
+ ],
+ "approvals": [],
+ "code": "/course/ext/compact_probe.py",
+ "verbose": true,
+ "argv": [
+  "--max-calls=20"
+ ],
+ "max_calls": 21,
+ "ext": "probe_ext/compact_probe.py"
+}
