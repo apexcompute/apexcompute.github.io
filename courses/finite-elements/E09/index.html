@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Millions of unknowns: direct or iterative solver? · Finite Elements from Scratch</title>
+<meta name="description" content="The chip from episode 6, its mesh halved four times, from 2247 unknowns to about half a million. Elimination fills in zeros and eats memory; conjugate gradient walks to the answer one step at a time. Guess how its step count grows, then read the real runs.">
+<meta property="og:title" content="Millions of unknowns: direct or iterative solver?">
+<meta property="og:description" content="The chip from episode 6, its mesh halved four times, from 2247 unknowns to about half a million. Elimination fills in zeros and eats memory; conjugate gradient walks to the answer one step at a time. Guess how its step count grows, then read the real runs.">
+<meta property="og:image" content="https://i.ytimg.com/vi/LmJEEdfVlfo/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Finite Elements from Scratch</a> · Episode 9</p>
+<h1>Millions of unknowns: direct or iterative solver?</h1>
+<p class="lead">The chip from episode 6, its mesh halved four times, from 2247 unknowns to about half a million. Elimination fills in zeros and eats memory; conjugate gradient walks to the answer one step at a time. Guess how its step count grows, then read the real runs.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/LmJEEdfVlfo" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. Guess first</h2>
+<p>On the 0.5 mm mesh (2247 unknown temperatures), conjugate gradient stops after 444 steps, at one hundred millionth of the starting unbalanced heat. Halve the mesh to 0.25 mm: 8339 unknowns, about 3.7 times as many. How many steps will it take now?</p>
+<div data-fea="quiz" data-config='{"answer":"B",
+ "options":[{"id":"A","text":"about the same, 400-odd steps"},{"id":"B","text":"about twice as many, around 800"},{"id":"C","text":"about four times as many, around 1600"},{"id":"D","text":"more than four times, over 3000"}],
+ "explain":{"A":"Each step does work on all the nodes at once, but far-away nodes only change once a change reaches them, at most one cell per step.",
+  "B":"807 steps, 1.8 times as many. Each step multiplies by the big table once, so a change spreads at most one cell (one hop) per step. Half the mesh size means twice as many cells across the chip: the farthest node goes from 83 hops to 167.",
+  "C":"There are about four times as many numbers to settle, but an iterative method does not settle them one by one.",
+  "D":"A finer mesh does make the system harder (the condition number grows about 4 times per halving), but the steps grow only with its square root: about 2 times."},
+ "after":"The plot below has all five meshes."}'></div>
+
+<h2>2. Five meshes, two solvers</h2>
+<p>From the sweep in the video (one thread in the course container; times are rough sizes on my machine). Each halving multiplies the unknowns by about 3.7 to 4 and the conjugate gradient steps by 1.8 to 1.95. With a preconditioner that borrows a few coarser meshes, the steps hardly grow at all.</p>
+<div class="widget">
+<svg viewBox="0 0 480 340" role="img" aria-label="Conjugate gradient steps against the number of unknowns on log scales: 444 rising to 5775 without a preconditioner, 9 to 12 with one"><line x1="62" y1="288" x2="462" y2="288" stroke="var(--muted)"/><line x1="62" y1="40" x2="62" y2="288" stroke="var(--muted)"/><text x="182.9" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">10 000</text><text x="329.5" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">100 000</text><line x1="62" y1="265.4" x2="462" y2="265.4" stroke="var(--line)"/><text x="56" y="269.4" text-anchor="end" font-size="15" fill="var(--muted)">10</text><line x1="62" y1="190.3" x2="462" y2="190.3" stroke="var(--line)"/><text x="56" y="194.3" text-anchor="end" font-size="15" fill="var(--muted)">100</text><line x1="62" y1="115.1" x2="462" y2="115.1" stroke="var(--line)"/><text x="56" y="119.1" text-anchor="end" font-size="15" fill="var(--muted)">1 000</text><line x1="62" y1="40.0" x2="462" y2="40.0" stroke="var(--line)"/><text x="56" y="44.0" text-anchor="end" font-size="15" fill="var(--muted)">10 000</text><text x="262" y="332" text-anchor="middle" font-size="15" fill="var(--muted)">unknowns, log scale</text><text x="66" y="28" font-size="15" fill="var(--muted)">steps to converge, log scale</text><polyline points="87.7,141.6 171.3,122.1 257.0,100.3 344.0,78.5 431.7,57.9" fill="none" stroke="var(--accent)" stroke-width="2.5"/><circle cx="87.7" cy="141.6" r="4.5" fill="var(--accent)"/><circle cx="171.3" cy="122.1" r="4.5" fill="var(--accent)"/><circle cx="257.0" cy="100.3" r="4.5" fill="var(--accent)"/><circle cx="344.0" cy="78.5" r="4.5" fill="var(--accent)"/><circle cx="431.7" cy="57.9" r="4.5" fill="var(--accent)"/><polyline points="87.7,268.8 171.3,265.4 257.0,262.3 344.0,262.3 431.7,259.4" fill="none" stroke="var(--s1)" stroke-width="2.5"/><rect x="83.2" y="264.3" width="9" height="9" fill="var(--s1)"/><rect x="166.8" y="260.9" width="9" height="9" fill="var(--s1)"/><rect x="252.5" y="257.8" width="9" height="9" fill="var(--s1)"/><rect x="339.5" y="257.8" width="9" height="9" fill="var(--s1)"/><rect x="427.2" y="254.9" width="9" height="9" fill="var(--s1)"/><text x="70" y="56.7" font-size="16" fill="var(--accent)">conjugate gradient</text><text x="70" y="76.7" font-size="16" fill="var(--accent)">444 → 5775 steps</text><text x="462" y="245.4" text-anchor="end" font-size="16" fill="var(--s1)">with a preconditioner: 9 → 12</text></svg></div>
+<div class="scroll"><table class="k">
+<tr><th>mesh (mm)</th><th>unknowns</th><th>direct: stored numbers ÷ big table</th><th>direct: extra MB</th><th>CG steps</th><th>CG: extra MB</th></tr>
+<tr><td>0.5</td><td>2247</td><td>2.6×</td><td>0.4</td><td>444</td><td>0.1</td></tr>
+<tr><td>0.25</td><td>8339</td><td>4.2×</td><td>2.8</td><td>807</td><td>0.3</td></tr>
+<tr><td>0.125</td><td>32043</td><td>6.7×</td><td>17.6</td><td>1576</td><td>1.0</td></tr>
+<tr><td>0.0625</td><td>125531</td><td>10.5×</td><td>109.2</td><td>3072</td><td>4.0</td></tr>
+<tr><td>0.03125</td><td>496827</td><td>15.3×</td><td>635.5</td><td>5775</td><td>15.9</td></tr>
+</table></div>
+<p class="note">Direct-method memory is estimated from the numbers it stores (12 bytes each); a peak I measured was about twice that.</p>
+<p>Now estimate before you look: the 0.03125 mm mesh is 16 times finer than 0.5 mm. Starting from 444 steps, about how many should conjugate gradient need?</p>
+<div data-fea="quiz" data-config='{"answer":"B",
+ "options":[{"id":"A","text":"about 1800"},{"id":"B","text":"about 7000"},{"id":"C","text":"about 100 000"}],
+ "explain":{"A":"That is 444 × 4: two halvings, not four.",
+  "B":"16 times finer is four halvings, and each roughly doubles the steps: 444 × 16 ≈ 7000. The real run took 5775, so the size is right.",
+  "C":"That would be steps growing with the number of unknowns, which grew about 220 times. They grow with the cells in one direction instead."}}'></div>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>The direct method eliminates and substitutes back, and finishes in one go. But elimination fills in cells that were zero, so its storage grows faster than the unknowns: 2.6 times the big table on the coarsest mesh, 15.3 times on the finest.</li>
+  <li>Conjugate gradient needs a symmetric big table with positive energy: then the system is a bowl and its bottom is the answer. Each step spreads a change by at most one cell, so here halving the mesh roughly doubles the steps.</li>
+  <li>Choose by size: if memory holds what elimination produces, use the direct method; for millions of unknowns or 3D, an iterative method with a preconditioner. On the finest mesh: 5775 steps without one, 12 with one.</li>
+</ul>
+
+<h2>Run it yourself</h2>
+<p>One script sweeps the five meshes, prints both solvers side by side and checks that they agree; the other parts show the two-unknown bowl, the filled-in cells, the one-hop spread and the preconditioner.</p>
+<pre><code>python3 solve_e09.py                   # five meshes, a bit over a minute
+python3 solve_e09.py --part guide      # three solvers on the finest mesh
+python3 solve_e09.py --h-min 0.125 --rtol 1e-4     # the exercise below</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/finite-elements/E09">Code and README on GitHub</a></p>
+<details><summary>Exercise: loosen the stopping rule from one hundred millionth to one ten-thousandth, and run only down to 0.125 mm. Guess first: how many fewer steps will conjugate gradient take, and how big will the difference between the two methods become?</summary>
+<p>259, 496 and 976 steps instead of 444, 807 and 1576: a bit over half. The largest temperature difference from the direct method grows from about one hundred millionth of a degree to 0.0004, 0.0001 and 0.00005 K. The stopping rule is about the unbalanced heat, not directly about how accurate the temperature is.</p>
+</details>
+
+<nav class="pager"><a href="../E08/">← Heat balances, answer wrong: how to test FEM code</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><span class="note">Next episode soon</span></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/finite-elements/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/fea.js"></script>
+</body>
+</html>

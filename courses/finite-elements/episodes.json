@@ -38,5 +38,10 @@
   "title": "Heat balances, answer wrong: how to test FEM code",
   "lead": "Halve every small table on purpose and the heat books still balance: 65 W in, 65 W out. Yet the hottest spot moves from 98.9 °C to 117.3 °C. Here is how to catch that: make up an answer, refine the mesh, and watch how fast the error drops. Guess what one flipped sign does to that check.",
   "video": "https://youtu.be/xkqcqrTrQ-4"
+ },
+ "E09": {
+  "title": "Millions of unknowns: direct or iterative solver?",
+  "lead": "The chip from episode 6, its mesh halved four times, from 2247 unknowns to about half a million. Elimination fills in zeros and eats memory; conjugate gradient walks to the answer one step at a time. Guess how its step count grows, then read the real runs.",
+  "video": "https://youtu.be/LmJEEdfVlfo"
  }
 }
