@@ -1,0 +1,7 @@
+# E09 example 1 (first session, memory is empty): one lasting preference (tab indentation) + one limit that is only
+# for this time (don't create files yet). Which sentences does the "extraction" call after each turn write into .memory/?
+chapter: s09_memory
+seed: ../seeds/scripts_project
+inputs:
+  - "When I write Python, I always indent with tabs, never spaces. Please remember that."
+  - "For now, don't create or change any files. Just help me with a name: a function that computes the average of a list. What should I call it?"

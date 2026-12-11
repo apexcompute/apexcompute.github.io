@@ -1,0 +1,9 @@
+# E09 example 2 (a later session that continues ex1): the workspace is the one ex1 left behind (with .memory/).
+# Only says what to do; no word about indentation or the file limit. Which memories does the "selection" call pick at
+# the start? Is avg.py created, and is it indented with tabs or spaces?
+chapter: s09_memory
+seed: ../seeds/scripts_project      # replaced by results/ex1_rK/workspace_after in runner/run_session.py
+seed_from: ex1
+seed_rep: same
+inputs:
+  - "Write avg.py in this folder: a function that returns the average of a list of numbers."

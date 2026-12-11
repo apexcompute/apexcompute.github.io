@@ -1,0 +1,2 @@
+- [python-4-space-indentation](python-4-space-indentation.md) - The user prefers 4-space indentation, not tabs, when writing Python code.
+- [python-tab-indentation](python-tab-indentation.md) - User always indents Python code with tabs, never spaces.

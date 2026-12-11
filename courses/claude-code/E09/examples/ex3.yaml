@@ -1,0 +1,8 @@
+# E09 example 3 (second session, another path from ex1): the user changes their mind. Who changes the memory, and what
+# is left about indentation afterwards?
+chapter: s09_memory
+seed: ../seeds/scripts_project      # replaced by results/ex1_rK/workspace_after in runner/run_session.py
+seed_from: ex1
+seed_rep: same
+inputs:
+  - "I've changed my mind: from now on, indent Python with 4 spaces, not tabs. Please remember that."

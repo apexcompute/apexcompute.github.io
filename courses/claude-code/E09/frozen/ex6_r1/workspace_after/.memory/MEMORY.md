@@ -1,0 +1,2 @@
+- [python-4-space-indentation](python-4-space-indentation.md) - User now indents Python code with 4 spaces instead of tabs, because tabs are too wide in their new editor. This replaces the earlier tab preference.
+- [python-tab-indentation](python-tab-indentation.md) - User always indents Python code with tabs, never spaces.

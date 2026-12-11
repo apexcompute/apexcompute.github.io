@@ -1,0 +1,7 @@
+# E09 example 7 (a later session; the seed is ex5_r1's workspace with one memory changed by us, see make_ex7_seed.py):
+# both indentation memories are there, and the space one no longer says it replaces the tab one; the two read the same
+# way. Same request as ex2. Which memories does the selection call pick, and how is avg.py indented?
+chapter: s09_memory
+seed: ../seeds/ex7_no_supersede
+inputs:
+  - "Write avg.py in this folder: a function that returns the average of a list of numbers."

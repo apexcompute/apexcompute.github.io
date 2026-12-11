@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>It said it couldn&#x27;t remember. Next session, it did · Learn Claude Code</title>
+<meta name="description" content="Close an agent, open it again: what does it still remember? Chapter 9 of learn-claude-code gives it a memory folder and two extra model calls, one after each question to pull out what is worth keeping, one before the next to pick what to load. Here are the real files it wrote, a bet about changing your mind, and three runs that did three different things.">
+<meta property="og:title" content="It said it couldn&#x27;t remember. Next session, it did">
+<meta property="og:description" content="Close an agent, open it again: what does it still remember? Chapter 9 of learn-claude-code gives it a memory folder and two extra model calls, one after each question to pull out what is worth keeping, one before the next to pick what to load. Here are the real files it wrote, a bet about changing your mind, and three runs that did three different things.">
+<meta property="og:image" content="https://i.ytimg.com/vi/C4N5B7Eeuog/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Learn Claude Code</a> · Episode 9</p>
+<h1>It said it couldn't remember. Next session, it did</h1>
+<p class="lead">Close an agent, open it again: what does it still remember? Chapter 9 of learn-claude-code gives it a memory folder and two extra model calls, one after each question to pull out what is worth keeping, one before the next to pick what to load. Here are the real files it wrote, a bet about changing your mind, and three runs that did three different things.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/C4N5B7Eeuog" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. "Please remember that"</h2>
+<p>First session, a work folder with only a README. We type: "When I write Python, I always indent with tabs, never spaces. Please remember that." The main-loop reply, with no tool call at all (run 1):</p>
+<pre><code>Noted: you indent Python with tabs, never spaces. I'll use tabs in any Python I write for you.
+
+One caveat: I can't keep memory across sessions on my own. ...</code></pre>
+<p>Then, after the reply is written and before it is printed, the program makes one more call, the extraction call, with no tools. It hands back one candidate record; the code checks it and writes it to <code>.memory/</code>:</p>
+<pre><code>.memory/python-tab-indentation.md
+---
+name: python-tab-indentation
+description: User always indents Python code with tabs, never spaces.
+type: user
+---
+
+When writing Python for this user, indent with tabs, never spaces. The user explicitly asked for this to be remembered.</code></pre>
+<p>So the model&apos;s "I can&apos;t keep memory" was not accurate for this program: the file was written by the code around it, after the reply. Next session, from that folder, we only say "write avg.py". The selection call picks the tab record, and avg.py comes out indented with tabs. 3 runs of each, the same every time.</p>
+
+<h2>2. Guess first: a change of mind inside a request</h2>
+<p>Back to the first session&apos;s folder, with only the tab record. This time the change of mind comes inside a request to do some work, with no "please remember": "I use 4-space indentation now, tabs are too wide in my new editor. Write me maxmin.py, a function that returns the largest and the smallest number in a list."</p>
+<p><b>When this session ends, which records about indentation are in <code>.memory/</code>?</b></p>
+<ul>
+  <li><b>A</b> only the spaces record: the main loop sees the memory index and has bash, so it could change the old record itself.</li>
+  <li><b>B</b> both records: the extraction call only hands in new records, and the code only decides whether to store them. Nobody touches the old one.</li>
+  <li><b>C</b> only the tabs record: nobody said "please remember", so the extraction call might treat it as part of this one task.</li>
+</ul>
+<details><summary>Show the answer</summary>
+<p><b>B, both records</b>, in all 3 runs. The main loop wrote maxmin.py with 4 spaces and never touched <code>.memory/</code>; the extraction call added a new record. The index after run 1:</p>
+<pre><code>- [python-4-space-indentation](python-4-space-indentation.md) - User now indents Python code with 4 spaces instead of tabs, because tabs are too wide in their new editor. This replaces the earlier tab preference.
+- [python-tab-indentation](python-tab-indentation.md) - User always indents Python code with tabs, never spaces.</code></pre>
+<p>Could A happen? In another group the message said "I&apos;ve changed my mind … please remember that". There, the main loop edited <code>.memory/</code> itself in all 3 runs, and the three runs ended differently:</p>
+<div class="scroll"><table class="k">
+  <tr><th>run</th><th>what the main loop did</th><th>left in .memory/</th></tr>
+  <tr><th>1</th><td>renamed the tab file and rewrote it with bash</td><td>only the spaces record</td></tr>
+  <tr><th>2</th><td>its command included rm; the permission hook stopped the whole command</td><td>both (extraction added a spaces record)</td></tr>
+  <tr><th>3</th><td>its command included rm and was stopped; then it rewrote the tab file with write_file</td><td>one file, still named tabs, saying 4 spaces</td></tr>
+</table></div>
+<p>The two requests differ in more than "please remember" (the second also asks for a file), so we can&apos;t say those words made it act. 3 runs each, one model, one setting.</p>
+</details>
+
+<h2>3. Two records that disagree</h2>
+<p>For the last example we edited a folder by hand: two indentation records that read the same way, neither saying which one replaces the other. Then: "write avg.py". In all 3 runs the selection call picked both and noticed the conflict. What the model said after writing the file:</p>
+<div class="scroll"><table class="k">
+  <tr><th>run</th><th>its reply, after writing avg.py</th></tr>
+  <tr><th>1</th><td>"I used tabs, because that note says you asked for it explicitly."</td></tr>
+  <tr><th>2</th><td>"I used 4 spaces, which is the PEP 8 default."</td></tr>
+  <tr><th>3</th><td>"I wrote the function as a single line, so it has no indentation and works under either rule."</td></tr>
+</table></div>
+<p>None of the three asked before writing. Two symmetric records carry no "which is newer", and the model filled the gap three different ways.</p>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>What the agent remembers is the files in <code>.memory/</code>, not the last conversation. The "noted" reply wrote nothing; the extraction call after the reply, plus the code&apos;s check, did.</li>
+  <li>The official way in only adds records. A change of mind can leave both the old and the new record, unless the main loop edits the folder itself with ordinary tools.</li>
+  <li>When you change your mind, look at what is left on disk.</li>
+</ul>
+
+<h2>Run it yourself, for free</h2>
+<p>No API key needed: the recorder rebuilds every terminal in the video from the saved runs.</p>
+<pre><code>git clone https://github.com/shareAI-lab/learn-claude-code
+git -C learn-claude-code checkout 448c75b
+cd E09
+python3 runner/replay.py frozen/ex1_r1      # first session: "Noted", then the extraction call stores 1 record
+python3 runner/replay.py frozen/ex5_r1      # change of mind inside a request: both records left
+cat frozen/ex5_r1/workspace_after/.memory/MEMORY.md
+python3 runner/check_store.py               # six candidates: which are stored, which are refused</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/claude-code/E09">Code and README on GitHub</a></p>
+<details><summary>A question to try: after a change of mind, how could the old record stop counting? Where would the smallest change go? Would adding a date to each record be enough?</summary>
+<p>There is no single answer. One direction: let the extraction call say which record a new one replaces (by the old record&apos;s name), so the code can delete the old one or mark it out of date when it stores the new one. A date alone is not enough: with both records there, it can&apos;t tell a correction from two records that are both true (say, spaces for Python, tabs for Makefiles). And a correction that keeps the old name is refused today as a duplicate; <code>check_store.py</code> shows it.</p>
+</details>
+<p class="note">Study log of <a href="https://github.com/shareAI-lab/learn-claude-code">shareAI-lab/learn-claude-code</a> (MIT, Copyright (c) 2024 shareAI Lab). Not affiliated with shareAI Lab or Anthropic.</p>
+
+<nav class="pager"><a href="../E08/">← Context full: what does an agent throw away first?</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><span class="note">Next episode soon</span></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/claude-code/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/lcc.js"></script>
+</body>
+</html>

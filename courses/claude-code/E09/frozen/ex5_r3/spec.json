@@ -1,0 +1,12 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "I use 4-space indentation now, tabs are too wide in my new editor. Write me maxmin.py: a function that returns the largest and the smallest number in a list."
+ ],
+ "approvals": [],
+ "code": "/course/s09_memory/code.py",
+ "verbose": true,
+ "argv": [],
+ "max_calls": 12
+}

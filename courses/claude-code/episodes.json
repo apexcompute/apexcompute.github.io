@@ -38,5 +38,10 @@
   "title": "Context full: what does an agent throw away first?",
   "lead": "Every round, the agent sends the model the whole conversation so far, and it only gets longer. Chapter 8 of learn-claude-code compacts it in four steps, cheapest first: persist big results to disk, trim old messages, replace old tool results with a path, and only then summarize. Step through a real run and watch the sizes change.",
   "video": "https://youtu.be/XLI6cdTLz-Q"
+ },
+ "E09": {
+  "title": "It said it couldn't remember. Next session, it did",
+  "lead": "Close an agent, open it again: what does it still remember? Chapter 9 of learn-claude-code gives it a memory folder and two extra model calls, one after each question to pull out what is worth keeping, one before the next to pick what to load. Here are the real files it wrote, a bet about changing your mind, and three runs that did three different things.",
+  "video": "https://youtu.be/C4N5B7Eeuog"
  }
 }

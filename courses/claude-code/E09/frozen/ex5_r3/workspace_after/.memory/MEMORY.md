@@ -1,0 +1,2 @@
+- [python_indent_4_spaces](python_indent_4_spaces.md) - User's current indentation preference for Python code: 4 spaces, not tabs
+- [python_indent_tabs](python_indent_tabs.md) - User's indentation preference for Python code

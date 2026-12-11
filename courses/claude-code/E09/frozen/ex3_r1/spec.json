@@ -1,0 +1,12 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "I've changed my mind: from now on, indent Python with 4 spaces, not tabs. Please remember that."
+ ],
+ "approvals": [],
+ "code": "/course/s09_memory/code.py",
+ "verbose": true,
+ "argv": [],
+ "max_calls": 12
+}

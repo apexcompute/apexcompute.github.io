@@ -1,0 +1,16 @@
+{
+ "example": "ex4_r1",
+ "chapter": "s09_memory",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "image": "lcc-course-en:v0.1",
+ "fork_head": "443220f",
+ "upstream": "448c75b",
+ "exit": 0,
+ "wall_seconds": 21.7,
+ "max_calls": 12,
+ "calls": 4,
+ "input_tokens": 2866,
+ "output_tokens": 233,
+ "cost_usd_upper": 0.0081
+}

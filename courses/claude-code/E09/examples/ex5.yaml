@@ -1,0 +1,9 @@
+# E09 example 5 (second session, a third path from ex1): the change of mind comes inside a request to do some work,
+# without "please remember". Who changes the memory this time (the main-loop model touching .memory/ itself, or the
+# extraction call after the turn), and what is left?
+chapter: s09_memory
+seed: ../seeds/scripts_project      # replaced by results/ex1_rK/workspace_after in runner/run_session.py
+seed_from: ex1
+seed_rep: same
+inputs:
+  - "I use 4-space indentation now, tabs are too wide in my new editor. Write me maxmin.py: a function that returns the largest and the smallest number in a list."

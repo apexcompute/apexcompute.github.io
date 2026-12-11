@@ -1,0 +1,12 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "Write avg.py in this folder: a function that returns the average of a list of numbers."
+ ],
+ "approvals": [],
+ "code": "/course/s09_memory/code.py",
+ "verbose": true,
+ "argv": [],
+ "max_calls": 12
+}

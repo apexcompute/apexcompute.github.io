@@ -1,0 +1,13 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "When I write Python, I always indent with tabs, never spaces. Please remember that.",
+  "For now, don't create or change any files. Just help me with a name: a function that computes the average of a list. What should I call it?"
+ ],
+ "approvals": [],
+ "code": "/course/s09_memory/code.py",
+ "verbose": true,
+ "argv": [],
+ "max_calls": 12
+}
