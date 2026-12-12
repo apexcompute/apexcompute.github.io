@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How long does a chip take to heat up? · Finite Elements from Scratch</title>
+<meta name="description" content="The air-cooled chip from episode 7 settles at 98.9 °C. Switch it on at full power: does it get there in a blink, in seconds, or in minutes? The heat books gain one term, the mass matrix, and we step it forward in time, explicitly and implicitly. Guess what a finer mesh does to the explicit step, then estimate the heat-up time yourself.">
+<meta property="og:title" content="How long does a chip take to heat up?">
+<meta property="og:description" content="The air-cooled chip from episode 7 settles at 98.9 °C. Switch it on at full power: does it get there in a blink, in seconds, or in minutes? The heat books gain one term, the mass matrix, and we step it forward in time, explicitly and implicitly. Guess what a finer mesh does to the explicit step, then estimate the heat-up time yourself.">
+<meta property="og:image" content="https://i.ytimg.com/vi/sZzZB6IVAmQ/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Finite Elements from Scratch</a> · Episode 10</p>
+<h1>How long does a chip take to heat up?</h1>
+<p class="lead">The air-cooled chip from episode 7 settles at 98.9 °C. Switch it on at full power: does it get there in a blink, in seconds, or in minutes? The heat books gain one term, the mass matrix, and we step it forward in time, explicitly and implicitly. Guess what a finer mesh does to the explicit step, then estimate the heat-up time yourself.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/sZzZB6IVAmQ" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. Guess first</h2>
+<p>Explicit steps are cheap, but too long a step blows up. On the 0.5 mm mesh (2277 nodes) the longest explicit step, the critical time step, is 0.6556 ms: at 0.98 times that the hottest spot is 48 °C after 2000 steps, at 1.02 times the numbers shoot up to 10<sup>29</sup> °C. Now halve the mesh to 0.25 mm (8393 nodes). What happens to the critical step?</p>
+<div data-fea="quiz" data-config='{"answer":"C",
+ "options":[{"id":"A","text":"it stays at about 0.66 ms"},{"id":"B","text":"it halves, to about 0.33 ms"},{"id":"C","text":"it drops to a quarter, about 0.16 ms"},{"id":"D","text":"it drops to a sixteenth, about 0.04 ms"}],
+ "explain":{"A":"The warming time really does not depend on the mesh (the curves of three meshes differ by under 0.3 °C). But the explicit limit is not the chip&apos;s physics: it follows the smallest patch in the mesh.",
+  "B":"Halving space and time together does not work for heat conduction: the time heat needs to cross one cell goes with the cell size squared.",
+  "C":"0.1638 ms, 4.00 times smaller. One node&apos;s heat capacity goes with its patch, the mesh size squared, while its conduction to the four neighbours does not depend on the mesh size. So its time constant, and the limit, shrink to a quarter.",
+  "D":"A factor of 16 does appear, but in the total work: 4 times the steps, and 4 times the nodes in each step."},
+ "after":"Implicit steps have no such limit; the plot below uses them."}'></div>
+
+<h2>2. Estimate, then look</h2>
+<p>Treat the whole heat sink as one temperature. It needs 22.8 J to warm by one degree (8.96 cm³ of aluminum and 0.64 cm³ of silicon), and per degree above the air the surface gives the air 1.5 W. How long is its time constant, the time to cover about 63 % of the rise?</p>
+<div data-fea="quiz" data-config='{"answer":"B",
+ "options":[{"id":"A","text":"about 1.5 s"},{"id":"B","text":"about 15 s"},{"id":"C","text":"about 43 s"},{"id":"D","text":"about 150 s"}],
+ "explain":{"A":"That is the heat transfer per degree, not a time. The time constant is the heat capacity divided by it.",
+  "B":"22.8 ÷ 1.5 ≈ 15 s. The program&apos;s surface average needs 16.8 s for 63 % of its rise: close, because aluminum conducts well.",
+  "C":"43 is the final rise in kelvin, 65 W ÷ 1.5 W/K: a temperature, not a time.",
+  "D":"Ten times too long: 22.8 J/K ÷ 1.5 W/K is about 15 seconds."},
+ "after":"The hottest spot climbs faster than the average, below."}'></div>
+<div class="widget">
+<svg viewBox="0 0 480 340" role="img" aria-label="Hottest spot of the chip against time after it switches on: 35 °C at the start, halfway at 7.5 s, 90 percent at 32.8 s, close to 98.9 °C after two minutes"><line x1="62" y1="288" x2="462" y2="288" stroke="var(--muted)"/><line x1="62" y1="40" x2="62" y2="288" stroke="var(--muted)"/><text x="62.0" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">0</text><text x="162.0" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">30</text><text x="262.0" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">60</text><text x="362.0" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">90</text><text x="462.0" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">120</text><line x1="62" y1="254.9" x2="462" y2="254.9" stroke="var(--line)"/><text x="56" y="258.9" text-anchor="end" font-size="15" fill="var(--muted)">40</text><line x1="62" y1="188.8" x2="462" y2="188.8" stroke="var(--line)"/><text x="56" y="192.8" text-anchor="end" font-size="15" fill="var(--muted)">60</text><line x1="62" y1="122.7" x2="462" y2="122.7" stroke="var(--line)"/><text x="56" y="126.7" text-anchor="end" font-size="15" fill="var(--muted)">80</text><line x1="62" y1="56.5" x2="462" y2="56.5" stroke="var(--line)"/><text x="56" y="60.5" text-anchor="end" font-size="15" fill="var(--muted)">100</text><text x="262" y="332" text-anchor="middle" font-size="15" fill="var(--muted)">time after switching on (s)</text><text x="66" y="28" font-size="15" fill="var(--muted)">hottest spot (°C)</text><line x1="62" y1="60.3" x2="462" y2="60.3" stroke="var(--muted)" stroke-dasharray="6 5"/><text x="70" y="52.3" font-size="15" fill="var(--muted)">steady state 98.9 °C</text><polyline points="62.0,271.5 65.3,234.1 68.7,217.1 78.7,185.1 95.3,150.1 112.0,125.6 128.7,107.8 162.0,85.5 212.0,70.1 262.0,64.1 362.0,60.9 462.0,60.4" fill="none" stroke="var(--accent)" stroke-width="2.5"/><circle cx="62.0" cy="271.5" r="4.5" fill="var(--accent)"/><circle cx="65.3" cy="234.1" r="4.5" fill="var(--accent)"/><circle cx="68.7" cy="217.1" r="4.5" fill="var(--accent)"/><circle cx="78.7" cy="185.1" r="4.5" fill="var(--accent)"/><circle cx="95.3" cy="150.1" r="4.5" fill="var(--accent)"/><circle cx="112.0" cy="125.6" r="4.5" fill="var(--accent)"/><circle cx="128.7" cy="107.8" r="4.5" fill="var(--accent)"/><circle cx="162.0" cy="85.5" r="4.5" fill="var(--accent)"/><circle cx="212.0" cy="70.1" r="4.5" fill="var(--accent)"/><circle cx="262.0" cy="64.1" r="4.5" fill="var(--accent)"/><circle cx="362.0" cy="60.9" r="4.5" fill="var(--accent)"/><circle cx="462.0" cy="60.4" r="4.5" fill="var(--accent)"/><line x1="87.0" y1="165.9" x2="87.0" y2="288" stroke="var(--s2)" stroke-dasharray="3 4"/><circle cx="87.0" cy="165.9" r="5" fill="none" stroke="var(--s2)" stroke-width="2"/><text x="95.0" y="183.9" font-size="16" fill="var(--s2)">halfway: 7.5 s</text><line x1="171.3" y1="81.4" x2="171.3" y2="288" stroke="var(--s2)" stroke-dasharray="3 4"/><circle cx="171.3" cy="81.4" r="5" fill="none" stroke="var(--s2)" stroke-width="2"/><text x="179.3" y="99.4" font-size="16" fill="var(--s2)">90 %: 32.8 s</text></svg></div>
+<p>Implicit steps of 0.1 s from 35 °C, 65 W from t = 0 (points from the run, joined by straight lines). The hottest spot is 46 °C after 1 s, because the chip and the base right against it warm first; it is halfway up at 7.5 s, at 90 % at 32.8 s, and settles within about two minutes. A 5 s burst at full power peaks at only 61.1 °C.</p>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>The mass matrix M holds heat capacity: M times the warming rate plus K times the temperatures equals f. It stores the same cells as K, and all of M adds up to the part's heat capacity (22.8166 J/K for the chip).</li>
+  <li>Explicit steps only multiply and divide, but the step has a hard limit, and halving the mesh cuts it to a quarter. Reaching 60 s on the 0.5 mm mesh takes at least 91 518 explicit steps.</li>
+  <li>Implicit steps solve a system every step and did not blow up here, even at 10 000 s; but stable is not accurate: with 20 s steps the hottest spot at 20 s is almost 9 °C low.</li>
+</ul>
+
+<h2>Run it yourself</h2>
+<p>One script prints the bar's M and K, explicit and implicit steps against the exact curve, the chip's critical step and the two trial runs, the heat-up table, the step-size errors and the power burst, and checks the energy balance.</p>
+<pre><code>python3 transient_e10.py                # all six parts, about half a minute
+python3 transient_e10.py --part crit    # only the critical step (the run in the video)
+python3 transient_e10.py --part chip --h-c 100 --t-end 300     # the exercise below</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/finite-elements/E10">Code and README on GitHub</a></p>
+<details><summary>Exercise: lower the heat transfer coefficient from 250 to 100 W/(m² K). Estimate the time constant first as 22.8 / 0.6, then run it. How long until the surface average is a bit over 60 % of the way?</summary>
+<p>The estimate is 38.0 s; the program gives 39.6 s for 63.2 % of the final rise, which is now 108.3 K instead of 43.3 K. The hottest spot is halfway up at 22.4 s. Less air means a higher temperature and a slower climb.</p>
+</details>
+
+<nav class="pager"><a href="../E09/">← Millions of unknowns: direct or iterative solver?</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><span class="note">Next episode soon</span></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/finite-elements/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/fea.js"></script>
+</body>
+</html>
