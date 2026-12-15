@@ -548,7 +548,77 @@
     setSlider(); draw();
   }
 
-  var KINDS = { bet: bet, build: build, play: play, quiz: quiz, weak: weak, refine: refine, runge: runge, quad: quad, tiny: tiny, sparsity: sparsity, rodbc: rodbc };
+  // S1: one unknown (two elements, the middle node). Heat out = a s − b s² (s = T − T0), heat made = q.
+  // Newton follows the tangent of that curve; Picard takes k from the last T and treats it as fixed (a line from T0).
+  function nonlin(root, c) {
+    var T0 = c.T0, a = c.a, b = c.b, q = c.q, tmax = c.tmax || 800, maxit = c.maxit || 30;
+    var heat = function (T) { var s = T - T0; return a * s - b * s * s; };
+    var kAt = function (T) { return c.k20 - c.slope * (T - T0); };            // k of the material at temperature T
+    root.innerHTML = '<div class="row"><label>start <input type="range" min="20" max="' + tmax + '" step="10" value="' + (c.start || 20) + '"><output></output> °C</label>' +
+      '<label>method <select><option value="newton">Newton (tangent)</option><option value="picard">Picard (old k, fixed)</option></select></label></div>' +
+      '<div class="fig"></div><p class="msg" aria-live="polite"></p>';
+    var inp = root.querySelector("input"), sel = root.querySelector("select");
+    function run(start, m) {
+      var T = [start], note = "";
+      for (var i = 0; i < maxit; i++) {
+        var t = T[i], s = t - T0, nx;
+        if (m === "newton") {
+          var d = a - 2 * b * s;
+          if (d === 0) { note = "the tangent is flat: no step"; break; }
+          nx = t - (heat(t) - q) / d;
+        } else {
+          var kk = a - b * s;                                       // heat out / s: the element's k A / h, two elements
+          if (kk === 0) { note = "k of the elements is 0: no step"; break; }
+          nx = T0 + q / kk;
+        }
+        if (!isFinite(nx) || Math.abs(nx) > 1e6) { note = "ran off"; T.push(nx); break; }
+        T.push(nx);
+        if (Math.abs(nx - t) < 1e-8) break;
+      }
+      return { T: T, note: note };
+    }
+    function draw() {
+      var start = +inp.value, m = sel.value, R = run(start, m), T = R.T;
+      inp.nextElementSibling.textContent = start;
+      var W = 640, H = 340, lo = -100, hi = 300, px = function (t) { return 60 + (W - 90) * (Math.max(0, Math.min(tmax + 40, t)) - 20) / (tmax - 20); },
+        py = function (h) { return H - 40 - (H - 70) * (Math.max(lo - 40, Math.min(hi + 40, h)) - lo) / (hi - lo); };
+      var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Heat out of the middle node against its temperature, the 160 W line, and the steps of the chosen method">' +
+        '<defs><clipPath id="nlc"><rect x="60" y="30" width="' + (W - 90) + '" height="' + (H - 70) + '"/></clipPath></defs>';
+      s += '<rect x="' + px(200) + '" y="30" width="' + (px(tmax) - px(200)) + '" height="' + (H - 70) + '" fill="var(--line)" opacity=".6"/>' +
+        '<text x="' + (W - 34) + '" y="' + (py(lo) - 8) + '" text-anchor="end" font-size="13" fill="var(--muted)">shaded: past 200 °C, where the k line is not meant to hold</text>';
+      for (var h = lo; h <= hi; h += 100) s += '<line x1="60" x2="' + (W - 30) + '" y1="' + py(h) + '" y2="' + py(h) + '" stroke="var(--line)"/><text x="52" y="' + (py(h) + 5) + '" text-anchor="end" font-size="13" fill="var(--muted)">' + fmt(h) + "</text>";
+      [20, 200, 395, 641, 800].forEach(function (t) { if (t <= tmax) s += '<text x="' + px(t) + '" y="' + (H - 18) + '" text-anchor="middle" font-size="13" fill="var(--muted)">' + t + "</text>"; });
+      s += '<text x="' + (W - 30) + '" y="' + (H - 2) + '" text-anchor="end" font-size="13" fill="var(--muted)">middle T (°C)</text><text x="14" y="22" font-size="13" fill="var(--muted)">heat out (W)</text>';
+      s += '<line x1="60" x2="' + (W - 30) + '" y1="' + py(q) + '" y2="' + py(q) + '" stroke="var(--fg)" stroke-width="1.5"/><text x="64" y="' + (py(q) - 6) + '" font-size="13" fill="var(--fg)">' + q + " W made</text>";
+      var cv = [];
+      for (var i = 0; i <= 200; i++) { var tt = 20 + (tmax - 20) * i / 200; cv.push(px(tt) + "," + py(heat(tt))); }
+      s += '<g clip-path="url(#nlc)"><polyline points="' + cv.join(" ") + '" fill="none" stroke="var(--accent)" stroke-width="2.5"/>';
+      for (var j = 0; j + 1 < T.length && j < 12; j++) {
+        var t0 = T[j], t1 = T[j + 1];
+        if (sel.value === "newton") s += '<line x1="' + px(t0) + '" y1="' + py(heat(t0)) + '" x2="' + px(t1) + '" y2="' + py(q) + '" stroke="var(--s2)" stroke-width="2"/>';
+        else s += '<line x1="' + px(T0) + '" y1="' + py(0) + '" x2="' + px(t1) + '" y2="' + py(q) + '" stroke="var(--s2)" stroke-width="1.5" opacity=".8"/>';
+        s += '<line x1="' + px(t1) + '" y1="' + py(q) + '" x2="' + px(t1) + '" y2="' + py(heat(t1)) + '" stroke="var(--s2)" stroke-dasharray="3 4"/>';
+      }
+      s += "</g>";
+      T.slice(0, 13).forEach(function (t, k) { if (t >= 20 && t <= tmax) s += '<circle cx="' + px(t) + '" cy="' + py(heat(t)) + '" r="' + (k ? 4 : 6) + '" fill="var(--s2)"/>'; });
+      root.querySelector(".fig").innerHTML = s + "</svg>";
+      var end = T[T.length - 1], done = T.length > 1 && Math.abs(end - T[T.length - 2]) < 1e-8, shown = T.slice(0, 9).map(function (t) { return fmt(Math.round(t * 10) / 10); }).join(" → ") + (T.length > 9 ? " → …" : "");
+      var cold = T.some(function (t) { return t < -273.15; }), kEnd = kAt(end);
+      var msg = "Middle temperature (°C): " + shown + (T.length > 9 ? " " : ". ");
+      if (R.note) msg += '<span class="bad">Stopped: ' + R.note + ".</span>";
+      else if (!done) msg += '<span class="bad">Not settled after ' + (T.length - 1) + " steps.</span>";
+      else {
+        msg += "Stopped after " + (T.length - 1) + " steps at <b>" + fmt(Math.round(end * 10) / 10) + " °C</b>, where heat out = heat made. ";
+        msg += kEnd > 0 ? '<span class="ok">k at that temperature is ' + fmt(Math.round(kEnd * 10) / 10) + " W/(m K): physical.</span>" :
+          '<span class="bad">But k at that temperature would be ' + fmt(Math.round(kEnd * 10) / 10) + " W/(m K): the equation holds, the material can&apos;t.</span>";
+      }
+      if (cold) msg += ' <span class="bad">On the way, one step went below absolute zero.</span>';
+      root.querySelector(".msg").innerHTML = msg;
+    }
+    inp.oninput = draw; sel.onchange = draw; draw();
+  }
+
+  var KINDS = { bet: bet, build: build, play: play, quiz: quiz, weak: weak, refine: refine, runge: runge, quad: quad, tiny: tiny, sparsity: sparsity, rodbc: rodbc, nonlin: nonlin };
   document.querySelectorAll("[data-fea]").forEach(function (root) {
     try { KINDS[root.dataset.fea](root, JSON.parse(root.dataset.config)); root.classList.add("widget"); }
     catch (e) { root.innerHTML = '<p class="note">This figure needs JavaScript.</p>'; }
