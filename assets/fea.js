@@ -618,7 +618,39 @@
     inp.oninput = draw; sel.onchange = draw; draw();
   }
 
-  var KINDS = { bet: bet, build: build, play: play, quiz: quiz, weak: weak, refine: refine, runge: runge, quad: quad, tiny: tiny, sparsity: sparsity, rodbc: rodbc, nonlin: nonlin };
+  // E11: the aluminum plate pulled in x (no pull in y), plane stress or plane strain, Poisson's ratio from a slider.
+  // Hand formulas of the episode; the deformed outline is drawn magnified (left edge held in x, bottom edge in y).
+  function elastic(root, c) {
+    var E = c.E, L = c.L, Hh = c.H, sx = c.sx, mag = c.mag || 200;
+    root.innerHTML = '<div class="row"><label>case <select><option value="stress">plane stress (thin plate)</option><option value="strain">plane strain (long, ends held)</option></select></label>' +
+      '<label>Poisson&apos;s ratio <input type="range" min="0" max="0.49" step="0.01" value="' + c.nu + '"><output></output></label></div>' +
+      '<div class="fig"></div><div class="tab"></div><p class="msg" aria-live="polite"></p>';
+    var sel = root.querySelector("select"), inp = root.querySelector("input");
+    var r = function (x, d) { var v = Math.round(x * Math.pow(10, d)) / Math.pow(10, d); return (Object.is(v, -0) ? 0 : v).toString().replace("-", "−"); };
+    function draw() {
+      var nu = +inp.value, strain = sel.value === "strain";
+      inp.nextElementSibling.textContent = nu.toFixed(2);
+      var exx = strain ? (1 - nu * nu) * sx / E : sx / E, eyy = strain ? -nu * (1 + nu) * sx / E : -nu * sx / E,
+        szz = strain ? nu * sx : 0, ezz = strain ? 0 : -nu * sx / E;
+      var D = strain ? (function (f) { return [[f * (1 - nu), f * nu, 0], [f * nu, f * (1 - nu), 0], [0, 0, f * (1 - 2 * nu) / 2]]; })(E / ((1 + nu) * (1 - 2 * nu)))
+        : (function (f) { return [[f, f * nu, 0], [f * nu, f, 0], [0, 0, f * (1 - nu) / 2]]; })(E / (1 - nu * nu));
+      var W = 480, H = 250, s = 8, x0 = 40, y0 = 215, w = L * s, h = Hh * s, dw = w * (1 + mag * exx), dh = h * (1 + mag * eyy);
+      var g = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="The plate before and after the pull, deformation magnified ' + mag + ' times">';
+      g += '<rect x="' + x0 + '" y="' + (y0 - h) + '" width="' + w + '" height="' + h + '" fill="none" stroke="var(--muted)" stroke-dasharray="6 5"/>';
+      g += '<rect x="' + x0 + '" y="' + (y0 - dh) + '" width="' + dw + '" height="' + dh + '" fill="var(--accent)" fill-opacity=".12" stroke="var(--accent)" stroke-width="2.5"/>';
+      for (var k = 0; k < 5; k++) { var yy = y0 - dh * (k + 0.5) / 5; g += '<line x1="' + (x0 + dw + 4) + '" y1="' + yy + '" x2="' + (x0 + dw + 30) + '" y2="' + yy + '" stroke="var(--fg)" stroke-width="2"/><path d="M' + (x0 + dw + 30) + " " + (yy - 5) + " l8 5 l-8 5z" + '" fill="var(--fg)"/>'; }
+      g += '<line x1="' + (x0 - 6) + '" y1="' + (y0 - h - 10) + '" x2="' + (x0 - 6) + '" y2="' + (y0 + 6) + '" stroke="var(--fg)" stroke-width="3"/><line x1="' + (x0 - 6) + '" y1="' + (y0 + 6) + '" x2="' + (x0 + w + 20) + '" y2="' + (y0 + 6) + '" stroke="var(--fg)" stroke-width="3"/>';
+      g += '<text x="' + x0 + '" y="22" font-size="14" fill="var(--muted)">dashed: before · solid: after, ×' + mag + " · " + L + " × " + Hh + " mm, " + sx + " MPa in x</text></svg>";
+      root.querySelector(".fig").innerHTML = g;
+      root.querySelector(".tab").innerHTML = '<p class="note">D (MPa): [' + D.map(function (row) { return row.map(function (v) { return Math.round(v); }).join(", "); }).join("; ") + "]</p>";
+      root.querySelector(".msg").innerHTML = "Right side moves <b>" + r(exx * L, 4) + " mm</b>; top edge moves " + r(eyy * Hh, 4) + " mm. " +
+        (strain ? "Held in z: σ<sub>zz</sub> = " + r(szz, 1) + " MPa (a pull), no change in thickness." : "Free in z: σ<sub>zz</sub> = 0" + (nu > 0 ? ", the plate gets thinner by " + r(-ezz, 5) + " mm per mm." : ", and the thickness stays the same.")) +
+        (nu === 0 ? ' <span class="ok">With Poisson&apos;s ratio 0 the two cases are the same.</span>' : "");
+    }
+    sel.onchange = draw; inp.oninput = draw; draw();
+  }
+
+  var KINDS = { bet: bet, build: build, play: play, quiz: quiz, weak: weak, refine: refine, runge: runge, quad: quad, tiny: tiny, sparsity: sparsity, rodbc: rodbc, nonlin: nonlin, elastic: elastic };
   document.querySelectorAll("[data-fea]").forEach(function (root) {
     try { KINDS[root.dataset.fea](root, JSON.parse(root.dataset.config)); root.classList.add("widget"); }
     catch (e) { root.innerHTML = '<p class="note">This figure needs JavaScript.</p>'; }
