@@ -650,7 +650,138 @@
     sel.onchange = draw; inp.oninput = draw; draw();
   }
 
-  var KINDS = { bet: bet, build: build, play: play, quiz: quiz, weak: weak, refine: refine, runge: runge, quad: quad, tiny: tiny, sparsity: sparsity, rodbc: rodbc, nonlin: nonlin, elastic: elastic };
+  // E12: hold some displacements of the beam's three corner nodes; which rigid body motions are left?
+  // A small rigid motion is u = a − θ y, v = b + θ x; holding u or v at a node is one linear condition on (a, b, θ).
+  function supports(root, c) {
+    var N = c.nodes, L = c.L, Hh = c.H, ways = c.ways;
+    var opts = ways.map(function (w, i) { return '<option value="' + i + '">' + w.name + "</option>"; }).join("");
+    root.innerHTML = '<div class="row"><label>holds <select>' + opts + '<option value="-1">your own</option></select></label></div>' +
+      '<div class="row">' + N.map(function (n, i) { return '<label><input type="checkbox" data-i="' + i + '" data-d="x"> node ' + n.id + ' in x</label><label><input type="checkbox" data-i="' + i + '" data-d="y"> node ' + n.id + " in y</label>"; }).join("") + "</div>" +
+      '<div class="fig"></div><p class="msg" aria-live="polite"></p>';
+    var sel = root.querySelector("select"), boxes = [].slice.call(root.querySelectorAll("input[type=checkbox]"));
+    function setWay() {
+      var w = ways[+sel.value]; if (!w) return;
+      boxes.forEach(function (b) { b.checked = w.hold.indexOf(N[+b.dataset.i].id + b.dataset.d) >= 0; });
+    }
+    function nullspace(rows) {
+      var A = rows.map(function (r) { return r.slice(); }), piv = [], r = 0;
+      for (var col = 0; col < 3 && r < A.length; col++) {
+        var p = -1, best = 1e-9;
+        for (var i = r; i < A.length; i++) if (Math.abs(A[i][col]) > best) { best = Math.abs(A[i][col]); p = i; }
+        if (p < 0) continue;
+        var t = A[r]; A[r] = A[p]; A[p] = t;
+        var d = A[r][col]; A[r] = A[r].map(function (x) { return x / d; });
+        for (i = 0; i < A.length; i++) if (i !== r) { var f = A[i][col]; A[i] = A[i].map(function (x, j) { return x - f * A[r][j]; }); }
+        piv.push(col); r++;
+      }
+      var out = [];
+      for (var fc = 0; fc < 3; fc++) if (piv.indexOf(fc) < 0) {
+        var v = [0, 0, 0]; v[fc] = 1;
+        piv.forEach(function (pc, k) { v[pc] = -A[k][fc]; });
+        out.push(v);
+      }
+      return out;
+    }
+    function describe(v) {
+      var a = v[0], b = v[1], th = v[2], e = 1e-9;
+      if (Math.abs(th) < e) return Math.abs(b) < e ? "shift right" : Math.abs(a) < e ? "shift up" : "a slanted shift";
+      var x = -b / th, y = a / th, name = "";
+      N.forEach(function (n) { if (Math.abs(n.x - x) < 1e-6 && Math.abs(n.y - y) < 1e-6) name = " (node " + n.id + ")"; });
+      return "turn about (" + fmt(x) + ", " + fmt(y) + ") mm" + name;
+    }
+    function draw() {
+      var held = boxes.filter(function (b) { return b.checked; });
+      var rows = held.map(function (b) { var n = N[+b.dataset.i]; return b.dataset.d === "x" ? [1, 0, -n.y] : [0, 1, n.x]; });
+      var free = nullspace(rows);
+      var W = 480, H = 150, s = 3.3, x0 = 80, y0 = 105;
+      var P = function (x, y) { return [x0 + x * s, y0 - y * s]; };
+      var g = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="The beam with the chosen holds">';
+      if (free.length) {
+        var v = free[0], k = 12 / Math.max(Math.abs(v[0]), Math.abs(v[1]), Math.abs(v[2]) * 150);
+        var corners = [[0, 0], [L, 0], [L, Hh], [0, Hh]].map(function (q) { return P(q[0] + k * (v[0] - v[2] * q[1]), q[1] + k * (v[1] + v[2] * q[0])); });
+        g += '<polygon points="' + corners.map(function (q) { return q.join(","); }).join(" ") + '" fill="none" stroke="var(--bad, #c0392b)" stroke-dasharray="6 5" stroke-width="2"/>';
+      }
+      var a = P(0, Hh); g += '<rect x="' + a[0] + '" y="' + a[1] + '" width="' + L * s + '" height="' + Hh * s + '" fill="var(--accent)" fill-opacity=".15" stroke="var(--accent)" stroke-width="2"/>';
+      N.forEach(function (n, i) {
+        var q = P(n.x, n.y); g += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="4" fill="var(--fg)"/><text x="' + (q[0] + (n.x > 0 ? 10 : -22)) + '" y="' + (q[1] + (n.y > 0 ? 4 : 34)) + '" font-size="13" text-anchor="' + (n.x > 0 ? "start" : "end") + '" fill="var(--muted)">node ' + n.id + "</text>";
+        held.forEach(function (b) {
+          if (+b.dataset.i !== i) return;
+          g += b.dataset.d === "y" ? '<path d="M' + q[0] + " " + (q[1] + 5) + " l-8 13 h16z" + '" fill="none" stroke="var(--fg)" stroke-width="2"/>' :
+            '<path d="M' + (q[0] - 5) + " " + q[1] + " l-13 -8 v16z" + '" fill="none" stroke="var(--fg)" stroke-width="2"/>';
+        });
+      });
+      g += "</svg>";
+      root.querySelector(".fig").innerHTML = g;
+      var msg = held.length + " hold" + (held.length === 1 ? "" : "s") + ". ";
+      if (!free.length) msg += '<span class="ok">All three rigid body motions are stopped: the beam has a unique solution.</span>' + (held.length > 3 ? " More than three is fine; extra holds also say how the part is really fixed." : "");
+      else msg += '<span class="bad">Still free: ' + free.map(describe).join("; ") + ".</span> The dashed outline shows " + (free.length > 1 ? "one of them" : "it") + ", exaggerated.";
+      root.querySelector(".msg").innerHTML = msg;
+    }
+    sel.onchange = function () { setWay(); draw(); };
+    boxes.forEach(function (b) { b.onchange = function () { sel.value = "-1"; draw(); }; });
+    setWay(); draw();
+  }
+
+  // E12: the cantilever's end sag on meshes refined level by level (the run in the video), triangles and four-corner elements against beam theory
+  function sag(root, c) {
+    var R = c.rows, ref = c.ref;
+    root.innerHTML = '<div class="row"><label>mesh <input type="range" min="0" max="' + (R.length - 1) + '" step="1" value="0"><output></output></label></div><div class="fig"></div><p class="msg" aria-live="polite"></p>';
+    var inp = root.querySelector("input");
+    function draw() {
+      var k = +inp.value, r = R[k];
+      inp.nextElementSibling.textContent = r.mesh;
+      var W = 480, H = 230, x0 = 50, x1 = 450, y0 = 190, y1 = 30;
+      var X = function (i) { return x0 + (x1 - x0) * i / (R.length - 1); }, Y = function (v) { return y0 - (y0 - y1) * v / 1.1; };
+      var g = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="End sag divided by beam theory, against the mesh">';
+      g += '<line x1="' + x0 + '" y1="' + Y(1) + '" x2="' + x1 + '" y2="' + Y(1) + '" stroke="var(--muted)" stroke-dasharray="6 5"/><text x="' + (x0 - 6) + '" y="' + (Y(1) + 4) + '" font-size="12" text-anchor="end" fill="var(--muted)">1</text><text x="' + (x0 - 6) + '" y="' + (Y(0) + 4) + '" font-size="12" text-anchor="end" fill="var(--muted)">0</text>';
+      g += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y0 + '" stroke="var(--muted)"/>';
+      [["tri", "var(--accent)", "triangles"], ["quad", "var(--fg)", "four-corner"]].forEach(function (s, j) {
+        g += '<polyline points="' + R.map(function (q, i) { return X(i) + "," + Y(q[s[0]] / ref); }).join(" ") + '" fill="none" stroke="' + s[1] + '" stroke-width="2.5"/>';
+        R.forEach(function (q, i) { g += '<circle cx="' + X(i) + '" cy="' + Y(q[s[0]] / ref) + '" r="' + (i === k ? 7 : 4) + '" fill="' + s[1] + '"/>'; });
+        g += '<text x="' + (x1 - 4) + '" y="' + (y0 - 46 + 18 * j) + '" font-size="13" text-anchor="end" fill="' + s[1] + '">' + s[2] + "</text>";
+      });
+      R.forEach(function (q, i) { g += '<text x="' + X(i) + '" y="' + (y0 + 18) + '" font-size="12" text-anchor="middle" fill="' + (i === k ? "var(--fg)" : "var(--muted)") + '">' + q.mesh + "</text>"; });
+      g += '<text x="' + x1 + '" y="' + (Y(1) - 8) + '" font-size="12" text-anchor="end" fill="var(--muted)">beam theory ' + ref.toFixed(3) + " mm</text></svg>";
+      root.querySelector(".fig").innerHTML = g;
+      root.querySelector(".msg").innerHTML = "Mesh " + r.mesh + " (" + r.nodes.toLocaleString("en-US") + " nodes, " + (2 * r.nodes).toLocaleString("en-US") + " unknowns): triangles sag <b>" + r.tri.toFixed(3) + " mm</b> (" + (r.tri / ref).toFixed(2) + " of beam theory), four-corner elements " + r.quad.toFixed(3) + " mm (" + (r.quad / ref).toFixed(2) + ").";
+    }
+    inp.oninput = draw; draw();
+  }
+
+  // E13: the largest stress at a hole's edge, level by level (the program's runs); a slider walks the levels, each line is one shape
+  function peaks(root, c) {
+    var Lv = c.levels, S = c.series, top = c.top, far = c.far, cols = ["var(--accent)", "var(--fg)", "var(--s2)", "var(--muted)"];
+    root.innerHTML = '<div class="row"><label>level <input type="range" min="0" max="' + (Lv.length - 1) + '" step="1" value="0"><output></output></label></div><div class="fig"></div><div class="tab"></div><p class="msg" aria-live="polite"></p>';
+    var inp = root.querySelector("input");
+    function draw() {
+      var k = +inp.value;
+      inp.nextElementSibling.textContent = Lv[k];
+      var W = 480, H = 240, x0 = 46, x1 = 360, y0 = 205, y1 = 20, labs = [];
+      var X = function (i) { return x0 + (x1 - x0) * i / (Lv.length - 1); }, Y = function (v) { return y0 - (y0 - y1) * v / top; };
+      var g = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Largest stress at the hole&apos;s edge against the mesh level">';
+      g += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y0 + '" stroke="var(--muted)"/><line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + y1 + '" stroke="var(--muted)"/>';
+      [0, top / 2, top].forEach(function (v) { g += '<text x="' + (x0 - 6) + '" y="' + (Y(v) + 4) + '" font-size="12" text-anchor="end" fill="var(--muted)">' + v + "</text>"; });
+      g += '<text x="' + (x0 + 6) + '" y="' + (y1 + 4) + '" font-size="12" fill="var(--muted)">MPa</text>';
+      Lv.forEach(function (l, i) { g += '<text x="' + X(i) + '" y="' + (y0 + 18) + '" font-size="12" text-anchor="middle" fill="' + (i === k ? "var(--fg)" : "var(--muted)") + '">' + l + "</text>"; });
+      S.forEach(function (s, j) {
+        var col = cols[j % cols.length], pts = s.vals.map(function (v, i) { return [X(i), Y(Math.min(v, top))]; });
+        g += '<polyline points="' + pts.slice(0, k + 1).map(function (p) { return p.join(","); }).join(" ") + '" fill="none" stroke="' + col + '" stroke-width="2.5"/>';
+        pts.slice(0, k + 1).forEach(function (p, i) { g += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i === k ? 6 : 3.5) + '" fill="' + col + '"/>'; });
+        labs.push({ y: pts[k][1] + 4, x: pts[k][0] + 10, col: col, t: s.name });
+      });
+      labs.sort(function (a, b) { return a.y - b.y; });
+      labs.forEach(function (l, i) { if (i && l.y < labs[i - 1].y + 15) l.y = labs[i - 1].y + 15; g += '<text x="' + l.x + '" y="' + l.y + '" font-size="13" fill="' + l.col + '">' + l.t + "</text>"; });
+      g += "</svg>";
+      root.querySelector(".fig").innerHTML = g;
+      root.querySelector(".tab").innerHTML = '<div class="scroll"><table class="k"><tr><th>level</th>' + S.map(function (s) { return "<th>" + (s.short || s.name) + "</th>"; }).join("") + "</tr>" +
+        Lv.slice(0, k + 1).map(function (l, i) { return "<tr><th>" + l + "</th>" + S.map(function (s) { return "<td>" + s.vals[i].toFixed(1) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table></div>";
+      root.querySelector(".msg").innerHTML = k === 0 ? "Largest stress in x at the hole&apos;s edge (MPa); far from the hole it is " + far + " MPa. Move the slider to refine." :
+        S.map(function (s) { var d = s.vals[k] - s.vals[k - 1]; return s.name + ": " + s.vals[k].toFixed(1) + " MPa (" + (Math.abs(d) < 0.05 ? "no change" : "up " + d.toFixed(1)) + " from the level before)"; }).join("; ") + ".";
+    }
+    inp.oninput = draw; draw();
+  }
+
+  var KINDS = { bet: bet, build: build, play: play, quiz: quiz, weak: weak, refine: refine, runge: runge, quad: quad, tiny: tiny, sparsity: sparsity, rodbc: rodbc, nonlin: nonlin, elastic: elastic, supports: supports, sag: sag, peaks: peaks };
   document.querySelectorAll("[data-fea]").forEach(function (root) {
     try { KINDS[root.dataset.fea](root, JSON.parse(root.dataset.config)); root.classList.add("widget"); }
     catch (e) { root.innerHTML = '<p class="note">This figure needs JavaScript.</p>'; }
