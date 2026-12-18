@@ -1,0 +1,8 @@
+{
+  "id": "task_32281f1d",
+  "subject": "Write count_words function",
+  "description": "Count how many times each word appears in a piece of text.",
+  "status": "pending",
+  "owner": null,
+  "blockedBy": []
+}

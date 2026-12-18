@@ -1,0 +1,10 @@
+{
+  "id": "task_5eb6ac85",
+  "subject": "Write tests",
+  "description": "Write tests for the word-counting tool. Depends on main.",
+  "status": "completed",
+  "owner": "agent",
+  "blockedBy": [
+    "task_5b2dd264"
+  ]
+}

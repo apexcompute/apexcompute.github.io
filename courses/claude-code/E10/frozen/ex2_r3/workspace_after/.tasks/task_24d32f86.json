@@ -1,0 +1,11 @@
+{
+  "id": "task_24d32f86",
+  "subject": "Write command-line entry point main",
+  "description": "Read a text file and print the 5 most common words. Depends on count_words and top_n.",
+  "status": "pending",
+  "owner": null,
+  "blockedBy": [
+    "task_32281f1d",
+    "task_2dc5ec03"
+  ]
+}

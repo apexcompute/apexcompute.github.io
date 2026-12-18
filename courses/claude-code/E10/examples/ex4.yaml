@@ -1,0 +1,6 @@
+# E10 example 4 (control, second session, after ex3): the same question as ex2, given to a new s05 process.
+chapter: s05_todo_write
+seed: ../seeds/wordcount_project      # run_session.py replaces it with results/ex3_rN/workspace_after
+seed_from: ex3
+seed_rep: same
+inputs: ["What's the status of the tasks we created last time? Which ones can be started right now? Don't change anything yet."]

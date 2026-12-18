@@ -1,0 +1,12 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "This folder is for a small word-counting tool. Please turn the four jobs below into tasks, and set up the dependencies the way I describe. This time, only create the tasks. Do not write any code. (1) Write a count_words function that counts how many times each word appears in a piece of text. (2) Write a top_n function that picks the n most common words from those counts. (3) Write the command-line entry point main, which reads a text file and prints the 5 most common words; it can only start after (1) and (2) are both done. (4) Write tests; this can only start after (3) is done."
+ ],
+ "approvals": [],
+ "code": "/course/s10_task_system/code.py",
+ "verbose": true,
+ "argv": [],
+ "max_calls": 8
+}

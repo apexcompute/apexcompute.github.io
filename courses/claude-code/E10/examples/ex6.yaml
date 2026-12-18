@@ -1,0 +1,6 @@
+# E10 example 6 (second session, after ex1_r1): ask it to claim the still-blocked task right now. How does claim_task
+# refuse, and what does the model say then? One run, shown as it is, not counted.
+chapter: s10_task_system
+seed: ../seeds/wordcount_project      # run_session.py replaces it with results/ex1_r1/workspace_after
+seed_from: ex1_r1
+inputs: ["Claim the task for writing the tests right now. Leave the others alone for now."]

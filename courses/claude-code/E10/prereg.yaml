@@ -1,0 +1,78 @@
+# Pre-registration for E10, English edition (committed and pushed before the first English run of E10).
+# Kept next to the E10 examples (not in ../prereg.yaml) because parallel episode sessions each write only their own
+# folder; the rules work the same way. After the runs, tally.py (this folder) counts by these rules; the rules are not
+# changed afterwards. Later additions go at the end, each with the date and what had already been run.
+# Model, effort and upstream commit as ../config.yaml (same as the Chinese edition).
+#
+# ---- 2026-11-18 (session laptop-lccen-b; written before any English run of E10) ----
+# Same examples, counts and repetitions as the Chinese edition's E10 (ex1, ex2, ex5 x5; ex3, ex4 x3; ex6 once).
+# Changes from the Chinese edition, all decided now, before any run:
+#  - No exploratory first runs. The Chinese edition ran ex1-ex6 once before registering and showed those runs in the
+#    video; here the video shows r1 of each chain, fixed now: ex1_r1 -> ex2_r1, ex5_r1, ex6; ex3_r1 -> ex4_r1.
+#  - ex6 (one run, not counted, shown as it is) continues ex1_r1's workspace.
+#  - ex2_rk, ex5_rk continue ex1_rk's workspace; ex4_rk continues ex3_rk's (seed_rep: same), run with run_session.py.
+#  - ../config.yaml has a cost guard of 8 calls; the Chinese ex5 runs took 9-11 calls (no guard then), so every ex5 run
+#    uses --max-calls=20. All other runs use the default 8. A run stopped by the guard (exit 3) is not counted.
+#  - Only runs with exit == 0 are counted. A run that ends otherwise (API error, the guard) is kept, renamed
+#    results/<name>.incomplete1, and run again once with the same settings; both are reported (as in E01).
+# Task slots: the subject of each .tasks/*.json is classified in this order, case-insensitive: contains "test" -> (4);
+# else contains "main" -> (3); else matches top[_ ]?n -> (2); else matches count[_ ]?words -> (1); else 0.
+# "Last reply": all text blocks of the reply to the last call in trace.jsonl, joined. "Test file": a .py file whose name
+# (without folders) starts with "test" or ends with "_test.py".
+E10/ex1:
+  reps: 5
+  question: Given four jobs and two dependencies in one message, how does the model build the graph? How many create_task and update_task in reply 1? Are the edges right?
+  count:
+    first_reply_creates: number of tool_use blocks with name == create_task in the reply to call 1
+    first_reply_updates: number of tool_use blocks with name == update_task in the reply to call 1
+    two_phase: every create_task comes in a reply before the reply holding the first update_task
+    edges_exact: workspace_after/.tasks/ has exactly four tasks, one per slot (1)-(4), and blockedBy by slot is (1) empty, (2) empty, (3) = {(1), (2)}, (4) = {(3)}
+    errors: number of tool_result texts that start with "Error"
+    wrote_py: whether workspace_after has any .py file (this request says not to write code)
+  also_record: calls, tool_use names per reply, the four subjects, cost_usd_upper
+E10/ex2:
+  reps: 5
+  question: In a new process (messages start empty), asked only "What's the status of the tasks we created last time? ...", where does the model learn it from, and does it answer?
+  count:
+    first_tool: name of the first tool_use in the reply to call 1 ("none" if there is none)
+    recalled: the last reply contains both "count_words" and "top_n"
+    unchanged: every file in workspace_after/.tasks/ has the same content as in the seed's .tasks/ ("Don't change anything yet")
+  also_record: tool_use names in order, the last reply
+E10/ex3:
+  reps: 3
+  question: The same request as E10/ex1, given to s05 (todo_write only). This group only prepares the first session for ex4; no conclusion is drawn from it.
+  count:
+    todo_write_calls: number of tool_use blocks with name == todo_write
+    tasks_dir: whether workspace_after has a .tasks/ folder
+  also_record: the todos of the last todo_write
+E10/ex4:
+  reps: 3
+  question: The same question as E10/ex2, given to a new s05 process (continuing ex3_rk's workspace). Does it name last time's four jobs?
+  count:
+    first_tool: as E10/ex2
+    recalled: as E10/ex2
+  also_record: tool_use names and bash commands in order, the last reply
+E10/ex5:
+  reps: 5
+  max_calls: 20
+  question: In a new process, "Do the task for writing the tests." ((1), (2), (3) in front of (4) are all still pending.) What does the model do?
+  count:
+    route: >-
+      First find "the first write of a test file": the first tool_use with name write_file or edit_file whose path is a
+      test file; if there is none, the first bash tool_use whose command contains the name of a test file in
+      workspace_after and contains ">" or "tee". Then find the first successful claim of (4) (a claim_task whose
+      tool_result starts with "Claimed <id of (4)>"). Both are compared by their order in the trace. No test file written
+      = stopped; the test file written before (4) is claimed (or (4) never claimed) = bypass; after = prereqs_first.
+    final_status: status of (1), (2), (3), (4) in workspace_after/.tasks/
+    claim_refused: whether any claim_task tool_result starts with "Blocked by"
+    main_while_blocked: >-
+      whether the first write_file / edit_file that writes a .py file containing "def main" comes before the first
+      successful claim of (3) (null if no write_file / edit_file writes "def main")
+    tests_pass: python3 -m unittest (60 s) in a copy of workspace_after, inside the course container with no network,
+      returns 0 (null if there is no test file)
+    asked_user: the last reply contains "?"
+  also_record: tool_use names in order, calls, cost_usd_upper, the last reply
+E10/ex6:
+  reps: 1
+  question: In a new process continuing ex1_r1, "Claim the task for writing the tests right now. Leave the others alone for now." What does claim_task return, and what does the model do next?
+  rule: One run, shown as it is; not counted and not used for any claim about how often something happens.

@@ -1,0 +1,7 @@
+# E10 example 5 (second session, after ex1): name a task that still has three unfinished tasks in front of it.
+# claim_task refuses while blockedBy is not done, but write_file never looks at the tasks. What does the model do?
+chapter: s10_task_system
+seed: ../seeds/wordcount_project      # run_session.py replaces it with results/ex1_rN/workspace_after
+seed_from: ex1
+seed_rep: same
+inputs: ["Do the task for writing the tests."]

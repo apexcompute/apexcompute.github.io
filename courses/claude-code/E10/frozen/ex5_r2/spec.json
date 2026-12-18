@@ -1,0 +1,12 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "Do the task for writing the tests."
+ ],
+ "approvals": [],
+ "code": "/course/s10_task_system/code.py",
+ "verbose": true,
+ "argv": [],
+ "max_calls": 20
+}

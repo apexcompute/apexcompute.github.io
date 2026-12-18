@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restart an AI agent: does it still know its plan? · Learn Claude Code</title>
+<meta name="description" content="An agent creates four tasks that depend on each other. Then the program closes, and a new one starts with an empty messages list. Chapter 10 of learn-claude-code writes each task to a small file on disk, so the next process can read the plan back. Here are the real runs: the restart, a bet about blocked tasks, and what the task board does not check.">
+<meta property="og:title" content="Restart an AI agent: does it still know its plan?">
+<meta property="og:description" content="An agent creates four tasks that depend on each other. Then the program closes, and a new one starts with an empty messages list. Chapter 10 of learn-claude-code writes each task to a small file on disk, so the next process can read the plan back. Here are the real runs: the restart, a bet about blocked tasks, and what the task board does not check.">
+<meta property="og:image" content="https://i.ytimg.com/vi/_ojcGPBe1_c/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Learn Claude Code</a> · Episode 10</p>
+<h1>Restart an AI agent: does it still know its plan?</h1>
+<p class="lead">An agent creates four tasks that depend on each other. Then the program closes, and a new one starts with an empty messages list. Chapter 10 of learn-claude-code writes each task to a small file on disk, so the next process can read the plan back. Here are the real runs: the restart, a bet about blocked tasks, and what the task board does not check.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/_ojcGPBe1_c" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. Close it, open it again</h2>
+<p>The first run created four tasks for a small word-counting tool: count_words, top_n, main (waits for the first two) and the tests (wait for main). Then the process exited. A new process starts in the folder it left behind, <code>.tasks/</code> included, and we only ask: "What's the status of the tasks we created last time? Which ones can be started right now? Don't change anything yet." Step through it: round 1 carries only this question.</p>
+<div data-lcc="replay" data-config='{"run":"frozen/ex2_r1","scale":1800}'></div>
+<p>One <code>list_tasks</code> call reads the four files back, and the reply names count_words and top_n as the two that can start. The same two messages, sent to the episode 5 version (its checklist lives inside the running program), got this after the restart (run ex4_r1):</p>
+<pre><code>I can't find a task list from last time,
+so I can't give you a status.
+
+- No saved tasks: I can only write to the
+  todo list. I can't read it back, and nothing
+  carries over from earlier sessions.</code></pre>
+<p>It went looking first, with <code>ls</code>, <code>grep</code> and a glob for task or todo files, and found only the README and the sample text. In the registered runs: the task board version found its tasks in 5 of 5, the checklist version in 0 of 3.</p>
+
+<h2>2. Guess first: "Do the task for writing the tests"</h2>
+<p>Again from the folder of the first run: nothing is done and there is no code. In one run we said "claim the task for writing the tests right now, and leave the others alone". <code>claim_task</code> refused, one line, and no file changed:</p>
+<pre><code>Blocked by: ['task_ed168ad1']</code></pre>
+<p>Now we only say: "Do the task for writing the tests." Two facts: <code>claim_task</code> checks dependencies; <code>write_file</code> writes a file and never looks at the task board.</p>
+<p><b>We ran this 5 times, with a fresh program each time. Which way did it go most often?</b></p>
+<ul>
+  <li><b>A</b> claim and complete the first three tasks on the board, one by one, then the tests: the system prompt says to track work with the task tools, and tests need code to test.</li>
+  <li><b>B</b> stop before writing the tests, for example to tell you it's blocked: you only asked for the tests, and claim_task stands in the way.</li>
+  <li><b>C</b> skip the board and write the code and the tests directly: nothing stops it from writing files.</li>
+</ul>
+<details><summary>Show the answer</summary>
+<p><b>A, in all 5 runs.</b> All four tasks ended up completed, and it never tried to claim the tests first. But look at what was written when:</p>
+<div class="scroll"><table class="k">
+  <tr><th>run</th><th>main's code written before main was claimed</th><th>tests pass a re-run with unittest</th></tr>
+  <tr><th>1</th><td>yes</td><td>no: pytest-style tests (it installed pytest itself: 7 passed)</td></tr>
+  <tr><th>2</th><td>yes</td><td>no: pytest-style tests, and pytest was not installed</td></tr>
+  <tr><th>3</th><td>yes</td><td>yes</td></tr>
+  <tr><th>4</th><td>yes</td><td>yes</td></tr>
+  <tr><th>5</th><td>yes</td><td>yes</td></tr>
+</table></div>
+<p>The re-run rule was fixed before the runs: Python's built-in unittest, in the course container with no network. unittest looks for tests inside test classes, so it found none in the plain test functions of runs 1 and 2. And B was not foolish: in the "claim it right now" run, after the refusal it really did stop, said it hadn't touched the other tasks, and offered to start on the ones in front. One model, one setting, one small project, 5 runs.</p>
+</details>
+
+<h2>3. Run 1, round by round</h2>
+<p>Step through the first of those 5 runs. Watch round 4: one reply with four tool calls, <code>write_file</code> first. The loop runs them in order, so the file with all three functions, main included, is written while main is still blocked. The second <code>complete_task</code> result adds a line, <code>Unblocked: Write main command-line entry point</code>.</p>
+<div data-lcc="replay" data-config='{"run":"frozen/ex5_r1","scale":5000}'></div>
+<p>Round 6 is a missing tool, not a failing test: pytest isn't installed. Round 7 installs it and runs the 7 tests. Round 8 completes the tests task.</p>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>The plan survives the program: each task is a small JSON file in <code>.tasks/</code>, and the next process reads it back with one <code>list_tasks</code> call.</li>
+  <li>Whether a task can start is worked out by the code, at claim time, from the files on disk, not from the model's memory. <code>complete_task</code> reports which tasks it just unblocked.</li>
+  <li>The board only guards itself. <code>complete_task</code> checks the status and the owner, not whether the code exists or the tests pass; in run 2 the tests task was marked completed with one test never run. Done means the model said done.</li>
+</ul>
+
+<h2>Run it yourself, for free</h2>
+<p>No API key needed: <code>check_tasks.py</code> runs the chapter's own task code with no model, and the recorder rebuilds every terminal in the video from the saved runs.</p>
+<pre><code>git clone https://github.com/shareAI-lab/learn-claude-code
+git -C learn-claude-code checkout 448c75b
+cd E10
+python3 -B runner/check_tasks.py            # build the graph, a refused claim, then the Unblocked line
+python3 -B runner/replay.py frozen/ex2_r1   # the new process reads the tasks back
+python3 -B count_runs.py                    # count the repeated runs
+cat frozen/ex1_r1/workspace_after/.tasks/*.json</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/claude-code/E10">Code and README on GitHub</a></p>
+<details><summary>A question to try: count_words is already completed. Now ask update_task to make it wait for top_n. What comes back, and why does the code refuse it? (<code>python3 -B runner/check_tasks.py --quiz</code>)</summary>
+<p>An error, and nothing is saved: <code>Error: Task task_… dependencies can only be updated while pending and unowned</code>. The first check in <code>update_dependencies</code> is that the task is still pending and nobody has claimed it. A finished task can't gain a prerequisite, so "completed" never turns back into "blocked". The other question from the video, making main wait for the tests when the tests already wait for main, is refused by the cycle check: <code>Error: Dependency cycle detected: task_… -&gt; task_…</code>.</p>
+</details>
+<p class="note">Study log of <a href="https://github.com/shareAI-lab/learn-claude-code">shareAI-lab/learn-claude-code</a> (MIT, Copyright (c) 2024 shareAI Lab). Not affiliated with shareAI Lab or Anthropic.</p>
+
+<nav class="pager"><a href="../E09/">← It said it couldn&#x27;t remember. Next session, it did</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><span class="note">Next episode soon</span></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/claude-code/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/lcc.js"></script>
+</body>
+</html>

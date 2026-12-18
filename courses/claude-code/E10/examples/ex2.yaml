@@ -1,0 +1,7 @@
+# E10 example 2 (second session, after ex1): a new process, messages start empty, the workspace is the one ex1 left
+# behind (with .tasks/). Only asks for the status: where does it learn what was created last time? Which can start?
+chapter: s10_task_system
+seed: ../seeds/wordcount_project      # run_session.py replaces it with results/ex1_rN/workspace_after
+seed_from: ex1
+seed_rep: same
+inputs: ["What's the status of the tasks we created last time? Which ones can be started right now? Don't change anything yet."]

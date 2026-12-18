@@ -1,0 +1,10 @@
+{
+  "id": "task_6f765d53",
+  "subject": "Write tests",
+  "description": "Write tests for the word-counting tool. Can only start after main is done.",
+  "status": "pending",
+  "owner": null,
+  "blockedBy": [
+    "task_566582dd"
+  ]
+}

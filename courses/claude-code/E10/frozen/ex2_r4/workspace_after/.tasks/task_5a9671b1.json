@@ -1,0 +1,8 @@
+{
+  "id": "task_5a9671b1",
+  "subject": "Write top_n function",
+  "description": "Write a top_n function that picks the n most common words from the word counts.",
+  "status": "pending",
+  "owner": null,
+  "blockedBy": []
+}
