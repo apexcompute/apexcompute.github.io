@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonlinear FEM: is one solve still enough? · Finite Elements from Scratch</title>
+<meta name="description" content="The 4 cm rod from episode 3, both ends at 20 °C, now with 320 W of heat and a material that conducts worse the hotter it gets. Solved once with the room-temperature conductivity, the middle reaches 126.7 °C; the real answer for this model is 148.8 °C. The conductivity depends on the temperature you are solving for. Guess what Newton does from a bad start, then start it anywhere yourself. This episode is optional; later episodes don&#x27;t depend on it.">
+<meta property="og:title" content="Nonlinear FEM: is one solve still enough?">
+<meta property="og:description" content="The 4 cm rod from episode 3, both ends at 20 °C, now with 320 W of heat and a material that conducts worse the hotter it gets. Solved once with the room-temperature conductivity, the middle reaches 126.7 °C; the real answer for this model is 148.8 °C. The conductivity depends on the temperature you are solving for. Guess what Newton does from a bad start, then start it anywhere yourself. This episode is optional; later episodes don&#x27;t depend on it.">
+<meta property="og:image" content="https://i.ytimg.com/vi/GD-rlKGlns4/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Finite Elements from Scratch</a> · Episode 1 (optional)</p>
+<h1>Nonlinear FEM: is one solve still enough?</h1>
+<p class="lead">The 4 cm rod from episode 3, both ends at 20 °C, now with 320 W of heat and a material that conducts worse the hotter it gets. Solved once with the room-temperature conductivity, the middle reaches 126.7 °C; the real answer for this model is 148.8 °C. The conductivity depends on the temperature you are solving for. Guess what Newton does from a bad start, then start it anywhere yourself. This episode is optional; later episodes don't depend on it.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/GD-rlKGlns4" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. Guess first</h2>
+<p>From 20 °C, Newton reached 148.8 °C in 5 steps, its error squared each step; Picard took 14. Now change only one thing: start with the middle nodes at 500 °C. What does Newton do?</p>
+<div data-fea="quiz" data-config='{"answer":"C",
+ "options":[{"id":"A","text":"goes straight back to 148.8 °C in a few steps"},{"id":"B","text":"circles a few times, then comes back to 148.8 °C"},{"id":"C","text":"stops at another temperature where the heat balance is zero"},{"id":"D","text":"runs farther and farther away and never comes back"}],
+ "explain":{"A":"Newton&apos;s speed only holds close enough to the answer. From 500 °C the first step even goes farther away, to 736.2 °C.",
+  "B":"This really happens, from 300 °C: 28.4, 129, 148, then 148.8. But 500 °C is on the other side of the curve&apos;s peak at 395 °C.",
+  "C":"500, 736.2, 654.4, 641.6, 641.2, and it stops with the heat balance at zero: the equations really are solved. But some elements then have a conductivity of −106 W/(m K). The straight-line conductivity is used far outside its range, and that makes a second solution that no real material has.",
+  "D":"Almost, from 400 °C: the tangent there is nearly flat and the first step throws the temperature to 6460 °C. Then it slowly comes back and stops at 641.2 °C."},
+ "after":"Try other starts in the figure below."}'></div>
+
+<h2>2. How fast does each one close the gap?</h2>
+<p>Four elements from 20 °C. Newton is 22.1 degrees off after step 1 and 0.911 after step 2. In this example the new gap is about 0.002 times the old gap squared. How far off is step 3?</p>
+<div data-fea="quiz" data-config='{"answer":"B",
+ "options":[{"id":"A","text":"about 0.1 K"},{"id":"B","text":"about 0.0017 K"},{"id":"C","text":"about 0.5 K"},{"id":"D","text":"about 10⁻⁹ K"}],
+ "explain":{"A":"That is roughly what Picard does: about a sixth or a seventh of the last gap. Newton squares it.",
+  "B":"0.911² ≈ 0.83, times 0.002 is about 0.0017 K, and the program prints 0.0017. One step later it is a few billionths of a degree.",
+  "C":"That would barely shrink at all. Near the answer the tangent cancels the part of the error proportional to the distance; what is left goes with the distance squared.",
+  "D":"A few billionths comes one step later, after the 0.0017 is squared in turn."},
+ "after":"Both columns of the run are plotted below."}'></div>
+<div class="widget">
+<svg viewBox="0 0 480 340" role="img" aria-label="Error of the middle temperature at each step on a log scale, four elements from 20 °C: Picard falls by about the same factor each step and stops at step 14; Newton curves down and stops at step 5"><line x1="62" y1="280" x2="462" y2="280" stroke="var(--muted)"/><line x1="62" y1="40" x2="62" y2="280" stroke="var(--muted)"/><line x1="62" y1="40.0" x2="462" y2="40.0" stroke="var(--line)"/><text x="56" y="45.0" text-anchor="end" font-size="14" fill="var(--muted)">1000</text><line x1="62" y1="95.4" x2="462" y2="95.4" stroke="var(--line)"/><text x="56" y="100.4" text-anchor="end" font-size="14" fill="var(--muted)">1</text><line x1="62" y1="150.8" x2="462" y2="150.8" stroke="var(--line)"/><text x="56" y="155.8" text-anchor="end" font-size="14" fill="var(--muted)">0.001</text><line x1="62" y1="206.2" x2="462" y2="206.2" stroke="var(--line)"/><text x="56" y="211.2" text-anchor="end" font-size="14" fill="var(--muted)">10⁻⁶</text><line x1="62" y1="261.5" x2="462" y2="261.5" stroke="var(--line)"/><text x="56" y="266.5" text-anchor="end" font-size="14" fill="var(--muted)">10⁻⁹</text><text x="62.0" y="300" text-anchor="middle" font-size="14" fill="var(--muted)">0</text><text x="119.1" y="300" text-anchor="middle" font-size="14" fill="var(--muted)">2</text><text x="176.3" y="300" text-anchor="middle" font-size="14" fill="var(--muted)">4</text><text x="233.4" y="300" text-anchor="middle" font-size="14" fill="var(--muted)">6</text><text x="290.6" y="300" text-anchor="middle" font-size="14" fill="var(--muted)">8</text><text x="347.7" y="300" text-anchor="middle" font-size="14" fill="var(--muted)">10</text><text x="404.9" y="300" text-anchor="middle" font-size="14" fill="var(--muted)">12</text><text x="462.0" y="300" text-anchor="middle" font-size="14" fill="var(--muted)">14</text><text x="262.0" y="322" text-anchor="middle" font-size="14" fill="var(--muted)">step</text><text x="66" y="26" font-size="14" fill="var(--muted)">off by (K), each gridline ×1000</text><polyline points="62.0,56.4 90.6,70.6 119.1,84.9 147.7,99.8 176.3,115.2 204.9,130.8 233.4,146.5 262.0,162.6 290.6,178.4 319.1,194.1 347.7,210.0 376.3,225.8 404.9,241.6 433.4,257.8 462.0,273.3" fill="none" stroke="var(--accent)" stroke-width="2.5"/><circle cx="62.0" cy="56.4" r="4" fill="var(--accent)"/><circle cx="90.6" cy="70.6" r="4" fill="var(--accent)"/><circle cx="119.1" cy="84.9" r="4" fill="var(--accent)"/><circle cx="147.7" cy="99.8" r="4" fill="var(--accent)"/><circle cx="176.3" cy="115.2" r="4" fill="var(--accent)"/><circle cx="204.9" cy="130.8" r="4" fill="var(--accent)"/><circle cx="233.4" cy="146.5" r="4" fill="var(--accent)"/><circle cx="262.0" cy="162.6" r="4" fill="var(--accent)"/><circle cx="290.6" cy="178.4" r="4" fill="var(--accent)"/><circle cx="319.1" cy="194.1" r="4" fill="var(--accent)"/><circle cx="347.7" cy="210.0" r="4" fill="var(--accent)"/><circle cx="376.3" cy="225.8" r="4" fill="var(--accent)"/><circle cx="404.9" cy="241.6" r="4" fill="var(--accent)"/><circle cx="433.4" cy="257.8" r="4" fill="var(--accent)"/><circle cx="462.0" cy="273.3" r="4" fill="var(--accent)"/><polyline points="62.0,56.4 90.6,70.6 119.1,96.1 147.7,146.5 176.3,247.6" fill="none" stroke="var(--s2)" stroke-width="2.5"/><circle cx="62.0" cy="56.4" r="4" fill="var(--s2)"/><circle cx="90.6" cy="70.6" r="4" fill="var(--s2)"/><circle cx="119.1" cy="96.1" r="4" fill="var(--s2)"/><circle cx="147.7" cy="146.5" r="4" fill="var(--s2)"/><circle cx="176.3" cy="247.6" r="4" fill="var(--s2)"/><text x="319.1" y="150.8" font-size="15" fill="var(--accent)">Picard: 14 steps</text><text x="186.3" y="252.6" font-size="15" fill="var(--s2)">Newton: 5 steps</text></svg></div>
+<p>The run in the course container, four elements, middle temperature against the exact answer 148.778555 °C. Picard falls by about the same factor every step, a straight slanted line on this log scale. Newton curves down, faster and faster, and stops at step 5.</p>
+
+<h2>3. Start anywhere</h2>
+<p>The rod with two elements, so only the middle node is unknown. Its heat out is 1.5 s − 0.002 s² watts, with s how much hotter the middle is than the ends; the heat made there is 160 W. Pick a start and a method. Newton&apos;s middle temperatures here are the same as with four elements (the materials explain why); Picard&apos;s differ, because with one unknown each element&apos;s conductivity comes from fewer nodes.</p>
+<div data-fea="nonlin" data-config='{"T0":20,"a":1.5,"b":0.002,"q":160,"k20":150,"slope":0.4,"tmax":800,"start":500}'></div>
+<p>The curve peaks at 395 °C, where the falling conductivity exactly cancels the growing temperature difference. In this example every Newton start left of the peak comes back to 148.8 °C (from 350 to 390 °C, by way of a step below absolute zero), and every start right of it ends at 641.2 °C. Picard comes back from most starts, but from 650 or 800 °C one step lands below absolute zero, and from 770 °C the elements&apos; conductivity is exactly zero and it cannot take a step at all. Coming back was luck, not a guarantee.</p>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>When the conductivity depends on temperature, the big table depends on the answer: 4 times the heat gives 4.65 times the temperature rise, not 4. That is nonlinear.</li>
+  <li>Picard re-solves with the last temperatures and gets there slowly (14 steps here). Newton follows the tangent; once close, its error is squared each step (5 steps). With many unknowns the tangent becomes a tangent table, and it is not symmetric.</li>
+  <li>From a bad start neither is guaranteed. "Converged" only says the equations hold: check that the conductivity is positive and the temperature inside the range the material data covers.</li>
+</ul>
+
+<h2>Run it yourself</h2>
+<p>One script prints the conductivity line, constant against changing conductivity, Picard and Newton with one unknown and with four elements, the bad starts, and a made-up material on which Picard never settles. It reuses <code>bar_e03.py</code> from episode 3, so keep the two folders side by side.</p>
+<pre><code>python3 nonlinear_s1.py                            # all eight parts, under a second
+python3 nonlinear_s1.py --part compare             # Picard and Newton side by side (the first run in the video)
+python3 nonlinear_s1.py --part start --start 500   # the bad start (the second run)
+python3 nonlinear_s1.py --part compare --power 80  # the exercise below</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/finite-elements/S1">Code and README on GitHub</a></p>
+<details><summary>Exercise: turn the heat back down to episode 3&apos;s 80 W. With the conductivity kept at 150 the middle is at 46.67 °C. How much hotter is it once the conductivity changes, and how many steps do Picard and Newton each take?</summary>
+<p>Only 1.02 K hotter: the middle reaches 47.69 °C, and its conductivity drops by only about 7 %. Picard stops after 8 steps, shrinking the gap to about a thirtieth each time; Newton takes 4. The weaker the nonlinearity, the faster Picard is and the smaller its gap to Newton: one solve with constant conductivity is already nearly enough.</p>
+</details>
+
+<nav class="pager"><a href="../E10/">← How long does a chip take to heat up?</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><span class="note">Next episode soon</span></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/finite-elements/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/fea.js"></script>
+</body>
+</html>
