@@ -1,0 +1,6 @@
+# E11 example 2: the same job in the same workspace as example 1, without the word "background". Does the model put
+# the check in the background by itself?
+chapter: s11_background_tasks
+ext: ../bg_ext/bg_probe.py
+seed: ../seeds/stock_project
+inputs: ["The full check, python3 run_checks.py, takes about half a minute. Run the check, then add a one-line docstring to every function in stock.py. At the end, tell me the check results."]

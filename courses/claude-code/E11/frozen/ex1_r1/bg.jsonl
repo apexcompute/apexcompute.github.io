@@ -1,0 +1,5 @@
+{"ev": "start", "task": "bg_0001", "command": "cd /workspace && python3 run_checks.py > /tmp/checks.log 2>&1; echo done >> /tmp/checks.log", "t": 1794989140.511}
+{"ev": "begin", "task": "bg_0001", "t": 1794989140.51}
+{"ev": "finished", "task": "bg_0001", "status": "completed", "result_chars": 11, "t": 1794989170.544}
+{"ev": "collected", "task": "bg_0001", "waited": 2.51, "chars": 244, "t": 1794989173.052}
+{"ev": "exit", "running": [], "uncollected": [], "t": 1794989175.431}

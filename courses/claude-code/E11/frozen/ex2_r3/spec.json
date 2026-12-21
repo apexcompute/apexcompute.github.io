@@ -1,0 +1,13 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "The full check, python3 run_checks.py, takes about half a minute. Run the check, then add a one-line docstring to every function in stock.py. At the end, tell me the check results."
+ ],
+ "approvals": [],
+ "code": "/course/ext/bg_probe.py",
+ "verbose": true,
+ "argv": [],
+ "max_calls": 20,
+ "ext": "bg_ext/bg_probe.py"
+}

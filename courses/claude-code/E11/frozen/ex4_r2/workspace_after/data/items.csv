@@ -1,0 +1,6 @@
+name,qty,price,reorder_at
+pen,120,1.5,50
+notebook,40,4.0,40
+tape,8,2.5,10
+glue,0,3.0,5
+ruler,60,2.0,20

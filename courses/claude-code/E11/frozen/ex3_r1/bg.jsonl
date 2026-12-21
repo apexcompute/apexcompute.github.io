@@ -1,0 +1,7 @@
+{"ev": "begin", "task": "bg_0001", "t": 1794989464.581}
+{"ev": "start", "task": "bg_0001", "command": "python3 run_checks.py", "t": 1794989464.581}
+{"ev": "pause", "seconds": 40.0, "t": 1794989465.562}
+{"ev": "finished", "task": "bg_0001", "status": "completed", "result_chars": 899, "t": 1794989494.599}
+{"ev": "collected", "task": "bg_0001", "waited": 10.96, "chars": 663, "t": 1794989505.563}
+{"ev": "pause", "seconds": 40.0, "t": 1794989509.245}
+{"ev": "exit", "running": [], "uncollected": [], "t": 1794989549.245}

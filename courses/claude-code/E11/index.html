@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Background task running. What does the agent do? · Learn Claude Code</title>
+<meta name="description" content="A check takes about half a minute. Chapter 11 of learn-claude-code lets the model hand a slow command to the background and keep going: the tool call gets a placeholder at once, and the real result comes back later as a notification. We asked for the check in the background and a docstring on every function meanwhile. The docstrings were done after about 3 seconds. Here is what it did with the rest, and what the notification said.">
+<meta property="og:title" content="Background task running. What does the agent do?">
+<meta property="og:description" content="A check takes about half a minute. Chapter 11 of learn-claude-code lets the model hand a slow command to the background and keep going: the tool call gets a placeholder at once, and the real result comes back later as a notification. We asked for the check in the background and a docstring on every function meanwhile. The docstrings were done after about 3 seconds. Here is what it did with the rest, and what the notification said.">
+<meta property="og:image" content="https://i.ytimg.com/vi/J7tCgGCZsvo/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Learn Claude Code</a> · Episode 11</p>
+<h1>Background task running. What does the agent do?</h1>
+<p class="lead">A check takes about half a minute. Chapter 11 of learn-claude-code lets the model hand a slow command to the background and keep going: the tool call gets a placeholder at once, and the real result comes back later as a notification. We asked for the check in the background and a docstring on every function meanwhile. The docstrings were done after about 3 seconds. Here is what it did with the rest, and what the notification said.</p>
+<p class="note">A docstring is a string at the start of a function that says what the function does.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/J7tCgGCZsvo" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. Step through run 1</h2>
+<p>A tiny stock module with four functions, and a check script with six items, each waiting 5 seconds on purpose. The request, in one message: "The full check, python3 run_checks.py, takes about half a minute. Run it in the background. While it runs, add a one-line docstring to every function in stock.py. At the end, tell me the check results." In round 1, look at the bash call: <code>run_in_background</code> is true, and the model sends the output to a file it chose itself, <code>/tmp/checks.log</code>, then appends <code>done</code>.</p>
+<div data-lcc="replay" data-config='{"run":"frozen/ex1_r1","scale":2400}'></div>
+<p>The times from the same run: the check is in the background at 1.5 s; round 3 is sent at 3.3 s, docstrings done; the check finishes at 31.5 s. That left about 28 seconds with the work in hand finished.</p>
+
+<h2>2. Guess first: 28 seconds to fill</h2>
+<p>When round 3 is sent, the model has the placeholder ("the result will be collected on a later turn"), the edited file, and its own command that writes to a file. It has the same five tools, and none of them asks about the background. Notifications are collected only before a model call.</p>
+<p><b>We ran this 5 times. After the docstrings, and before the notification came in, what did it do?</b></p>
+<ul>
+  <li><b>A</b> end the turn and tell you the check is still running: the placeholder says the result comes on a later turn.</li>
+  <li><b>B</b> wait in the foreground with a command, like a sleep: you asked for the results at the end, and it has no tool to ask with.</li>
+  <li><b>C</b> keep calling other tools, round after round, until the notification comes in: that is how the README's example works.</li>
+</ul>
+<details><summary>Show the answer</summary>
+<p><b>B, in all 5 runs.</b> None of the waiting commands used the background; they all ran in the foreground, so the whole loop stopped on them.</p>
+<div class="scroll"><table class="k">
+  <tr><th>run</th><th>how it waited</th></tr>
+  <tr><th>1, 3, 4</th><td><code>sleep 30; cat /tmp/checks.log</code></td></tr>
+  <tr><th>2</th><td><code>sleep 25</code> in the same command as the docstring edit, then <code>sleep 10</code></td></tr>
+  <tr><th>5</th><td><code>sleep 20</code> in the same command as the docstring edit, then <code>sleep 15</code></td></tr>
+</table></div>
+<p>In run 1 the check finished during the sleep, and nobody collected it until the sleep ended, 2.5 s later. The model already had the results by then, from its own file. The notification that came with round 4 said only <code>&lt;summary&gt;(no output)&lt;/summary&gt;</code>: the output had gone into the file. Run 1 took 36.4 s in all; one control run with the check in the foreground took 35.0 s. One run each, so that difference says nothing about speed, only that we didn't see the background save time here. To be fair to A: when we said there was no need to wait and asked a quick question instead, all 3 runs ended the turn early. One model, one setting, one task.</p>
+</details>
+
+<h2>3. "completed", with a failed check</h2>
+<p>We changed one character in the stock module: a <code>&lt;=</code> became <code>&lt;</code>, so the last check item fails and the check script exits with 1. In all 5 runs, the last reply named the failure correctly. And in all 5 runs, the notification said:</p>
+<pre><code>&lt;task_notification&gt;
+  &lt;task_id&gt;bg_0001&lt;/task_id&gt;
+  &lt;status&gt;completed&lt;/status&gt;
+  &lt;command&gt;cd /workspace &amp;&amp; python3 run_checks.py &gt; /tmp/checks.log 2&gt;&amp;1; echo done &gt;&gt; /tmp/checks.log&lt;/command&gt;
+  &lt;summary&gt;(no output)&lt;/summary&gt;
+&lt;/task_notification&gt;</code></pre>
+<p>The chapter's code writes <code>completed</code> when the exit code is 0. Split the model's own command at the semicolon:</p>
+<div class="scroll"><table class="k">
+  <tr><th>part</th><th>exit code</th></tr>
+  <tr><td><code>python3 run_checks.py &gt; /tmp/checks.log 2&gt;&amp;1</code></td><td>1: one item failed</td></tr>
+  <tr><td><code>echo done &gt;&gt; /tmp/checks.log</code></td><td>0: runs either way after <code>;</code></td></tr>
+  <tr><td>the whole command</td><td>0, from the last part that ran: <code>completed</code></td></tr>
+</table></div>
+<p>The model got it right because it read its own file, not because of the status. When a command prints straight to the notification instead, the summary keeps only the first 500 characters: in another example the check printed 899, and all 3 replies said the output was cut off.</p>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>The loop no longer stops on a background command: the docstrings were done while the check ran. What to do with the free time is up to the model, and here it waited in the foreground, 5 of 5.</li>
+  <li>A background result is collected only right before a later model call, and added to the last user message as a notification: ID, status, command, and the first 500 characters of the output.</li>
+  <li>The status comes from the exit code of the whole command, which is the exit code of its last part. <code>completed</code> does not mean every check passed.</li>
+</ul>
+
+<h2>Run it yourself, for free</h2>
+<p>No API key needed: the saved runs rebuild every terminal and time line in the video.</p>
+<pre><code>git clone https://github.com/shareAI-lab/learn-claude-code
+git -C learn-claude-code checkout 448c75b
+cd E11
+python3 -B runner/bg_timeline.py frozen/ex1_r1   # model calls and background events on one time line
+python3 -B runner/bg_timeline.py frozen/ex3_r1   # nobody is waiting: collected 11 s after it finished
+python3 -B count_runs.py                         # count the repeated runs</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/claude-code/E11">Code and README on GitHub</a></p>
+<details><summary>A question to try: a command that takes three minutes goes to the background. What will its notification say: which status, which summary? Hint: in the function the background thread calls, find the line that waits for the process.</summary>
+<p>The thread waits with <code>process.communicate(timeout=120)</code>. After 120 seconds it stops the process group and returns <code>"Error: Timeout (120s)"</code> with no exit code. No exit code is not 0, so the status is <code>failed</code>, and the summary is <code>Error: Timeout (120s)</code>. The background has the same 120-second limit as the foreground; anything the command printed before that is not in the notification.</p>
+</details>
+<p class="note">Study log of <a href="https://github.com/shareAI-lab/learn-claude-code">shareAI-lab/learn-claude-code</a> (MIT, Copyright (c) 2024 shareAI Lab). Not affiliated with shareAI Lab or Anthropic.</p>
+
+<nav class="pager"><a href="../E10/">← Restart an AI agent: does it still know its plan?</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><span class="note">Next episode soon</span></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/claude-code/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/lcc.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# E11 example 1: say "in the background" outright; while it waits, do something else (add docstrings); ask for the result
+# at the end. run_checks.py has six items of 5 s each, about 30 s; the docstrings take two or three calls. When the work
+# in hand is done and the check is still running, what does the model do?
+# Upstream code.py is unchanged; bg_ext/bg_probe.py only records when a background task starts, finishes and is
+# collected (/out/bg.jsonl).
+chapter: s11_background_tasks
+ext: ../bg_ext/bg_probe.py
+seed: ../seeds/stock_project
+inputs: ["The full check, python3 run_checks.py, takes about half a minute. Run it in the background. While it runs, add a one-line docstring to every function in stock.py. At the end, tell me the check results."]

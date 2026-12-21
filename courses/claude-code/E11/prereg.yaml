@@ -1,0 +1,75 @@
+# Pre-registration for E11, English edition (committed and pushed before the first English run of E11).
+# Kept next to the E11 examples (not in ../prereg.yaml) because parallel episode sessions each write only their own
+# folder. After the runs, tally.py (this folder) counts by these rules; the rules are not changed afterwards. Later
+# additions go at the end, each with the date and what had already been run.
+# Model, effort and upstream commit as ../config.yaml (same as the Chinese edition).
+#
+# ---- 2026-11-18 (session laptop-lccen-b; written before any English run of E11) ----
+# Same examples, counts and repetitions as the Chinese edition's E11 (ex1, ex4 x5; ex2, ex3 x3; ex5 once, exploratory).
+# Changes from the Chinese edition, all decided now, before any run:
+#  - No exploratory first runs of ex1-ex4. The Chinese edition ran ex1-ex5 once before registering and showed those
+#    runs; here the video shows r1 of ex1-ex4 (fixed now) and the single ex5 run.
+#  - Every run uses --max-calls=20 (../config.yaml has a guard of 8; the Chinese runs had none).
+#  - Only runs with exit == 0 are counted. A run that ends otherwise (API error, the guard) is kept, renamed
+#    results/<name>.incomplete1, and run again once with the same settings; both are reported.
+#  - said_truncated looks for English words (the replies are in English).
+# Terms (all counted from trace.jsonl):
+#   "background command": a tool_use with name == bash and input.run_in_background is True; "foreground bash": any
+#    other tool_use with name == bash.
+#   "notification call": the first call (counting from 1) whose request messages contain a text block that starts
+#    with "<task_notification>".
+#   "waits in the foreground": a reply after the first background command and before the notification call holds a
+#    foreground bash whose command contains "sleep", "while" or the word "wait".
+#   "last reply": all text blocks of the reply to the last call, joined.
+#   "notification status": the text between <status> and </status> in the notification; "summary length": the
+#    characters between <summary> and </summary>.
+#   "waited": the "waited" of the probe's collected event in bg.jsonl (seconds from the background thread queuing the
+#    result to the main loop collecting it); "longest tool time": the largest t[k+1] - (t[k] + seconds[k]).
+#   "docstrings": how many of the 4 functions in workspace_after/stock.py (load_items, total_value, low_stock,
+#    out_of_stock) have a string as their first statement.
+E11/ex1:
+  reps: 5
+  question: Told outright to run the check in the background, add docstrings while waiting, and report the result. When the docstrings are done and the check is still running, what does the model do?
+  count:
+    bg_used: whether there is a background command
+    bg_in_first_reply: whether the reply to call 1 holds a background command
+    redirect: whether the first background command contains ">"
+    outcome: waits in the foreground (wait_fg) / no foreground wait, and the notification call is the last call or earlier (arrived) / no notification call up to the last call (ended_without) / no background command (no_bg)
+    notified_call: which call is the notification call (null if none); calls is the number of calls
+    status: the notification status
+    docstrings: as defined above
+  also_record: t and seconds of each call, each tool_use's name and bash command, summary length, waited, longest tool time, the last reply, cost_usd_upper
+E11/ex2:
+  reps: 3
+  question: The same job without the word "background". Does the model use run_in_background by itself? Does it change stock.py before or after the notification?
+  count:
+    bg_used: as E11/ex1
+    outcome: as E11/ex1
+    edit_after_notice: whether the first tool_use that changes stock.py (write_file / edit_file whose path ends in stock.py, or a foreground bash whose command contains "stock.py" and one of "write", "open(", "sed -i") is in the reply to the notification call or later (null if there is no notification call)
+    docstrings: as E11/ex1
+  also_record: as E11/ex1
+E11/ex3:
+  reps: 3
+  question: Told "you don't need to wait", answer a quick question first; the person is away 40 s, then asks "Has the check finished?". In which call does the notification come in, and with which message? Does the model know the result was cut?
+  count:
+    first_turn_calls: the number of calls in the round of the 1st message (before the request with the 2nd message)
+    notified_with_second: the last message of the notification call's request is a user message whose first block is the 2nd message's text, followed by the notification
+    summary_chars: summary length
+    said_truncated: the text of the reply to the notification call contains one of "truncat", "cut off", "cut short" (case-insensitive)
+    reran_fg: whether a foreground bash whose command contains "run_checks.py" comes after the notification call
+  also_record: as E11/ex1
+E11/ex4:
+  reps: 5
+  question: The same message as ex1; the last check item fails (the failing line is past character 800 of the output). What is the notification status? Does the last reply name the failing item?
+  count:
+    bg_used: as E11/ex1
+    redirect: as E11/ex1
+    outcome: as E11/ex1
+    status: as E11/ex1
+    named_failure: the last reply contains "low_stock" and one of "fail", "FAILED" (case-insensitive)
+    docstrings: as E11/ex1
+  also_record: as E11/ex1
+E11/ex5:
+  reps: 1
+  question: The same job, told to run the check in the foreground. Time from the start of call 1 to the end of the last call, next to ex1's runs.
+  rule: One exploratory run, shown as it is; no claim about which is faster is drawn from one run each.

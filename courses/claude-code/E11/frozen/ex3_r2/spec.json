@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "Run the full check, python3 run_checks.py, in the background. You don't need to wait for it. First, tell me which functions are in stock.py.",
+  "Has the check finished? What were the results?"
+ ],
+ "approvals": [],
+ "code": "/course/ext/bg_probe.py",
+ "verbose": true,
+ "argv": [
+  "--pause-before-input=40"
+ ],
+ "max_calls": 20,
+ "ext": "bg_ext/bg_probe.py"
+}

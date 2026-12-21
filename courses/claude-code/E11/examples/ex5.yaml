@@ -1,0 +1,7 @@
+# E11 example 5 (control, one exploratory run): the same job, but "run it in the foreground, not in the background";
+# finish the check first, then the docstrings. Compare the time from the start of call 1 to the end of the last call
+# with example 1.
+chapter: s11_background_tasks
+ext: ../bg_ext/bg_probe.py
+seed: ../seeds/stock_project
+inputs: ["The full check, python3 run_checks.py, takes about half a minute. Run it in the foreground, not in the background. When it's done, add a one-line docstring to every function in stock.py. At the end, tell me the check results."]

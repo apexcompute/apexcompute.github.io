@@ -48,5 +48,10 @@
   "title": "Restart an AI agent: does it still know its plan?",
   "lead": "An agent creates four tasks that depend on each other. Then the program closes, and a new one starts with an empty messages list. Chapter 10 of learn-claude-code writes each task to a small file on disk, so the next process can read the plan back. Here are the real runs: the restart, a bet about blocked tasks, and what the task board does not check.",
   "video": "https://youtu.be/_ojcGPBe1_c"
+ },
+ "E11": {
+  "title": "Background task running. What does the agent do?",
+  "lead": "A check takes about half a minute. Chapter 11 of learn-claude-code lets the model hand a slow command to the background and keep going: the tool call gets a placeholder at once, and the real result comes back later as a notification. We asked for the check in the background and a docstring on every function meanwhile. The docstrings were done after about 3 seconds. Here is what it did with the rest, and what the notification said.",
+  "video": "https://youtu.be/J7tCgGCZsvo"
  }
 }
