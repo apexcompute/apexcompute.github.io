@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From heat to elasticity: just double the unknowns? · Finite Elements from Scratch</title>
+<meta name="description" content="For ten episodes every point held one number, a temperature. Now each point moves: a small arrow, two numbers in a plane. Is elasticity just two heat problems side by side? Pull a rubber band and it gets narrower, which two heat problems can&#x27;t capture. Here you find Poisson&amp;apos;s ratio from the band, guess what holding a plate in z does, then change the material yourself.">
+<meta property="og:title" content="From heat to elasticity: just double the unknowns?">
+<meta property="og:description" content="For ten episodes every point held one number, a temperature. Now each point moves: a small arrow, two numbers in a plane. Is elasticity just two heat problems side by side? Pull a rubber band and it gets narrower, which two heat problems can&#x27;t capture. Here you find Poisson&amp;apos;s ratio from the band, guess what holding a plate in z does, then change the material yourself.">
+<meta property="og:image" content="https://i.ytimg.com/vi/WP-Kl2pfd6U/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Finite Elements from Scratch</a> · Episode 11</p>
+<h1>From heat to elasticity: just double the unknowns?</h1>
+<p class="lead">For ten episodes every point held one number, a temperature. Now each point moves: a small arrow, two numbers in a plane. Is elasticity just two heat problems side by side? Pull a rubber band and it gets narrower, which two heat problems can't capture. Here you find Poisson&apos;s ratio from the band, guess what holding a plate in z does, then change the material yourself.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/WP-Kl2pfd6U" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. A rubber band</h2>
+<p>A band 100 mm long and 6 mm wide is stretched to 110 mm, and its width drops to 5.7 mm. Poisson&apos;s ratio is how much it narrows per unit of stretch (with a minus sign, so it comes out positive). What is it?</p>
+<div data-fea="quiz" data-config='{"answer":"C",
+ "options":[{"id":"A","text":"0.05"},{"id":"B","text":"0.3"},{"id":"C","text":"0.5"},{"id":"D","text":"0.1"}],
+ "explain":{"A":"0.05 is the narrowing strain itself, 0.3 mm out of 6 mm. Divide it by the stretch, 0.1.",
+  "B":"0.3 mm is how much narrower it got, not a ratio. The ratio of strains is 0.05 ÷ 0.1.",
+  "C":"The stretch is 10 ÷ 100 = 0.1, the narrowing is −0.3 ÷ 6 = −0.05, so Poisson&apos;s ratio is 0.05 ÷ 0.1 = 0.5. Rubber barely changes volume; the aluminum in this episode is 0.33.",
+  "D":"0.1 is the stretch, 10 mm out of 100. Poisson&apos;s ratio compares the narrowing with it."},
+ "after":"That narrowing is what links x and y in the D matrix."}'></div>
+
+<h2>2. Guess first</h2>
+<p>An aluminum plate 40 mm long, E = 70 000 MPa, Poisson&apos;s ratio 0.33, pulled in x with 70 MPa and nothing in y. As a thin plate (plane stress) its right side moves 0.04 mm. Now make it plane strain: long in z, with both ends held so it can&apos;t grow or shrink in z. How far does the right side move?</p>
+<div data-fea="quiz" data-config='{"answer":"C",
+ "options":[{"id":"A","text":"still 0.04 mm"},{"id":"B","text":"more than 0.04 mm"},{"id":"C","text":"less than 0.04 mm"}],
+ "explain":{"A":"The x pull and E didn&apos;t change, but the stretch doesn&apos;t depend only on the x stress. Holding z needs a z stress of 0.33 × 70 = 23.1 MPa, and that counts too.",
+  "B":"Half right: there really is an extra force in z. But it pulls in z, and by the Poisson effect that makes x shrink, so the stretch gets smaller.",
+  "C":"(70 − 0.33 × 23.1) ÷ 70 000 = 0.000891, times 40 mm is 0.0356 mm. More constraint makes it stiffer, through the Poisson effect: with Poisson&apos;s ratio 0 the two cases are the same."},
+ "after":"Try it below, and set Poisson&apos;s ratio to 0."}'></div>
+
+<h2>3. Change the material</h2>
+<p>The same plate, with the hand formulas of the episode. Switch between the two cases and move Poisson&apos;s ratio; the outline is magnified 200 times.</p>
+<div data-fea="elastic" data-config='{"E":70000,"L":40,"H":20,"sx":70,"nu":0.33,"mag":200}'></div>
+<p>In the course container the program gets the same numbers on a tidy mesh and on a messy one (smallest angle 12.7°): right side 0.040000 mm, every triangle at 70.000 MPa, within 10<sup>−12</sup> mm of the hand calculation. This is the patch test.</p>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>Strain is how much something is stretched, per unit length; stress is force per square millimeter (MPa). The spring of episode 1 is k = E A / L.</li>
+  <li>Elasticity is not two heat problems side by side: the Poisson effect links x and y, and the D matrix that turns strain into stress has cells that couple them. Plane stress and plane strain need different D.</li>
+  <li>In the program each node now holds two numbers: the triangle&apos;s small table grows from 3 × 3 to 6 × 6, and the 45-node plate has 90 unknowns.</li>
+</ul>
+
+<h2>Run it yourself</h2>
+<p>One script works through the rubber band, prints D and one triangle&apos;s strain table and small table, then compares the plate with the hand calculation on a tidy mesh, a messy mesh and in plane strain, with one PASS line each.</p>
+<pre><code>python3 elastic_e11.py                 # all four parts, about a second
+python3 elastic_e11.py --part plate    # the three plate cases (the run in the video)
+python3 elastic_e11.py --part plate --nu 0    # the exercise below</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/finite-elements/E11">Code and README on GitHub</a></p>
+<details><summary>Exercise: set Poisson&apos;s ratio to 0. Guess first: how far do the top edge and the right edge move, and how do the two plane cases compare?</summary>
+<p>The top edge doesn&apos;t move at all (0.000000 mm), and the right edge still moves 0.040000 mm: with Poisson&apos;s ratio 0 the plate doesn&apos;t narrow when stretched, and the plane stress and plane strain D become the same.</p>
+</details>
+
+<nav class="pager"><a href="../E10/">← How long does a chip take to heat up?</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><a href="../S1/">Nonlinear FEM: is one solve still enough? →</a></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/finite-elements/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/fea.js"></script>
+</body>
+</html>

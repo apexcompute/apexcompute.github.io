@@ -53,5 +53,10 @@
   "title": "Nonlinear FEM: is one solve still enough?",
   "lead": "The 4 cm rod from episode 3, both ends at 20 °C, now with 320 W of heat and a material that conducts worse the hotter it gets. Solved once with the room-temperature conductivity, the middle reaches 126.7 °C; the real answer for this model is 148.8 °C. The conductivity depends on the temperature you are solving for. Guess what Newton does from a bad start, then start it anywhere yourself. This episode is optional; later episodes don't depend on it.",
   "video": "https://youtu.be/GD-rlKGlns4"
+ },
+ "E11": {
+  "title": "From heat to elasticity: just double the unknowns?",
+  "lead": "For ten episodes every point held one number, a temperature. Now each point moves: a small arrow, two numbers in a plane. Is elasticity just two heat problems side by side? Pull a rubber band and it gets narrower, which two heat problems can't capture. Here you find Poisson&apos;s ratio from the band, guess what holding a plate in z does, then change the material yourself.",
+  "video": "https://youtu.be/WP-Kl2pfd6U"
  }
 }
