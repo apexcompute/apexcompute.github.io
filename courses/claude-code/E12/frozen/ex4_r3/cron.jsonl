@@ -1,0 +1,40 @@
+{"ev": "start", "file": null, "t": 1794991723.348, "clock": "2026-11-18T08:48:43.347"}
+{"ev": "turn_begin", "kind": "user", "t": 1794991723.348, "clock": "2026-11-18T08:48:43.348"}
+{"ev": "tick", "minute": "2026-11-18 08:48", "t": 1794991724.349, "clock": "2026-11-18T08:48:44.348", "agent_busy": true}
+{"ev": "saved", "jobs": [{"id": "cron_d48d6a1a", "cron": "* * * * *", "prompt": "run date", "recurring": true, "durable": true, "pending_delivery": false, "last_fired": null}], "t": 1794991725.098, "clock": "2026-11-18T08:48:45.097"}
+{"ev": "scheduled", "job": "cron_d48d6a1a", "cron": "* * * * *", "prompt": "run date", "recurring": true, "durable": true, "t": 1794991725.098, "clock": "2026-11-18T08:48:45.098"}
+{"ev": "match", "job": "cron_d48d6a1a", "minute": "2026-11-18 08:48", "moment": "2026-11-18T08:48:45.348", "t": 1794991725.349, "clock": "2026-11-18T08:48:45.348"}
+{"ev": "saved", "jobs": [{"id": "cron_d48d6a1a", "cron": "* * * * *", "prompt": "run date", "recurring": true, "durable": true, "pending_delivery": true, "last_fired": "2026-11-18 08:48"}], "t": 1794991725.349, "clock": "2026-11-18T08:48:45.349"}
+{"ev": "due", "job": "cron_d48d6a1a", "minute": "2026-11-18 08:48", "agent_busy": true, "queue": ["cron_d48d6a1a"], "t": 1794991725.349, "clock": "2026-11-18T08:48:45.349"}
+{"ev": "turn_end", "kind": "user", "t": 1794991726.155, "clock": "2026-11-18T08:48:46.155"}
+{"ev": "wait_begin", "k": 2, "mode": "at", "minute_mod": 1, "minute_rem": 0, "second": 50.0, "t": 1794991726.155, "clock": "2026-11-18T08:48:46.155"}
+{"ev": "turn_begin", "kind": "scheduled", "t": 1794991726.351, "clock": "2026-11-18T08:48:46.351"}
+{"ev": "delivered", "jobs": ["cron_d48d6a1a"], "waited": {"cron_d48d6a1a": 1.0}, "t": 1794991726.351, "clock": "2026-11-18T08:48:46.351"}
+{"ev": "saved", "jobs": [{"id": "cron_d48d6a1a", "cron": "* * * * *", "prompt": "run date", "recurring": true, "durable": true, "pending_delivery": false, "last_fired": "2026-11-18 08:48"}], "t": 1794991727.77, "clock": "2026-11-18T08:48:47.770"}
+{"ev": "acked", "jobs": ["cron_d48d6a1a"], "after": {"cron_d48d6a1a": false}, "t": 1794991727.77, "clock": "2026-11-18T08:48:47.770"}
+{"ev": "turn_end", "kind": "scheduled", "t": 1794991728.806, "clock": "2026-11-18T08:48:48.805"}
+{"ev": "wait_end", "k": 2, "waited": 3.6, "t": 1794991729.762, "clock": "2026-11-18T08:48:49.761"}
+{"ev": "turn_begin", "kind": "user", "t": 1794991729.762, "clock": "2026-11-18T08:48:49.761"}
+{"ev": "tick", "minute": "2026-11-18 08:49", "t": 1794991740.353, "clock": "2026-11-18T08:49:00.353", "agent_busy": true}
+{"ev": "match", "job": "cron_d48d6a1a", "minute": "2026-11-18 08:49", "moment": "2026-11-18T08:49:00.353", "t": 1794991740.353, "clock": "2026-11-18T08:49:00.353"}
+{"ev": "saved", "jobs": [{"id": "cron_d48d6a1a", "cron": "* * * * *", "prompt": "run date", "recurring": true, "durable": true, "pending_delivery": true, "last_fired": "2026-11-18 08:49"}], "t": 1794991740.354, "clock": "2026-11-18T08:49:00.353"}
+{"ev": "due", "job": "cron_d48d6a1a", "minute": "2026-11-18 08:49", "agent_busy": true, "queue": ["cron_d48d6a1a"], "t": 1794991740.354, "clock": "2026-11-18T08:49:00.353"}
+{"ev": "tick", "minute": "2026-11-18 08:50", "t": 1794991800.368, "clock": "2026-11-18T08:50:00.368", "agent_busy": true}
+{"ev": "skip_pending", "job": "cron_d48d6a1a", "minute": "2026-11-18 08:50", "t": 1794991800.368, "clock": "2026-11-18T08:50:00.368"}
+{"ev": "turn_end", "kind": "user", "t": 1794991831.98, "clock": "2026-11-18T08:50:31.979"}
+{"ev": "wait_begin", "k": 3, "mode": "until-delivered", "need": 1, "cap": 180.0, "settle": 2.5, "acks_before": 1, "t": 1794991831.98, "clock": "2026-11-18T08:50:31.979"}
+{"ev": "turn_begin", "kind": "scheduled", "t": 1794991832.101, "clock": "2026-11-18T08:50:32.100"}
+{"ev": "delivered", "jobs": ["cron_d48d6a1a"], "waited": {"cron_d48d6a1a": 91.75}, "t": 1794991832.101, "clock": "2026-11-18T08:50:32.101"}
+{"ev": "saved", "jobs": [{"id": "cron_d48d6a1a", "cron": "* * * * *", "prompt": "run date", "recurring": true, "durable": true, "pending_delivery": false, "last_fired": "2026-11-18 08:49"}], "t": 1794991833.628, "clock": "2026-11-18T08:50:33.627"}
+{"ev": "acked", "jobs": ["cron_d48d6a1a"], "after": {"cron_d48d6a1a": false}, "t": 1794991833.628, "clock": "2026-11-18T08:50:33.627"}
+{"ev": "match", "job": "cron_d48d6a1a", "minute": "2026-11-18 08:50", "moment": "2026-11-18T08:50:34.376", "t": 1794991834.377, "clock": "2026-11-18T08:50:34.376"}
+{"ev": "saved", "jobs": [{"id": "cron_d48d6a1a", "cron": "* * * * *", "prompt": "run date", "recurring": true, "durable": true, "pending_delivery": true, "last_fired": "2026-11-18 08:50"}], "t": 1794991834.377, "clock": "2026-11-18T08:50:34.377"}
+{"ev": "due", "job": "cron_d48d6a1a", "minute": "2026-11-18 08:50", "agent_busy": true, "queue": ["cron_d48d6a1a"], "t": 1794991834.377, "clock": "2026-11-18T08:50:34.377"}
+{"ev": "turn_end", "kind": "scheduled", "t": 1794991834.983, "clock": "2026-11-18T08:50:34.982"}
+{"ev": "turn_begin", "kind": "scheduled", "t": 1794991835.183, "clock": "2026-11-18T08:50:35.182"}
+{"ev": "delivered", "jobs": ["cron_d48d6a1a"], "waited": {"cron_d48d6a1a": 0.81}, "t": 1794991835.183, "clock": "2026-11-18T08:50:35.182"}
+{"ev": "saved", "jobs": [{"id": "cron_d48d6a1a", "cron": "* * * * *", "prompt": "run date", "recurring": true, "durable": true, "pending_delivery": false, "last_fired": "2026-11-18 08:50"}], "t": 1794991836.559, "clock": "2026-11-18T08:50:36.559"}
+{"ev": "acked", "jobs": ["cron_d48d6a1a"], "after": {"cron_d48d6a1a": false}, "t": 1794991836.559, "clock": "2026-11-18T08:50:36.559"}
+{"ev": "turn_end", "kind": "scheduled", "t": 1794991838.864, "clock": "2026-11-18T08:50:38.863"}
+{"ev": "wait_end", "k": 3, "waited": 9.6, "reached": true, "acks": 2, "t": 1794991841.588, "clock": "2026-11-18T08:50:41.588"}
+{"ev": "exit", "jobs_in_memory": ["cron_d48d6a1a '* * * * *' pending=False last_fired=2026-11-18 08:50"], "queue": [], "file": [{"id": "cron_d48d6a1a", "cron": "* * * * *", "prompt": "run date", "recurring": true, "durable": true, "pending_delivery": false, "last_fired": "2026-11-18 08:50"}], "model_calls": 10, "t": 1794991841.589, "clock": "2026-11-18T08:50:41.588"}

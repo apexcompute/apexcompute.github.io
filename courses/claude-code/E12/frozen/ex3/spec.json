@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "List all cron jobs."
+ ],
+ "approvals": [],
+ "code": "/course/ext/cron_probe.py",
+ "verbose": true,
+ "argv": [
+  "--until-delivered=2:1:150:2.5",
+  "--max-calls=20"
+ ],
+ "max_calls": 20,
+ "ext": "cron_ext/cron_probe.py"
+}

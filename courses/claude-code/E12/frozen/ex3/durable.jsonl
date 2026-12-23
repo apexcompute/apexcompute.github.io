@@ -1,0 +1,2 @@
+{"t": 1794991200.328, "clock": "2026-11-18T08:40:00.327", "jobs": [{"id": "cron_f57149d9", "cron": "*/2 * * * *", "prompt": "run date", "recurring": true, "durable": true, "pending_delivery": true, "last_fired": "2026-11-18 08:40"}]}
+{"t": 1794991201.389, "clock": "2026-11-18T08:40:01.388", "jobs": [{"id": "cron_f57149d9", "cron": "*/2 * * * *", "prompt": "run date", "recurring": true, "durable": true, "pending_delivery": false, "last_fired": "2026-11-18 08:40"}]}

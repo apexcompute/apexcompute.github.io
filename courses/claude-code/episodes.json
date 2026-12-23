@@ -53,5 +53,10 @@
   "title": "Background task running. What does the agent do?",
   "lead": "A check takes about half a minute. Chapter 11 of learn-claude-code lets the model hand a slow command to the background and keep going: the tool call gets a placeholder at once, and the real result comes back later as a notification. We asked for the check in the background and a docstring on every function meanwhile. The docstrings were done after about 3 seconds. Here is what it did with the rest, and what the notification said.",
   "video": "https://youtu.be/J7tCgGCZsvo"
+ },
+ "E12": {
+  "title": "Nobody typed it. Who told the agent to run?",
+  "lead": "Near the end of the messages sent to the model sits a user message nobody typed: [Scheduled] run date. The model followed it and ran date. Chapter 12 of learn-claude-code adds a scheduler: a thread that watches the clock, a queue, and a file that keeps jobs across a restart. Here is when a job really comes due, what happens when the agent is busy, and what survives a restart.",
+  "video": "https://youtu.be/7cZsPccBgHc"
  }
 }

@@ -1,0 +1,6 @@
+# E12 example 5: only when and what, nothing about restarts. Does the model pass durable to schedule_cron? Is the job in
+# the file afterwards? 09:00 every day (the container clock is UTC), so it does not come due in this run; it exits after.
+chapter: s12_cron_scheduler
+ext: ../cron_ext/cron_probe.py
+argv: ["--max-calls=10"]
+inputs: ["Run python3 -m pytest every morning at nine."]

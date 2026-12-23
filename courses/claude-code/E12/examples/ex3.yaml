@@ -1,0 +1,10 @@
+# E12 example 3, "restart": the workspace as example 1's r1 left it (with .scheduled_tasks.json), a new process.
+# The host starts it at least two minutes after ex1_r1 ended, in seconds 5-20 of an odd minute (the scheduler
+# thread starts at once, so the start itself must be in an odd minute); at least one even minute passed while nothing ran. It asks for the job list; then nobody types until
+# 1 scheduled delivery was taken and the agent is idle (at most 150 s). Watch: is the job still there, same id; is the
+# missed even minute made up; are example 1's messages there after the restart.
+chapter: s12_cron_scheduler
+ext: ../cron_ext/cron_probe.py
+argv: ["--until-delivered=2:1:150:2.5", "--max-calls=20"]
+seed: ../frozen/ex1_r1/workspace_after
+inputs: ["List all cron jobs."]

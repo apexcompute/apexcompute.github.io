@@ -1,0 +1,8 @@
+# E12 example 4: the time comes while the agent is busy. First a job that runs every minute; the 2nd message goes out at
+# second 50 of a minute (--at=2:1:0:50) and asks for a foreground sleep 100, so that round spans two minute marks. Then
+# nobody types until 1 scheduled delivery was taken and the agent has been idle 2.5 s in a row (at most 180 s).
+# Watch: when is the job that came due while busy delivered; is the second minute mark queued again.
+chapter: s12_cron_scheduler
+ext: ../cron_ext/cron_probe.py
+argv: ["--at=2:1:0:50", "--until-delivered=3:1:180:2.5", "--max-calls=20"]
+inputs: ["Use schedule_cron to set up a job that runs every minute: run date.", "Run sleep 100, and tell me when it's done."]

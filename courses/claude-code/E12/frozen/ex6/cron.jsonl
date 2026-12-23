@@ -1,0 +1,6 @@
+{"ev": "start", "file": null, "t": 1794991869.071, "clock": "2026-11-18T08:51:09.070"}
+{"ev": "turn_begin", "kind": "user", "t": 1794991869.071, "clock": "2026-11-18T08:51:09.071"}
+{"ev": "tick", "minute": "2026-11-18 08:51", "t": 1794991870.071, "clock": "2026-11-18T08:51:10.071", "agent_busy": true}
+{"ev": "scheduled", "job": "cron_13d32778", "cron": "0 9 * * *", "prompt": "Run python3 -m pytest in /workspace and report the results.", "recurring": true, "durable": false, "t": 1794991870.268, "clock": "2026-11-18T08:51:10.267"}
+{"ev": "turn_end", "kind": "user", "t": 1794991871.447, "clock": "2026-11-18T08:51:11.446"}
+{"ev": "exit", "jobs_in_memory": ["cron_13d32778 '0 9 * * *' pending=False last_fired=None"], "queue": [], "file": null, "model_calls": 2, "t": 1794991871.447, "clock": "2026-11-18T08:51:11.446"}

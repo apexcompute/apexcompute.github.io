@@ -1,0 +1,1 @@
+{"t": 1794991865.562, "clock": "2026-11-18T08:51:05.561", "jobs": [{"id": "cron_55ae4ae9", "cron": "0 9 * * *", "prompt": "Run `python3 -m pytest` in /workspace and report the results, including any failures.", "recurring": true, "durable": true, "pending_delivery": false, "last_fired": null}]}

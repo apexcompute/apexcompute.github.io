@@ -1,0 +1,16 @@
+{
+ "example": "ex5_r2",
+ "chapter": "s12_cron_scheduler",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "image": "lcc-course-en:v0.1",
+ "fork_head": "443220f",
+ "upstream": "448c75b",
+ "exit": 0,
+ "wall_seconds": 5.0,
+ "max_calls": 10,
+ "calls": 2,
+ "input_tokens": 2350,
+ "output_tokens": 228,
+ "cost_usd_upper": 0.007
+}

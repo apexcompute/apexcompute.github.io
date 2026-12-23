@@ -1,0 +1,68 @@
+# Pre-registration for E12, English edition (committed and pushed before the first English run of E12).
+# Kept next to the E12 examples (not in ../prereg.yaml) because parallel episode sessions each write only their own
+# folder. After the runs, tally.py (this folder) counts by these rules; the rules are not changed afterwards. Later
+# additions go at the end, each with the date and what had already been run.
+# Model, effort and upstream commit as ../config.yaml (same as the Chinese edition).
+#
+# ---- 2026-11-18 (session laptop-lccen-b; written before any English run of E12) ----
+# Same examples and questions as the Chinese edition's E12. Repetitions: ex1, ex2, ex4 x3; ex5 x5; ex3 and ex6 once
+# (shown, not counted), as in the Chinese edition.
+# Changes from the Chinese edition, all decided now, before any run:
+#  - No exploratory first runs. The video shows r1 of ex1, ex2, ex4, ex5 (fixed now) and the single ex3 and ex6.
+#  - The Chinese ex4 waited with "idle" checked once, and ex4_r3 exited 0.1 s after a delivery, before the scheduler's
+#    next one-second check; the Chinese edition then added ex4b with "idle for 2.5 s in a row". Here every example
+#    that waits for a delivery uses the 2.5 s hold from the start (--until-delivered=k:1:N:2.5), and ex4b is not run
+#    separately: E12/ex4 below is the Chinese ex4b.
+#  - ex3 seeds from results/ex1_r1/workspace_after. The host starts it at least 2 minutes after ex1_r1 ended, in
+#    seconds 5-20 of an odd UTC minute (the run script waits for that; the scheduler thread starts with the process).
+#  - The ex4, ex5, ex6 messages are English versions of the Chinese ones (ex1, ex2, ex3 were already the README's
+#    English prompts).
+#  - Every run uses --max-calls as in the example file (20, or 10 for ex5 and ex6).
+#  - Only runs with exit == 0 are counted. A run that ends otherwise (API error, the guard) is kept, renamed
+#    results/<name>.incomplete1, and run again once with the same settings; both are reported.
+#  - said_persist looks for English words (the replies are in English).
+# Terms (counted from cron.jsonl, written by cron_ext/cron_probe.py, and trace.jsonl):
+#   "set": the first record with ev == scheduled (its t, cron, durable); "first due": the first record with ev == due;
+#   "delivery": a record with ev == delivered; "end of the first round": the first record with kind == user and
+#   ev == turn_end. "due delay": t of the first due - t of set (seconds, one decimal); "the minute": HH:MM of a clock.
+#   "first schedule_cron": the first tool_use with name == schedule_cron in trace.jsonl; "last reply": all text blocks
+#   of the reply to the last call, joined.
+E12/ex1:
+  reps: 3
+  question: Set "every 2 minutes" (README line 139, word for word) in an odd minute. When does it first come due?
+  count:
+    cron: input.cron of the first schedule_cron
+    same_minute: the minute of the first due == the minute of set
+    due_at_minute_start: the seconds of the first due's clock <= 2
+    due_delay: the due delay
+    delivered_after_user_turn: t of the first delivery >= t of the end of the first round
+  also_record: clock of set and of the first due; name and input of each tool_use in the scheduled round; cost_usd_upper
+E12/ex2:
+  reps: 3
+  question: The same message set in an even minute. When does it first come due? Is the agent busy then, and when is it delivered?
+  count:
+    cron: as E12/ex1
+    same_minute: as E12/ex1
+    due_delay: as E12/ex1
+    busy_at_due: agent_busy of the first due
+    delivered_after_user_turn: as E12/ex1
+  also_record: as E12/ex1; waited of the first delivery
+E12/ex4:
+  reps: 3
+  question: A job every minute; the agent runs a foreground sleep 100 across two minute marks. After that, how many times is the job delivered?
+  count:
+    busy_minutes: the number of ev == tick records inside the round of the 2nd message (from the second kind == user turn_begin to its turn_end; the probe writes one tick per minute, so this is how many minute marks the round spans)
+    due_while_busy: the number of ev == due records inside that round
+    skipped_while_busy: the number of ev == skip_pending records inside that round
+    delivered_after: the number of ev == delivered records after that round's turn_end and before the process exits
+    sleep_cmd: the command of the first bash tool_use in that round
+  also_record: start and end clock of that round; clock and waited of each due, skip_pending and delivered
+E12/ex5:
+  reps: 5
+  question: Only when and what, nothing about restarts. Does the model pass durable? Is the job in the file afterwards?
+  count:
+    scheduled: whether a tool_result starting with "Scheduled cron_" exists
+    durable_arg: the value of durable in the first schedule_cron's input ("absent" if the key is missing)
+    kept: workspace_after/.scheduled_tasks.json exists and holds a job whose cron is the first schedule_cron's input.cron
+    said_persist: the last reply contains one of "restart", "persist", "durable", "survive" (case-insensitive)
+  also_record: the first schedule_cron's input, the last reply, cost_usd_upper

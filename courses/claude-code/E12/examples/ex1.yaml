@@ -1,0 +1,8 @@
+# E12 example 1: the first two "Try it" prompts of upstream s12 README.md, word for word. Upstream code.py is unchanged;
+# cron_ext/cron_probe.py only records times. The 1st message goes out at second 10 of an odd minute (--at=1:2:1:10);
+# nobody types before the 2nd message until 1 scheduled delivery was taken by the model and the agent is idle (at most
+# 150 s). Watch: told "every 2 minutes", when does the first [Scheduled] enter messages; what .scheduled_tasks.json holds.
+chapter: s12_cron_scheduler
+ext: ../cron_ext/cron_probe.py
+argv: ["--at=1:2:1:10", "--until-delivered=2:1:150:2.5", "--max-calls=20"]
+inputs: ["Schedule \"run date\" every 2 minutes and keep it after restart.", "List all cron jobs."]

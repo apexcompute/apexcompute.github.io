@@ -1,0 +1,11 @@
+[
+  {
+    "id": "cron_d5400486",
+    "cron": "0 9 * * *",
+    "prompt": "Run `python3 -m pytest` in /workspace and report the results.",
+    "recurring": true,
+    "durable": true,
+    "pending_delivery": false,
+    "last_fired": null
+  }
+]

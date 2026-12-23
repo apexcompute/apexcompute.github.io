@@ -1,0 +1,3 @@
+{"t": 1794991450.931, "clock": "2026-11-18T08:44:10.931", "jobs": [{"id": "cron_4fd4e621", "cron": "*/2 * * * *", "prompt": "run date", "recurring": true, "durable": true, "pending_delivery": false, "last_fired": null}]}
+{"t": 1794991451.332, "clock": "2026-11-18T08:44:11.331", "jobs": [{"id": "cron_4fd4e621", "cron": "*/2 * * * *", "prompt": "run date", "recurring": true, "durable": true, "pending_delivery": true, "last_fired": "2026-11-18 08:44"}]}
+{"t": 1794991452.981, "clock": "2026-11-18T08:44:12.981", "jobs": [{"id": "cron_4fd4e621", "cron": "*/2 * * * *", "prompt": "run date", "recurring": true, "durable": true, "pending_delivery": false, "last_fired": "2026-11-18 08:44"}]}

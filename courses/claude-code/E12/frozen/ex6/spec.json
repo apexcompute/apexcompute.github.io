@@ -1,0 +1,15 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "Run python3 -m pytest every morning at nine, only for this session. Drop it when the program closes."
+ ],
+ "approvals": [],
+ "code": "/course/ext/cron_probe.py",
+ "verbose": true,
+ "argv": [
+  "--max-calls=10"
+ ],
+ "max_calls": 10,
+ "ext": "cron_ext/cron_probe.py"
+}

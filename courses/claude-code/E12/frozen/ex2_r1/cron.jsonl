@@ -1,0 +1,21 @@
+{"ev": "start", "file": null, "t": 1794991207.802, "clock": "2026-11-18T08:40:07.801"}
+{"ev": "wait_begin", "k": 1, "mode": "at", "minute_mod": 2, "minute_rem": 0, "second": 10.0, "t": 1794991207.802, "clock": "2026-11-18T08:40:07.802"}
+{"ev": "tick", "minute": "2026-11-18 08:40", "t": 1794991208.802, "clock": "2026-11-18T08:40:08.802", "agent_busy": false}
+{"ev": "wait_end", "k": 1, "waited": 1.9, "t": 1794991209.705, "clock": "2026-11-18T08:40:09.705"}
+{"ev": "turn_begin", "kind": "user", "t": 1794991209.706, "clock": "2026-11-18T08:40:09.705"}
+{"ev": "saved", "jobs": [{"id": "cron_262ddd8f", "cron": "*/2 * * * *", "prompt": "run date", "recurring": true, "durable": true, "pending_delivery": false, "last_fired": null}], "t": 1794991210.835, "clock": "2026-11-18T08:40:10.834"}
+{"ev": "scheduled", "job": "cron_262ddd8f", "cron": "*/2 * * * *", "prompt": "run date", "recurring": true, "durable": true, "t": 1794991210.835, "clock": "2026-11-18T08:40:10.834"}
+{"ev": "match", "job": "cron_262ddd8f", "minute": "2026-11-18 08:40", "moment": "2026-11-18T08:40:11.802", "t": 1794991211.803, "clock": "2026-11-18T08:40:11.802"}
+{"ev": "saved", "jobs": [{"id": "cron_262ddd8f", "cron": "*/2 * * * *", "prompt": "run date", "recurring": true, "durable": true, "pending_delivery": true, "last_fired": "2026-11-18 08:40"}], "t": 1794991211.803, "clock": "2026-11-18T08:40:11.803"}
+{"ev": "due", "job": "cron_262ddd8f", "minute": "2026-11-18 08:40", "agent_busy": true, "queue": ["cron_262ddd8f"], "t": 1794991211.803, "clock": "2026-11-18T08:40:11.803"}
+{"ev": "turn_end", "kind": "user", "t": 1794991211.937, "clock": "2026-11-18T08:40:11.937"}
+{"ev": "wait_begin", "k": 2, "mode": "until-delivered", "need": 1, "cap": 150.0, "settle": 2.5, "acks_before": 0, "t": 1794991211.938, "clock": "2026-11-18T08:40:11.937"}
+{"ev": "turn_begin", "kind": "scheduled", "t": 1794991212.005, "clock": "2026-11-18T08:40:12.005"}
+{"ev": "delivered", "jobs": ["cron_262ddd8f"], "waited": {"cron_262ddd8f": 0.2}, "t": 1794991212.006, "clock": "2026-11-18T08:40:12.005"}
+{"ev": "saved", "jobs": [{"id": "cron_262ddd8f", "cron": "*/2 * * * *", "prompt": "run date", "recurring": true, "durable": true, "pending_delivery": false, "last_fired": "2026-11-18 08:40"}], "t": 1794991212.761, "clock": "2026-11-18T08:40:12.760"}
+{"ev": "acked", "jobs": ["cron_262ddd8f"], "after": {"cron_262ddd8f": false}, "t": 1794991212.761, "clock": "2026-11-18T08:40:12.760"}
+{"ev": "turn_end", "kind": "scheduled", "t": 1794991213.418, "clock": "2026-11-18T08:40:13.418"}
+{"ev": "wait_end", "k": 2, "waited": 4.2, "reached": true, "acks": 1, "t": 1794991216.14, "clock": "2026-11-18T08:40:16.140"}
+{"ev": "turn_begin", "kind": "user", "t": 1794991216.14, "clock": "2026-11-18T08:40:16.140"}
+{"ev": "turn_end", "kind": "user", "t": 1794991217.544, "clock": "2026-11-18T08:40:17.543"}
+{"ev": "exit", "jobs_in_memory": ["cron_262ddd8f '*/2 * * * *' pending=False last_fired=2026-11-18 08:40"], "queue": [], "file": [{"id": "cron_262ddd8f", "cron": "*/2 * * * *", "prompt": "run date", "recurring": true, "durable": true, "pending_delivery": false, "last_fired": "2026-11-18 08:40"}], "model_calls": 6, "t": 1794991217.544, "clock": "2026-11-18T08:40:17.544"}

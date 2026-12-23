@@ -1,0 +1,6 @@
+# E12 example 6: the same job as example 5, said to last only for this session. Control: with durable false, is
+# .scheduled_tasks.json written?
+chapter: s12_cron_scheduler
+ext: ../cron_ext/cron_probe.py
+argv: ["--max-calls=10"]
+inputs: ["Run python3 -m pytest every morning at nine, only for this session. Drop it when the program closes."]

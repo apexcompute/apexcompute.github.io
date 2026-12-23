@@ -1,0 +1,7 @@
+{"ev": "start", "file": null, "t": 1794991864.281, "clock": "2026-11-18T08:51:04.281"}
+{"ev": "turn_begin", "kind": "user", "t": 1794991864.282, "clock": "2026-11-18T08:51:04.282"}
+{"ev": "tick", "minute": "2026-11-18 08:51", "t": 1794991865.282, "clock": "2026-11-18T08:51:05.281", "agent_busy": true}
+{"ev": "saved", "jobs": [{"id": "cron_55ae4ae9", "cron": "0 9 * * *", "prompt": "Run `python3 -m pytest` in /workspace and report the results, including any failures.", "recurring": true, "durable": true, "pending_delivery": false, "last_fired": null}], "t": 1794991865.562, "clock": "2026-11-18T08:51:05.561"}
+{"ev": "scheduled", "job": "cron_55ae4ae9", "cron": "0 9 * * *", "prompt": "Run `python3 -m pytest` in /workspace and report the results, including any failures.", "recurring": true, "durable": true, "t": 1794991865.562, "clock": "2026-11-18T08:51:05.561"}
+{"ev": "turn_end", "kind": "user", "t": 1794991866.536, "clock": "2026-11-18T08:51:06.535"}
+{"ev": "exit", "jobs_in_memory": ["cron_55ae4ae9 '0 9 * * *' pending=False last_fired=None"], "queue": [], "file": [{"id": "cron_55ae4ae9", "cron": "0 9 * * *", "prompt": "Run `python3 -m pytest` in /workspace and report the results, including any failures.", "recurring": true, "durable": true, "pending_delivery": false, "last_fired": null}], "model_calls": 2, "t": 1794991866.536, "clock": "2026-11-18T08:51:06.536"}

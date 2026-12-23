@@ -1,0 +1,11 @@
+[
+  {
+    "id": "cron_d48d6a1a",
+    "cron": "* * * * *",
+    "prompt": "run date",
+    "recurring": true,
+    "durable": true,
+    "pending_delivery": false,
+    "last_fired": "2026-11-18 08:50"
+  }
+]

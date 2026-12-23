@@ -1,0 +1,46 @@
+[33m[probe 08:50:44.3] before start_runtime_threads: .scheduled_tasks.json: no file[0m
+s12: Cron Scheduler - run prompts on a local schedule
+Enter a question, press Enter to send. Type q to quit.
+
+[36ms12 >> [0mRun python3 -m pytest every morning at nine.
+[33m[probe 08:50:44.3] user turn (main thread) begins[0m
+[90m[HOOK] UserPromptSubmit: working in /workspace[0m
+[1m=== verbose mode ===[0m
+[2mMODEL  = claude-sonnet-5-5 (effort = medium)[0m
+[2mSYSTEM = You are a coding agent at /workspace. Environment: Unix-like: the bash tool runs the system shell. Use tools to solve tasks. Use schedule_cron for work that should start at a future local time.[0m
+[2mTOOLS  = ["bash", "read_file", "write_file", "edit_file", "glob", "schedule_cron", "list_crons", "cancel_cron"][0m
+
+[35m──────────────── Round 1: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Run python3 -m pytest every morning at nine."[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  tool_use: schedule_cron({"cron": "0 9 * * *", "prompt": "Run `python3 -m pytest` in … (132 chars))[0m
+[32m][0m
+[2m(input 1077 tokens, output 146 tokens, 1.2 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+[90m[HOOK] schedule_cron(['0 9 * * *', 'Run `python3 -m pytest` in /workspace and rep)[0m
+[33m[probe 08:50:45.5] wrote .scheduled_tasks.json: cron_95ac439b '0 9 * * *' pending=False last_fired=None[0m
+  [cron] scheduled cron_95ac439b: 0 9 * * * -> Run `python3 -m pytest` in /workspace and report the results
+[33m[probe 08:50:45.5] cron_95ac439b '0 9 * * *' recurring=True durable=True[0m
+[35m──────────────── Round 2: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Run python3 -m pytest every morning at nine."[0m
+[2m  [1] assistant/tool_use: schedule_cron({"cron": "0 9 * * *", "prompt": "Run `python3 -m pytest` in … (132 chars))[0m
+[2m  [2] user/tool_result: "Scheduled cron_95ac439b: 0 9 * * * -> Run `python3 -m pytest… (99 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "end_turn"[0m
+[32mresponse.content = [[0m
+[32m  text: "I've scheduled `python3 -m pytest` to run every day at 9:00 … (229 chars)"[0m
+[32m][0m
+[2m(input 1274 tokens, output 86 tokens, 0.9 s)[0m
+[1mNo tool_use block in the reply → the loop ends, back to waiting for your input[0m
+[90m[HOOK] Stop: session used 1 tool calls[0m
+I've scheduled `python3 -m pytest` to run every day at 9:00 AM local time. The job ID is `cron_95ac439b`. It's durable, so it should persist across restarts. Each morning it will run pytest in `/workspace` and report the results.
+
+[33m[probe 08:50:46.4] user turn (main thread) ends[0m
+[36ms12 >> [0mq
+[33m[probe 08:50:46.4] process exits; jobs in memory: ["cron_95ac439b '0 9 * * *' pending=False last_fired=None"]; cron_queue: empty; .scheduled_tasks.json: cron_95ac439b '0 9 * * *' pending=False last_fired=None[0m

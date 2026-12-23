@@ -1,0 +1,18 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "Use schedule_cron to set up a job that runs every minute: run date.",
+  "Run sleep 100, and tell me when it's done."
+ ],
+ "approvals": [],
+ "code": "/course/ext/cron_probe.py",
+ "verbose": true,
+ "argv": [
+  "--at=2:1:0:50",
+  "--until-delivered=3:1:180:2.5",
+  "--max-calls=20"
+ ],
+ "max_calls": 20,
+ "ext": "cron_ext/cron_probe.py"
+}

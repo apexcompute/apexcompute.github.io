@@ -1,0 +1,6 @@
+# E12 example 2: the same two prompts as example 1; the 1st message goes out at second 10 of an even minute
+# (--at=1:2:0:10). Watch: when is the first time it comes due; is the agent busy then; when is it delivered.
+chapter: s12_cron_scheduler
+ext: ../cron_ext/cron_probe.py
+argv: ["--at=1:2:0:10", "--until-delivered=2:1:150:2.5", "--max-calls=20"]
+inputs: ["Schedule \"run date\" every 2 minutes and keep it after restart.", "List all cron jobs."]

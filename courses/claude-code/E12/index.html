@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nobody typed it. Who told the agent to run? · Learn Claude Code</title>
+<meta name="description" content="Near the end of the messages sent to the model sits a user message nobody typed: [Scheduled] run date. The model followed it and ran date. Chapter 12 of learn-claude-code adds a scheduler: a thread that watches the clock, a queue, and a file that keeps jobs across a restart. Here is when a job really comes due, what happens when the agent is busy, and what survives a restart.">
+<meta property="og:title" content="Nobody typed it. Who told the agent to run?">
+<meta property="og:description" content="Near the end of the messages sent to the model sits a user message nobody typed: [Scheduled] run date. The model followed it and ran date. Chapter 12 of learn-claude-code adds a scheduler: a thread that watches the clock, a queue, and a file that keeps jobs across a restart. Here is when a job really comes due, what happens when the agent is busy, and what survives a restart.">
+<meta property="og:image" content="https://i.ytimg.com/vi/7cZsPccBgHc/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Learn Claude Code</a> · Episode 12</p>
+<h1>Nobody typed it. Who told the agent to run?</h1>
+<p class="lead">Near the end of the messages sent to the model sits a user message nobody typed: <code>[Scheduled] run date</code>. The model followed it and ran <code>date</code>. Chapter 12 of learn-claude-code adds a scheduler: a thread that watches the clock, a queue, and a file that keeps jobs across a restart. Here is when a job really comes due, what happens when the agent is busy, and what survives a restart.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/7cZsPccBgHc" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. One job, minute by minute</h2>
+<p>The first sentence of the README's Try It section, word for word: "Schedule "run date" every 2 minutes and keep it after restart." The model calls <code>schedule_cron</code> with <code>*/2 * * * *</code>, prompt <code>run date</code> and <code>durable: true</code>, and the job is written to a JSON file. Then nobody types. Times are minute:second on the container's clock (run ex1_r1):</p>
+<div class="scroll"><table class="k">
+  <tr><th>time</th><th>what happened</th></tr>
+  <tr><th>33:11.4</th><td>job set; the person's turn ends a second later</td></tr>
+  <tr><th>34:00.9</th><td>the scheduler thread finds minute 34 matching: due; the file now says <code>pending_delivery: true</code></td></tr>
+  <tr><th>34:01.0</th><td>the queue thread takes the lock and starts a scheduled turn; it appends <code>[Scheduled] run date</code> as a user message</td></tr>
+  <tr><th>34:01.8</th><td>the model's first reply arrives: acknowledged, <code>pending_delivery</code> back to false</td></tr>
+</table></div>
+<p>Being due and reaching the model are two steps with a queue between them. The <code>[Scheduled]</code> tag is only a label in front of the prompt, in a message with the role user, the same kind you type.</p>
+
+<h2>2. Guess first: set at minute 40, second 10</h2>
+<p>We run the same sentence again, typed at minute 40, second 10, an even minute. The model sets <code>*/2 * * * *</code> again. You know three things: in the first run, the job set at 33:11 came due right at the start of minute 34; the README's table lists <code>*/5</code> as "every 5 minutes"; the scheduler thread reads the clock once per second.</p>
+<p><b>When does the job first come due?</b></p>
+<ul>
+  <li><b>A</b> 120 seconds after it was set, around minute 42, second 11: "every 2 minutes" is a countdown from now.</li>
+  <li><b>B</b> right at the start of minute 42, the next matching minute, like the first run.</li>
+  <li><b>C</b> at the scheduler thread's next look at the clock, within about a second, because minute 40 itself matches.</li>
+</ul>
+<details><summary>Show the answer</summary>
+<p><b>C.</b> In run 1 the job was set at 40:10.8 and came due at 40:11.8. In the 3 registered runs it came due inside the same minute it was set in, at most 1.0 s later. Each time the agent was still busy with the person's turn, so delivery waited until that turn ended.</p>
+<p>Why: <code>poll_due_jobs</code> asks only whether the current minute matches the expression. <code>*/2</code> in the minute field matches when the minute divided by 2 leaves no remainder. 40 does, 41 doesn't. So in this code "every 2 minutes" means every even minute on the clock, not a countdown. And B isn't wrong for an odd minute: the 3 odd-minute runs all came due at the start of the next even minute, about 49 seconds after they were set.</p>
+</details>
+
+<h2>3. A busy agent, two minute marks</h2>
+<p>A job that runs every minute, then at 44:49.7 we ask for <code>sleep 100</code>. The person's turn holds the lock across two minute marks. Each second the scheduler thread asks three things: does this minute match, has the job already been queued in this minute, is an earlier one still waiting?</p>
+<div class="scroll"><table class="k">
+  <tr><th>time</th><th>match?</th><th>queued this minute?</th><th>one still waiting?</th><th>result</th></tr>
+  <tr><th>45:00.6</th><td>yes</td><td>no</td><td>no</td><td>queued; agent busy, so it waits</td></tr>
+  <tr><th>46:00.6</th><td>yes</td><td>no</td><td>yes, the 45 one</td><td>skipped</td></tr>
+  <tr><th>46:32.3</th><td colspan="4">the busy turn ends; the 45 job is delivered, almost 92 s after it came due, and acknowledged</td></tr>
+  <tr><th>right after</th><td>yes</td><td>no (last fired is 45)</td><td>no</td><td>queued again and delivered</td></tr>
+</table></div>
+<p>So after the busy turn, <code>run date</code> reached the model twice. All 3 registered runs went the same way.</p>
+
+<h2>4. Closed for five minutes</h2>
+<p>The first run's program quit at 34:06.7. We started it again in the same folder at 39:05, so minutes 36 and 38 passed with nothing running. The new program loaded one job with the same ID, <code>cron_f57149d9</code>. It came due next at the start of minute 40; 36 and 38 were not made up. The file holds only the job's fields, not the conversation: the scheduled turn's messages started with this run's question. When we only said "Run python3 -m pytest every morning at nine.", the model set <code>durable: true</code> by itself in all 5 registered runs.</p>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>Nobody types the scheduled message: a clock thread queues the job, and when the agent is idle a user message tagged <code>[Scheduled]</code> is added to the same messages list.</li>
+  <li>The schedule compares the minute on the wall clock with the expression. <code>*/2</code> means even minutes, so a job set in an even minute is due within a second.</li>
+  <li>While the agent is busy, a due job waits, and a later minute is skipped until it is delivered. A restart keeps the job in the file but doesn't replay missed times; the program has to be running.</li>
+</ul>
+
+<h2>Run it yourself, for free</h2>
+<p>No API key needed: the saved runs rebuild every terminal, and <code>check_cron.py</code> plays the scenes on a fake clock with the chapter's own code.</p>
+<pre><code>git clone https://github.com/shareAI-lab/learn-claude-code
+git -C learn-claude-code checkout 448c75b
+cd E12
+python3 -B runner/replay.py frozen/ex1_r1 --check   # rebuilt text == the live terminal
+python3 -B count_runs.py                            # set, due, delay and busy for every run
+python3 -B check_cron.py                            # the fake-clock scenes</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/claude-code/E12">Code and README on GitHub</a></p>
+<details><summary>A question to try: during a scheduled turn, the model wants to run a command with <code>rm</code>, which needs your approval. What happens? Read <code>request_permission</code> near the start of the chapter's code. (We didn't run this one.)</summary>
+<p>From the code: a scheduled turn runs in the queue thread, not the main thread, and <code>request_permission</code> checks that first. It returns <code>Permission denied: scheduled turns cannot request interactive approval</code> without asking anyone, so the command doesn't run and the model gets that sentence as the tool result. Nobody is at the keyboard for a scheduled turn, so the code refuses instead of waiting.</p>
+</details>
+<p class="note">Study log of <a href="https://github.com/shareAI-lab/learn-claude-code">shareAI-lab/learn-claude-code</a> (MIT, Copyright (c) 2024 shareAI Lab). Not affiliated with shareAI Lab or Anthropic.</p>
+
+<nav class="pager"><a href="../E11/">← Background task running. What does the agent do?</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><span class="note">Next episode soon</span></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/claude-code/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/lcc.js"></script>
+</body>
+</html>
