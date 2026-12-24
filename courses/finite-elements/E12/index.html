@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A cantilever beam: how close to beam theory? · Finite Elements from Scratch</title>
+<meta name="description" content="An aluminum strip 100 mm long, 10 mm high and 1 mm thick, welded to a wall at its left end and pushed down with 35 N at its right end. Beam theory says the right end sags 2 mm. Before the program can answer, it needs to know where the beam is held, and three holds are not always enough. Guess first, then try the holds and the meshes yourself.">
+<meta property="og:title" content="A cantilever beam: how close to beam theory?">
+<meta property="og:description" content="An aluminum strip 100 mm long, 10 mm high and 1 mm thick, welded to a wall at its left end and pushed down with 35 N at its right end. Beam theory says the right end sags 2 mm. Before the program can answer, it needs to know where the beam is held, and three holds are not always enough. Guess first, then try the holds and the meshes yourself.">
+<meta property="og:image" content="https://i.ytimg.com/vi/XK4YcKOP9DU/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Finite Elements from Scratch</a> · Episode 12</p>
+<h1>A cantilever beam: how close to beam theory?</h1>
+<p class="lead">An aluminum strip 100 mm long, 10 mm high and 1 mm thick, welded to a wall at its left end and pushed down with 35 N at its right end. Beam theory says the right end sags 2 mm. Before the program can answer, it needs to know where the beam is held, and three holds are not always enough. Guess first, then try the holds and the meshes yourself.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/XK4YcKOP9DU" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. Guess first</h2>
+<p>Held nowhere, the beam can shift right, shift up, or turn, all without any effort, so the program has no unique answer. Three motions, so three holds? Node 1 is the bottom left corner, node 21 the bottom right, node 43 the top left. The first way holds node 1 in x and y and node 21 in y. The second way holds node 1 in x and y and node 43 in y. Which one stops all three motions?</p>
+<div data-fea="quiz" data-config='{"answer":"B",
+ "options":[{"id":"A","text":"both do"},{"id":"B","text":"only the first"},{"id":"C","text":"only the second"},{"id":"D","text":"neither does"}],
+ "explain":{"A":"Both hold three, one for each motion, but the count isn&apos;t enough: a hold must point the way that motion moves.",
+  "B":"Turn the beam a little about node 1: every point moves at right angles to its line from node 1. Node 21 is straight to the right, so it moves up and down, and holding it in y stops the turn. Node 43 is straight above, so it moves sideways, and holding it in y doesn&apos;t.",
+  "C":"All three holds of the second way sit at the wall end, like the weld. But node 43 is held the wrong way: in the turn it moves in x. Holding it in x would work.",
+  "D":"Look again at the first way: node 1 stops both shifts, and node 21 held in y stops the turn. Holding a whole edge is a real cantilever, not the minimum for a unique answer."},
+ "after":"Try the holds below, including a few of your own."}'></div>
+
+<h2>2. Try the holds</h2>
+<p>Pick a way of holding, or tick your own. A small rigid body motion moves every point by a shift plus a turn, so each hold is one condition on three numbers; the figure says which motions are still free.</p>
+<div data-fea="supports" data-config='{"L":100,"H":10,
+ "nodes":[{"id":1,"x":0,"y":0},{"id":21,"x":100,"y":0},{"id":43,"x":0,"y":10}],
+ "ways":[{"name":"first way","hold":["1x","1y","21y"]},{"name":"second way","hold":["1x","1y","43y"]},{"name":"third way","hold":["1x","1y","43x"]},{"name":"nothing held","hold":[]}]}'></div>
+<p>In the course container the episode&apos;s program says the same: the first and third ways stop all three motions and give a unique solution, and for the second way it reports that the beam can still turn about the origin, the bottom left corner.</p>
+
+<h2>3. Refine the mesh</h2>
+<p>With the left edge welded (held in x and y), the program bends the beam on finer and finer meshes. On the coarsest mesh, 1 cell high and 10 long, will the end sag more than beam theory&apos;s 2 mm, or less?</p>
+<div data-fea="quiz" data-config='{"answer":"B",
+ "options":[{"id":"A","text":"more than 2 mm: a coarse mesh is softer"},{"id":"B","text":"less than 2 mm: a coarse mesh is stiffer"}],
+ "explain":{"A":"Many people expect that, but here it&apos;s the other way around: 0.458 mm, only 0.23 of beam theory.",
+  "B":"0.458 mm, less than a quarter of beam theory. A triangle has one strain, the same everywhere inside, so it can&apos;t follow the stretch that changes from top to bottom in bending; to make the bent shape it also has to shear, and that shear stores energy too."},
+ "after":"Move the slider: these are the program&apos;s numbers, mesh by mesh."}'></div>
+<div data-fea="sag" data-config='{"ref":2.0,"rows":[
+ {"mesh":"10 × 1","nodes":22,"tri":0.458,"quad":1.345},
+ {"mesh":"20 × 2","nodes":63,"tri":1.076,"quad":1.784},
+ {"mesh":"40 × 4","nodes":205,"tri":1.649,"quad":1.948},
+ {"mesh":"80 × 8","nodes":729,"tri":1.906,"quad":1.995},
+ {"mesh":"160 × 16","nodes":2737,"tri":1.984,"quad":2.007}]}'></div>
+<p>The four-corner elements (from episode 5, 2 × 2 points) start at 0.67 and reach 0.97 at 4 cells. Their finest mesh gives 2.007 mm, a little over 2: beam theory leaves out the shear deformation (with it, about 2.016), but the gap also includes mesh error, so it only says the two are close.</p>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>Virtual work gives the small table: for every small virtual move, the work of the outside forces equals the work inside, the stresses times the strains. That is where t A B<sup>T</sup> D B comes from.</li>
+  <li>Held nowhere, the big table is 3 equations short: two shifts and a turn cost nothing. Supports remove them, at least three, pointing the right way; more say how the part is really fixed.</li>
+  <li>Coarse linear triangles are too stiff in bending: 0.23 of beam theory on the coarsest mesh, 0.99 on the finest. An independent program, SolidsPy, gets the same 1.649161 mm on the 40 × 4 mesh, which checks the program&apos;s steps but not whether the mesh is fine enough.</li>
+</ul>
+
+<h2>Run it yourself</h2>
+<p>One script works through virtual work on a spring, the three motions when nothing is held, several ways of holding, the refined cantilever, and the comparison with SolidsPy (installed separately).</p>
+<pre><code>python3 cantilever_e12.py                   # the first five parts, about a second
+python3 cantilever_e12.py --part supports   # several ways to hold it (the guess)
+python3 cantilever_e12.py --part beam       # the mesh refined level by level
+python3 cantilever_e12.py --part beam --L 50    # the exercise below</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/finite-elements/E12">Code and README on GitHub</a></p>
+<details><summary>Exercise: make the beam half as long (50 mm). Guess first: what does beam theory&apos;s sag become, and is the finest mesh still below it?</summary>
+<p>Beam theory gives 0.250 mm: half the length, an eighth of the sag. The finest mesh (80 × 16) gives 0.253 mm for triangles and 0.256 mm for four-corner elements, both about 1–2 % above beam theory. The shorter beam has a bigger share of shear deformation, which beam theory leaves out (with it, 0.258 mm). On the coarsest mesh the triangles are still only a quarter of beam theory.</p>
+</details>
+
+<nav class="pager"><a href="../E11/">← From heat to elasticity: just double the unknowns?</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><a href="../S1/">Nonlinear FEM: is one solve still enough? →</a></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/finite-elements/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/fea.js"></script>
+</body>
+</html>

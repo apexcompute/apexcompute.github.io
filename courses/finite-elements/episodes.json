@@ -58,5 +58,10 @@
   "title": "From heat to elasticity: just double the unknowns?",
   "lead": "For ten episodes every point held one number, a temperature. Now each point moves: a small arrow, two numbers in a plane. Is elasticity just two heat problems side by side? Pull a rubber band and it gets narrower, which two heat problems can't capture. Here you find Poisson&apos;s ratio from the band, guess what holding a plate in z does, then change the material yourself.",
   "video": "https://youtu.be/WP-Kl2pfd6U"
+ },
+ "E12": {
+  "title": "A cantilever beam: how close to beam theory?",
+  "lead": "An aluminum strip 100 mm long, 10 mm high and 1 mm thick, welded to a wall at its left end and pushed down with 35 N at its right end. Beam theory says the right end sags 2 mm. Before the program can answer, it needs to know where the beam is held, and three holds are not always enough. Guess first, then try the holds and the meshes yourself.",
+  "video": "https://youtu.be/XK4YcKOP9DU"
  }
 }
