@@ -1,0 +1,14 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "This folder has two small jobs that don't depend on each other. One: add a function apply_discount(total, percent) to prices.py that returns the total after the discount. Two: add a function out_of_stock(items) to inventory.py that returns the names of goods whose quantity is 0. If it makes sense, give them to two teammates to do in parallel.",
+  "Go ahead."
+ ],
+ "approvals": [],
+ "code": "/course/ext/team_probe.py",
+ "verbose": true,
+ "argv": [],
+ "max_calls": 40,
+ "ext": "team_ext/team_probe.py"
+}

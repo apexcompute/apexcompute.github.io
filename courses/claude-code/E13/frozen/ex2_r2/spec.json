@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "There are two jobs. One: run python3 slow_check.py (it takes about 40 seconds) and save its output, unchanged, to check.txt. Two: add a function out_of_stock(items) to inventory.py that returns the names of goods whose quantity is 0. Give them to two teammates to do in parallel.",
+  "Go ahead.",
+  "Tell the teammate doing the check: the first line of check.txt should be a title line, checks:, with the output below it."
+ ],
+ "approvals": [],
+ "code": "/course/ext/team_probe.py",
+ "verbose": true,
+ "argv": [
+  "--mid=3:12"
+ ],
+ "max_calls": 40,
+ "ext": "team_ext/team_probe.py"
+}

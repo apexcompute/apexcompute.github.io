@@ -1,0 +1,9 @@
+{
+  "id": "task_4bfacc96",
+  "subject": "Run slow_check.py and save output to check.txt",
+  "description": "Run python3 slow_check.py (~40s) and save its output unchanged to check.txt",
+  "status": "completed",
+  "owner": "checker",
+  "blockedBy": [],
+  "worktree": null
+}

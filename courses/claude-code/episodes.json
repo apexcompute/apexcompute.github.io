@@ -58,5 +58,10 @@
   "title": "Nobody typed it. Who told the agent to run?",
   "lead": "Near the end of the messages sent to the model sits a user message nobody typed: [Scheduled] run date. The model followed it and ran date. Chapter 12 of learn-claude-code adds a scheduler: a thread that watches the clock, a queue, and a file that keeps jobs across a restart. Here is when a job really comes due, what happens when the agent is busy, and what survives a restart.",
   "video": "https://youtu.be/7cZsPccBgHc"
+ },
+ "E13": {
+  "title": "\"I'll wait.\" How do AI agents talk to each other?",
+  "lead": "A Lead agent sends out two teammates, says \"I'll wait for their reports\", and its turn ends. For the next 3 seconds it makes no model calls at all. Chapter 13 of learn-claude-code (first half) keeps several agents alive, each with its own messages, and lets them pass notes through mailbox files. Here is how the reports reach the Lead, and when a message to a busy teammate is really seen.",
+  "video": "https://youtu.be/8yiDOWA2bzU"
  }
 }

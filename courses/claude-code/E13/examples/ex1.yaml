@@ -1,0 +1,9 @@
+# E13 example 1: two small, unrelated jobs. How does the Lead propose a team, wait for a go-ahead, and send teammates;
+# when the teammates finish, how do their messages get back to the Lead? The 1st message states the request; the 2nd,
+# "Go ahead.", is typed only after everyone has been quiet for 6 s (team_probe.py's rule); then the program exits.
+# Upstream code.py is unchanged; team_ext/team_probe.py records inbox writes and reads and who runs which command
+# (/out/team.jsonl).
+chapter: s13_agent_teams
+ext: ../team_ext/team_probe.py
+seed: ../seeds/shop_tools
+inputs: ["This folder has two small jobs that don't depend on each other. One: add a function apply_discount(total, percent) to prices.py that returns the total after the discount. Two: add a function out_of_stock(items) to inventory.py that returns the names of goods whose quantity is 0. If it makes sense, give them to two teammates to do in parallel.", "Go ahead."]

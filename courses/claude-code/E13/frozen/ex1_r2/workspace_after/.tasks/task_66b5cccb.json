@@ -1,0 +1,9 @@
+{
+  "id": "task_66b5cccb",
+  "subject": "Add apply_discount to prices.py",
+  "description": "Add apply_discount(total, percent) to prices.py returning total after percent discount.",
+  "status": "completed",
+  "owner": "prices",
+  "blockedBy": [],
+  "worktree": null
+}

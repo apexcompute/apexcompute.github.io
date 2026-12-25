@@ -1,0 +1,9 @@
+{
+  "id": "task_5553b3c0",
+  "subject": "Add out_of_stock(items) to inventory.py",
+  "description": "Add function out_of_stock(items) to inventory.py returning names of goods whose quantity is 0. Inspect inventory.py first to match the data format.",
+  "status": "completed",
+  "owner": "Inventory",
+  "blockedBy": [],
+  "worktree": null
+}

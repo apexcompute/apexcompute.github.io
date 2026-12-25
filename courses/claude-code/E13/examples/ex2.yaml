@@ -1,0 +1,8 @@
+# E13 example 2: while one teammate runs a 40-second command, the person asks the Lead to pass it a message. When does
+# that message enter the teammate's messages? The 3rd message does not wait for quiet: it is typed 12 s after the
+# first teammate starts (--mid=3:12).
+chapter: s13_agent_teams
+ext: ../team_ext/team_probe.py
+seed: ../seeds/shop_tools
+argv: ["--mid=3:12"]
+inputs: ["There are two jobs. One: run python3 slow_check.py (it takes about 40 seconds) and save its output, unchanged, to check.txt. Two: add a function out_of_stock(items) to inventory.py that returns the names of goods whose quantity is 0. Give them to two teammates to do in parallel.", "Go ahead.", "Tell the teammate doing the check: the first line of check.txt should be a title line, checks:, with the output below it."]

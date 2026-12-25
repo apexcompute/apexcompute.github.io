@@ -1,0 +1,47 @@
+== 1. The plan gate: teammate alice calls bash('echo hi')
+[hook] bash(['echo hi'])
+✓ plan_gates = not_required
+    → '(ran: echo hi)'
+✓ plan_gates = required
+    → 'Blocked: plan status is required. Submit or revise the plan and wait for approval before changing the workspace.'
+✓ plan_gates = pending
+    → 'Blocked: plan status is pending. Submit or revise the plan and wait for approval before changing the workspace.'
+✓ plan_gates = rejected
+    → 'Blocked: plan status is rejected. Submit or revise the plan and wait for approval before changing the workspace.'
+[hook] bash(['echo hi'])
+✓ plan_gates = approved
+    → '(ran: echo hi)'
+[hook] read_file(['prices.py'])
+✓ plan_gates = pending, read_file('prices.py')
+    → '(read prices.py)'
+
+== 2. Shutdown: the Lead sent bob a shutdown_request (request_id from upstream new_request_id)
+  [protocol] unknown request_id: req_000000
+✓ a reply with an unknown request_id
+    → False
+  [protocol] expected shutdown_response, got plan_approval_response
+✓ the wrong type (plan_approval_response)
+    → False
+  [protocol] req_271590 responder mismatch
+✓ the wrong responder (carol replied)
+    → False
+  [protocol] req_271590 -> approved
+✓ the right reply (bob to lead)
+    → True
+✓   the request's status afterwards
+    → 'approved'
+  [protocol] req_271590 already approved
+✓ the same reply a second time
+    → False
+
+== 3. Plan approval: carol submitted a plan, and the Lead approved it
+✓ the right approval
+    → (True, '[Plan approved] Approved.')
+✓   carol's gate afterwards
+    → 'approved'
+✓ after carol changed tasks, the same approval again
+    → (False, '[Ignored plan response: request mismatch]')
+✓   carol's gate afterwards
+    → 'pending'
+
+16/16 as expected

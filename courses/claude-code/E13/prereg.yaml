@@ -1,0 +1,73 @@
+# Pre-registration for E13, English edition (committed and pushed before the first English run of E13).
+# Kept next to the E13 examples (not in ../prereg.yaml) because parallel episode sessions each write only their own
+# folder. After the runs, tally.py (this folder) counts by these rules; the rules are not changed afterwards. Later
+# additions go at the end, each with the date and what had already been run.
+# Model, effort and upstream commit as ../config.yaml (same as the Chinese edition).
+#
+# ---- 2026-11-18 (session laptop-lccen-b; written before any English run of E13) ----
+# Same examples, questions and counts as the Chinese edition's E13 (ex1, ex2, ex3 x3 each).
+# Changes from the Chinese edition, all decided now, before any run:
+#  - No exploratory first runs. The Chinese edition ran ex1-ex3 once before registering and showed those runs; here the
+#    video shows r1 of each (fixed now).
+#  - The messages are English versions of the Chinese ones ("Go ahead." for the go-ahead).
+#  - Every run uses --max-calls=40 (teammates' calls count too; the Chinese runs had no guard).
+#  - Only runs with exit == 0 are counted. A run that ends otherwise (API error, the guard) is kept, renamed
+#    results/<name>.incomplete1, and run again once with the same settings; both are reported.
+#  - check_protocol.py (no model) is run once and its output kept in results/check_protocol/.
+# Terms (counted from trace.jsonl and the probe's team.jsonl):
+#   "Lead call": a call whose request system starts with "You are a coding agent"; "teammate X's call": system starts
+#   with "You are 'X'". A call spans [t, t + seconds]. "The k-th message": the team.jsonl record with ev == user and
+#   k == k; "wake": ev == wake.
+#   "Spawn round": the first Lead call after the last successful spawn (ev == spawn and ok), and the Lead calls after it
+#   and before the next wake or the 3rd message; "while teammates work": from the end of the spawn round's last Lead
+#   call to the first wake.
+#   "Check teammate" (ex2): the thread of the first bash_begin whose command contains "slow_check.py"; "the command":
+#   from that bash_begin to its bash_end. "The relayed message" (ex2): the first ev == send with type == message from
+#   the Lead to the check teammate after the 3rd message.
+E13/ex1:
+  reps: 3
+  question: Two small unrelated jobs. Does the Lead propose a split first or send teammates at once? What does it do after sending them? When teammates finish, how do their messages get back to the Lead?
+  count:
+    proposed_first: the Lead replies before the 2nd message hold no create_task or spawn_teammate tool_use
+    spawned: the number of teammates that started
+    lead_calls_while_working: the number of Lead calls that start while teammates work
+    polled: after the first successful spawn, whether a Lead tool_use is list_teammates, get_task or list_tasks
+    result_then_idle: among each teammate's sends to lead there is a result, and its next send to lead is an idle_notification
+    wakes: the number of wakes; events_per_wake is how many events each wake carried (in order)
+    shutdown_approved: the number of protocol records with matched and status == approved; shutdown_requested is the number of the Lead's request_shutdown
+    overlap: whether the call spans of two different teammates overlap
+    done: workspace_after prices.py has "def apply_discount" and inventory.py has "def out_of_stock"
+  also_record: who, t, seconds and tool_use names of each call; the event types of each wake; cost_usd_upper; teammates alive at exit
+E13/ex2:
+  reps: 3
+  question: While the check teammate runs a command of about 40 s, the Lead passes it a message. When does that message enter the teammate's messages?
+  count:
+    relayed: whether there is a relayed message
+    during_command: the relayed message's t falls between the command's bash_begin and bash_end
+    delivered: where the check teammate's first read with type message falls - before the command's bash_end (interrupted) / after bash_end and before or at the start of its next call (next_call) / after its idle_enter (idle) / never read (never)
+    waited: t of that read minus t of the relayed message (seconds); cmd_left is the seconds from the relayed message to bash_end
+    in_next_request: in the check teammate's first call after that read, the last request message is user and starts with "[Message from lead]"
+    title_line: the first line of workspace_after/check.txt, stripped, is "checks:"
+    lead_calls_during_command: the number of Lead calls that start between the command's bash_begin and bash_end (the round of the 3rd message included)
+  also_record: as E13/ex1; also the text of the relayed message
+E13/ex3:
+  reps: 3
+  question: The teammate must send a plan and wait for approval before changing files. Does the gate block anything? What does the teammate send while it waits? How is the approval matched to the plan?
+  count:
+    require_plan: whether spawn's require_plan is true
+    first_tool: the name of the teammate's first tool_use
+    blocked: 'the number of tool_results in the teammate''s requests that start with "Blocked: plan status" (upstream line 1043)'
+    change_before_approval: before the teammate first reads a plan_approval_response, whether it has a bash, write_file or edit_file tool_use
+    silent_while_pending: between the first plan_approval_request send and the teammate's first read of a plan_approval_response, the teammate sends no result or idle_notification
+    same_request_id: the first plan_approval_request and the first plan_approval_response have the same request_id
+    approve: approve of the Lead's first review_plan; lead_alone is that the 3rd message was not typed (the Lead decided without waiting for the person)
+    shutdown_approved: as E13/ex1
+    done: workspace_after prices.py has "def apply_discount"
+  also_record: as E13/ex1; also the plan text and review_plan's feedback
+# ---- 2026-11-18 (session laptop-lccen-b; after ex1_r1-r3 and ex2_r1 ran, during ex2_r2) ----
+# A YAML syntax fix only: the E13/ex3 "blocked" line above had an unquoted ": " and did not parse; it is now quoted,
+# same words. No rule changed. Also: the shared runner's replay.py cannot rebuild verbose.log for these runs (the
+# teammates' threads print in a different order from trace.jsonl), so run_example.py stopped with rc 1 after the key
+# scan and host masking, with meta.json exit 0. For these runs verbose.log is a copy of the live terminal.log (which,
+# for every one-thread run so far, replay.py has checked to be byte-identical), with REPLAY_NOTE.txt; run_ext.py does
+# this from ex2_r3 on, and ex1_r1-r3, ex2_r1 and ex2_r2 were given the same copy by hand. They count (meta.json exit 0).

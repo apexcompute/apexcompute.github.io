@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&quot;I&#x27;ll wait.&quot; How do AI agents talk to each other? · Learn Claude Code</title>
+<meta name="description" content="A Lead agent sends out two teammates, says &quot;I&#x27;ll wait for their reports&quot;, and its turn ends. For the next 3 seconds it makes no model calls at all. Chapter 13 of learn-claude-code (first half) keeps several agents alive, each with its own messages, and lets them pass notes through mailbox files. Here is how the reports reach the Lead, and when a message to a busy teammate is really seen.">
+<meta property="og:title" content="&quot;I&#x27;ll wait.&quot; How do AI agents talk to each other?">
+<meta property="og:description" content="A Lead agent sends out two teammates, says &quot;I&#x27;ll wait for their reports&quot;, and its turn ends. For the next 3 seconds it makes no model calls at all. Chapter 13 of learn-claude-code (first half) keeps several agents alive, each with its own messages, and lets them pass notes through mailbox files. Here is how the reports reach the Lead, and when a message to a busy teammate is really seen.">
+<meta property="og:image" content="https://i.ytimg.com/vi/8yiDOWA2bzU/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Learn Claude Code</a> · Episode 13</p>
+<h1>"I'll wait." How do AI agents talk to each other?</h1>
+<p class="lead">A Lead agent sends out two teammates, says "I'll wait for their reports", and its turn ends. For the next 3 seconds it makes no model calls at all. Chapter 13 of learn-claude-code (first half) keeps several agents alive, each with its own messages, and lets them pass notes through mailbox files. Here is how the reports reach the Lead, and when a message to a busy teammate is really seen.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/8yiDOWA2bzU" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. How the reports reached the Lead</h2>
+<p>Two small, separate jobs: a discount function in <code>prices.py</code>, an out-of-stock function in <code>inventory.py</code>. The Lead proposed two teammates and asked first; after "go ahead" it created two tasks, spawned <code>prices-dev</code> and <code>inventory-dev</code>, and ended its turn. Each teammate made 3 model calls. When a teammate's last call has only text, the runtime writes two lines to the Lead's mailbox for it, a result and an idle notification. The main loop sees mail and wakes the Lead with one user message:</p>
+<pre><code>[Team events]
+[result] inventory-dev: I added `out_of_stock(items)` to
+`/workspace/inventory.py`. It returns the names of items
+whose `qty` is 0, ... Task task_cbc843c9 is marked complete.
+[idle_notification] inventory-dev: Waiting for more work.</code></pre>
+<p>The Lead was woken three times in this run:</p>
+<div class="scroll"><table class="k">
+  <tr><th>wake</th><th>events</th><th>what was in them</th></tr>
+  <tr><th>1</th><td>2</td><td>inventory-dev's result and idle notification</td></tr>
+  <tr><th>2</th><td>3</td><td>inventory-dev's shutdown reply, then prices-dev's result and idle notification: all three arrived while the Lead's next call was running, and waited until that whole turn was over</td></tr>
+  <tr><th>3</th><td>1</td><td>prices-dev's shutdown reply</td></tr>
+</table></div>
+<p>All 3 registered runs woke the Lead three times, with 2, then 3, then 1 events, and in none did the Lead check on the teammates while they worked.</p>
+
+<h2>2. Guess first: a note to a busy teammate</h2>
+<p>A teammate called <code>checker</code> starts a check of about 40 seconds in its first call. 12 seconds in, we ask the Lead to pass it a note: the first line of the output file should be a title line. The Lead calls <code>send_message</code>, and the note is written into checker's mailbox. Sending ends with <code>notify_all</code>, which wakes threads waiting on the mailbox.</p>
+<p><b>When does checker's model really see the note?</b></p>
+<ul>
+  <li><b>A</b> at once: the command is cut off and a new model call starts.</li>
+  <li><b>B</b> after the command finishes, before its next model call, like the Lead reading after its turn.</li>
+  <li><b>C</b> only after the whole task is done and it goes idle: idle teammates check their mailbox.</li>
+</ul>
+<details><summary>Show the answer</summary>
+<p><b>B.</b> In run 1 the command ran for 39.0 seconds and the note reached the mailbox about 12 seconds in. It sat in that file for the next 26.7 seconds. As soon as the command finished, checker read it, and its next call ended with:</p>
+<pre><code>[Message from lead] Update: the first line of check.txt
+must be a title line "checks:" and the unchanged
+slow_check.py output goes below it. ...</code></pre>
+<p>All 3 registered runs went this way, with waits of 26.7, 27.3 and 26.6 seconds: the rest of the command. A teammate reads its mailbox at the top of each pass through its loop, before each model call. While a command runs, the thread is stuck on that command, so it can't start the next pass. <code>notify_all</code> only wakes a thread that is waiting on the mailbox, which is why A holds for an idle teammate but not for this one.</p>
+</details>
+
+<h2>3. Three delivery points</h2>
+<div class="scroll"><table class="k">
+  <tr><th>who</th><th>a note in its mailbox is seen</th></tr>
+  <tr><th>the Lead</th><td>after its whole turn is over</td></tr>
+  <tr><th>a working teammate</th><td>before its next model call, so after any running command</td></tr>
+  <tr><th>an idle teammate</th><td>when the new mail wakes it</td></tr>
+</table></div>
+<p>So "I've told it" only means the line has been written. When it's seen depends on the delivery point.</p>
+
+<h2>4. Replies that must match</h2>
+<p>Shutdown and plan approval don't rely on the model reading the text. The code makes a request card with a request ID, a type and a status, and a reply counts only when its ID, type and sender match and the card is still pending. In run 1 the Lead's shutdown requests and the teammates' replies carried the same IDs, like <code>req_650512</code>. We tried the edge cases with the chapter's own functions and no model: an unknown ID, the wrong type, the wrong teammate, and the same reply a second time were all refused; the right reply set the status to approved (16 of 16 checks as expected).</p>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>Agents talk by appending one line to the other agent's mailbox file. Nobody listens or cuts in; the runtime hands mail over at fixed delivery points.</li>
+  <li>When the Lead said it would wait, it really stopped: zero calls until the teammates' events woke it.</li>
+  <li>A note to a busy teammate waits for its running command to end. In our runs that was about 27 seconds of a 39-second command.</li>
+</ul>
+
+<h2>Run it yourself, for free</h2>
+<p>No API key needed: the saved runs and the protocol check are in the code folder.</p>
+<pre><code>git clone https://github.com/shareAI-lab/learn-claude-code
+git -C learn-claude-code checkout 448c75b
+cd E13
+python3 -B count_runs.py                   # wakes per run, the wait in ex2, the plan gate in ex3
+cat frozen/check_protocol/output.txt       # 16/16 as expected
+cat frozen/ex2_r1/team.jsonl | head        # every send and read, with times</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/claude-code/E13">Code and README on GitHub</a></p>
+<details><summary>A question to try: say checker's command runs for 10 minutes. The Lead's note then waits until it ends. If you wanted the teammate to see it sooner, what would you change, and what new problem does each change bring?</summary>
+<p>There is no single answer. Some directions: split the long command into shorter ones, so there is a model call (and a mailbox read) between them; run it in the background and send an event when it ends, as in episode 11; or let a tool look at the mailbox while it runs. Each one raises new questions: what happens to half-done work, can a running command be cancelled, could something run twice? Chapter 13 has no background tasks, so any of these changes the design.</p>
+</details>
+<p class="note">Study log of <a href="https://github.com/shareAI-lab/learn-claude-code">shareAI-lab/learn-claude-code</a> (MIT, Copyright (c) 2024 shareAI Lab). Not affiliated with shareAI Lab or Anthropic.</p>
+
+<nav class="pager"><a href="../E12/">← Nobody typed it. Who told the agent to run?</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><span class="note">Next episode soon</span></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/claude-code/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/lcc.js"></script>
+</body>
+</html>

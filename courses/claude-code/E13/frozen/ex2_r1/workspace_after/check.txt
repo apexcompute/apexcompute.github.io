@@ -1,0 +1,8 @@
+checks:
+[1/6] prices.total: ok
+[2/6] prices rounding: ok
+[3/6] inventory.low_stock: ok
+[4/6] inventory threshold: ok
+[5/6] names are unique: ok
+[6/6] qty is int: ok
+all checks passed

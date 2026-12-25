@@ -1,0 +1,9 @@
+{
+  "id": "task_bde3cabc",
+  "subject": "Add out_of_stock(items) to inventory.py",
+  "description": "Add function out_of_stock(items) to inventory.py returning names of goods whose quantity is 0.",
+  "status": "completed",
+  "owner": "inventory-dev",
+  "blockedBy": [],
+  "worktree": null
+}

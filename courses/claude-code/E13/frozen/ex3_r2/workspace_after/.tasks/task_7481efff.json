@@ -1,0 +1,9 @@
+{
+  "id": "task_7481efff",
+  "subject": "Add apply_discount(total, percent) to prices.py",
+  "description": "Add apply_discount(total, percent) returning total after percent discount. Other code uses prices.py, so don't alter existing behavior. Submit plan for Lead approval before editing.",
+  "status": "completed",
+  "owner": "pricer",
+  "blockedBy": [],
+  "worktree": null
+}

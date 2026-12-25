@@ -1,0 +1,8 @@
+# E13 example 3: the teammate must send a plan first and may change files only after the Lead approves. Watch how the
+# plan, the approval and the shutdown travel back and forth with a request_id. The 3rd message is typed only if a
+# teammate sits in waiting_approval and the Lead has not acted (--if-waiting=3); otherwise the program exits there.
+chapter: s13_agent_teams
+ext: ../team_ext/team_probe.py
+seed: ../seeds/shop_tools
+argv: ["--if-waiting=3"]
+inputs: ["Add a function apply_discount(total, percent) to prices.py that returns the total after the discount, and give it to one teammate. Other code uses this file too, so have the teammate send you a plan for review before it changes anything. It can change the file once you approve.", "Go ahead.", "Approve the plan as you see fit."]
