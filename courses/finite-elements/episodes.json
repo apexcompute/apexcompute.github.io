@@ -63,5 +63,10 @@
   "title": "A cantilever beam: how close to beam theory?",
   "lead": "An aluminum strip 100 mm long, 10 mm high and 1 mm thick, welded to a wall at its left end and pushed down with 35 N at its right end. Beam theory says the right end sags 2 mm. Before the program can answer, it needs to know where the beam is held, and three holds are not always enough. Guess first, then try the holds and the meshes yourself.",
   "video": "https://youtu.be/XK4YcKOP9DU"
+ },
+ "E13": {
+  "title": "Can you trust the reddest point in a stress plot?",
+  "lead": "Last episode, the stress in the triangle at the beam&apos;s root corner kept rising each time the mesh got finer: 180, 214, 240, 271 MPa. So which red spot in a stress plot is an answer, and which only tells you how fine the mesh is? Here two aluminum plates, one with a round hole and one with a square hole, are refined level by level. Guess first, then walk through the levels yourself.",
+  "video": "https://youtu.be/xAFLm1VUVAk"
  }
 }

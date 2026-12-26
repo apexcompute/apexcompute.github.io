@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you trust the reddest point in a stress plot? · Finite Elements from Scratch</title>
+<meta name="description" content="Last episode, the stress in the triangle at the beam&amp;apos;s root corner kept rising each time the mesh got finer: 180, 214, 240, 271 MPa. So which red spot in a stress plot is an answer, and which only tells you how fine the mesh is? Here two aluminum plates, one with a round hole and one with a square hole, are refined level by level. Guess first, then walk through the levels yourself.">
+<meta property="og:title" content="Can you trust the reddest point in a stress plot?">
+<meta property="og:description" content="Last episode, the stress in the triangle at the beam&amp;apos;s root corner kept rising each time the mesh got finer: 180, 214, 240, 271 MPa. So which red spot in a stress plot is an answer, and which only tells you how fine the mesh is? Here two aluminum plates, one with a round hole and one with a square hole, are refined level by level. Guess first, then walk through the levels yourself.">
+<meta property="og:image" content="https://i.ytimg.com/vi/xAFLm1VUVAk/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Finite Elements from Scratch</a> · Episode 13</p>
+<h1>Can you trust the reddest point in a stress plot?</h1>
+<p class="lead">Last episode, the stress in the triangle at the beam&apos;s root corner kept rising each time the mesh got finer: 180, 214, 240, 271 MPa. So which red spot in a stress plot is an answer, and which only tells you how fine the mesh is? Here two aluminum plates, one with a round hole and one with a square hole, are refined level by level. Guess first, then walk through the levels yourself.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/xAFLm1VUVAk" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. Guess first</h2>
+<p>A square aluminum plate, 100 mm on a side and 1 mm thick, pulled to the right with 10 MPa; far from the hole the stress is 10 MPa. One plate has a round hole 10 mm across, the other a square hole 10 by 10 mm with four sharp corners. The mesh is refined from level 2 to level 64, each level halving the triangles at the hole. What does the largest stress at each hole&apos;s edge do?</p>
+<div data-fea="quiz" data-config='{"answer":"B",
+ "options":[{"id":"A","text":"both settle at a number each"},{"id":"B","text":"the round hole settles, the square hole keeps rising"},{"id":"C","text":"both keep rising"},{"id":"D","text":"the square hole settles, the round hole keeps rising"}],
+ "explain":{"A":"The round hole does settle, at 30.6 MPa. But the square hole&apos;s corners are sharp, and there it goes 27, 35.2, 48, 64.2, 85.5, 113.7 MPa.",
+  "B":"The round hole&apos;s edge has a definite radius, and its peak settles at 30.6 MPa. An ideal sharp corner has a radius of zero: the closer you get, the larger the stress, so a finer mesh, which looks closer, keeps finding more.",
+  "C":"That is last episode&apos;s root corner applied to every peak. The round hole settles: 30.4, 30.6, 30.6 over the last three levels.",
+  "D":"The round edge is made of small straight pieces, but more pieces come closer to a circle, and its peak settles."},
+ "after":"Walk through the levels below."}'></div>
+
+<h2>2. Refine level by level</h2>
+<p>The program&apos;s numbers for both plates. The slider adds one level at a time.</p>
+<div data-fea="peaks" data-config='{"levels":[2,4,8,16,32,64],"top":120,"far":10,
+ "series":[{"name":"round hole","short":"round","vals":[23.5,28.3,30.0,30.4,30.6,30.6]},{"name":"square hole","short":"square","vals":[27.0,35.2,48.0,64.2,85.5,113.7]}]}'></div>
+<p>The round hole&apos;s 30.6 MPa is 3.06 times the stress far away. For an infinite plate with a round hole, the classical result is exactly 3 times; with the plate&apos;s outer edges replaced by the exact infinite-plate forces, the program gets 3.005, so the extra 0.06 comes from the plate&apos;s finite width. That is a stress concentration: several times the stress far away, but a finite number a fine mesh settles on. The square hole&apos;s corner is a singularity: in the linear elastic model it has no finite value, and the number mostly reflects how close the mesh gets.</p>
+
+<h2>3. Round off the corners</h2>
+<p>The same square hole with its four corners rounded, the mesh finer at the corners (levels 8 to 128).</p>
+<div data-fea="peaks" data-config='{"levels":[8,16,32,64,128],"top":160,"far":10,
+ "series":[{"name":"radius 2 mm","short":"r 2","vals":[27.1,30.5,31.2,31.3,31.3]},{"name":"radius 1 mm","short":"r 1","vals":[32.2,35.3,36.6,37.0,37.0]},{"name":"radius 0.5 mm","short":"r 0.5","vals":[37.0,41.3,44.1,44.8,44.9]},{"name":"sharp corner","short":"sharp","vals":[48.0,64.2,85.5,113.7,151.6]}]}'></div>
+<p>With a radius, the peak settles, and the smaller the radius, the higher it settles. A sharp corner is the limit of the radius going to zero, and there the peak has nowhere to settle. If the real part has a radius there, draw it into the model and refine there.</p>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>In a linear triangle the displacement is a flat plane, so the stress is one number per triangle and jumps at the edges. Averaging at the nodes smooths the picture but adds no new information: the round hole still settles (30.5 MPa), the square hole still rises (80.9 MPa at level 64).</li>
+  <li>A round hole&apos;s peak settles (stress concentration); a sharp corner&apos;s keeps rising (singularity). Single-point forces and supports, and a point where a fixed edge meets a free edge, like last episode&apos;s root corner, behave the same way.</li>
+  <li>When you see a red point, ask four things: where is it, does it settle over two or three refinements, what does the real part look like there, and do you care about that point at all?</li>
+</ul>
+
+<h2>Run it yourself</h2>
+<p>One script reuses the programs from episodes 11 and 12: two spots on the cantilever, the round and square holes refined together, the rounded corners, and two self-checks.</p>
+<pre><code>python3 stress_e13.py --part holes     # round hole vs square hole (the run in the video)
+python3 stress_e13.py --part fillet    # rounded corners: radius 2, 1, 0.5 mm and the sharp corner (a few minutes)
+python3 stress_e13.py --part kirsch    # self-check: exact infinite-plate forces, the peak should be 3 times
+python3 stress_e13.py --part fillet --rc 0.25    # the exercise below</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/finite-elements/E13">Code and README on GitHub</a></p>
+<details><summary>Exercise: halve the corner radius again, to 0.25 mm. Guess first: will the peak settle, and if so, at about what value?</summary>
+<p>It settles, but needs a finer mesh to do so: 41.8, 49.1, 53.4, 55.1, 55.6 MPa (levels 8 to 128). The last level still rises by half a megapascal, so it settles around 56 MPa, about 5.6 times the stress far away. Radii 2, 1, 0.5 and 0.25 mm settle at 31.3, 37.0, 44.9 and about 56: each halving raises the peak by around a fifth.</p>
+</details>
+
+<nav class="pager"><a href="../E12/">← A cantilever beam: how close to beam theory?</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><a href="../S1/">Nonlinear FEM: is one solve still enough? →</a></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/finite-elements/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/fea.js"></script>
+</body>
+</html>
