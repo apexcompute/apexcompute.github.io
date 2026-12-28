@@ -1,0 +1,12 @@
+{
+  "id": "task_102a6f66",
+  "subject": "Write and run test_shop.py",
+  "description": "Write test_shop.py with assert-based tests for apply_discount and out_of_stock, then run it. Blocked until both implementation tasks are done.",
+  "status": "completed",
+  "owner": "agent",
+  "blockedBy": [
+    "task_0118d5d3",
+    "task_7666d49b"
+  ],
+  "worktree": null
+}

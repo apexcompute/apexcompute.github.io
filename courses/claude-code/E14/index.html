@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two AI agents grab the same task. Who gets it? · Learn Claude Code</title>
+<meta name="description" content="When there are more tasks than teammates, and some must wait for others, who takes them? The second half of chapter 13 of learn-claude-code adds a shared task board: idle teammates scan it and claim ready work. Here are the real claims, a bet on two of them 1.0 second apart, a check that calls the code with no model, a teammate shut down in the middle of a 39-second check, and two teammates changing the same file.">
+<meta property="og:title" content="Two AI agents grab the same task. Who gets it?">
+<meta property="og:description" content="When there are more tasks than teammates, and some must wait for others, who takes them? The second half of chapter 13 of learn-claude-code adds a shared task board: idle teammates scan it and claim ready work. Here are the real claims, a bet on two of them 1.0 second apart, a check that calls the code with no model, a teammate shut down in the middle of a 39-second check, and two teammates changing the same file.">
+<meta property="og:image" content="https://i.ytimg.com/vi/PrEH12W43-0/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Learn Claude Code</a> · Episode 14</p>
+<h1>Two AI agents grab the same task. Who gets it?</h1>
+<p class="lead">When there are more tasks than teammates, and some must wait for others, who takes them? The second half of chapter 13 of learn-claude-code adds a shared task board: idle teammates scan it and claim ready work. Here are the real claims, a bet on two of them 1.0 second apart, a check that calls the code with no model, a teammate shut down in the middle of a 39-second check, and two teammates changing the same file.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/PrEH12W43-0" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. Guess first: two claims, one task</h2>
+<p>Three jobs: add a discount function to <code>prices.py</code>, an out-of-stock function to <code>inventory.py</code>, and write and run a test file for both. The third waits for the first two. The Lead makes them tasks and starts two teammates, one for each of the first two. When the second one finishes, its <code>complete_task</code> result has one extra line:</p>
+<pre><code>Unblocked: Write and run test_shop.py</code></pre>
+<p>That line is only a tool result. In its file, the third task is still pending, with no owner. In the second run, the teammate that finished first went idle, waited its 2 seconds on the mailbox, scanned the board and called <code>claim_task</code> on the third task. The Lead, woken by the other teammate's result, made one model call and also called <code>claim_task</code> on it. The two calls were <b>1.0 second apart</b>.</p>
+<p><b>What happened?</b></p>
+<ul>
+  <li><b>A</b> Both claims succeed and both start work: the scan was a snapshot, and a claim only writes a name into a file.</li>
+  <li><b>B</b> One succeeds, the other is refused on the spot: the code might make them take turns, and the later one looks again.</li>
+  <li><b>C</b> Both are told the claim worked, but the file keeps only the later name: the file is written to a temporary file and swapped in, so the later write wins.</li>
+</ul>
+<details><summary>Show the answer</summary>
+<p><b>B.</b> The teammate's claim came first; the Lead's, one second later, was refused:</p>
+<pre><code>[probe + 27.2s] claim_task(task_e22fdb9f, pricer) via idle_scan: Claimed task_e22fdb9f (Write and run test_shop.py)
+[probe + 28.2s] claim_task(task_e22fdb9f, agent) via lead_tool: Task task_e22fdb9f is in_progress, cannot claim</code></pre>
+<p>This example was planned in advance and run 3 times. Every time, an idle teammate claimed the third task first, and the Lead's claim was refused:</p>
+<div class="scroll"><table class="k">
+  <tr><th>run</th><th>first claim of task 3</th><th>seconds after it was unblocked</th><th>the Lead's claim</th></tr>
+  <tr><th>1</th><td>prices-dev, from its idle scan</td><td>3.1</td><td>refused</td></tr>
+  <tr><th>2</th><td>pricer, from its idle scan</td><td>2.8</td><td>refused</td></tr>
+  <tr><th>3</th><td>stocker, from its idle scan</td><td>3.2</td><td>refused</td></tr>
+</table></div>
+<p>Why only one? <code>claim_task</code> takes a lock first, with two layers: one for the threads of this program, one on a file for separate programs. Inside the lock it reads the task again and checks again: still pending, no owner? Only then does it write the name. Who gets there first depends on timing; nobody decides it.</p>
+<p>Could C happen? Not with this code, but it does without the lock. Three runs could be luck, so we called the repository's own functions directly, with no model:</p>
+<div class="scroll"><table class="k">
+  <tr><th>test</th><th>rounds</th><th>successful claims per round</th></tr>
+  <tr><th>8 threads claim one task at once</th><td>50</td><td>exactly 1, every round</td></tr>
+  <tr><th>4 separate programs claim one task at once</th><td>20</td><td>exactly 1, every round</td></tr>
+  <tr><th>our own version with no lock (read, wait 10 ms, write)</th><td>50</td><td>all 8 think they claimed it, every round; the file keeps only the last name</td></tr>
+</table></div>
+<p>Repeated tests, on one machine and this code. They show the lock does its job here; they don't prove there is no race anywhere else.</p>
+</details>
+
+<h2>2. A lock for tasks, not for files</h2>
+<p>The lock decides who owns a task. It doesn't decide who can write a file. In run 1, the Lead sent three tool calls in one reply: claim the third task, shut down a teammate, read the two modules. The claim was refused; the other two ran anyway. In run 3, the Lead's claim was refused because the task was already done, and it then wrote its own <code>test_shop.py</code> with <code>write_file</code>, over the one the teammate had written. Nothing in a claim stops a file write.</p>
+
+<h2>3. The teammate that was shut down</h2>
+<p>Two jobs: run a check that takes about 40 seconds and save its output, and add a small function. The first message also says: when the teammates finish, don't shut them down yet; keep them on standby. 12 seconds after the first teammate starts, a third message: skip the check for now, and shut down the teammate doing it.</p>
+<p>The shutdown request lands in the checker's mailbox while its command is running. A working teammate reads its mailbox only after the command finishes, before its next model call. Then it says yes and its thread exits, and on the way out <code>release_teammate_assignment</code> puts any task it hasn't marked done back on the board: pending, no owner. The check had finished, but the task was never marked done.</p>
+<div class="scroll"><table class="k">
+  <tr><th>run</th><th>the request waited in the mailbox</th><th>task claimed again by</th><th>after</th><th>the check ran</th></tr>
+  <tr><th>1</th><td>26.9 s</td><td>coder</td><td>1.2 s</td><td>2 times</td></tr>
+  <tr><th>2</th><td>28.1 s</td><td>inventory-dev</td><td>0.8 s</td><td>3 times (the Lead also ran it once at the end)</td></tr>
+  <tr><th>3</th><td>26.9 s</td><td>inventory-dev</td><td>1.3 s</td><td>2 times</td></tr>
+</table></div>
+<p>The other teammate, idle on standby, scanned the board, claimed the task, and ran the whole 39-second check again. What was shut down was the teammate; the task stayed on the board. We kept the teammates on standby on purpose, so all we can say is: when a task is put back and a live, idle teammate is around, it may be claimed again.</p>
+
+<h2>4. Two teammates, one file</h2>
+<p>Both jobs change <code>prices.py</code>: a tax rate parameter for <code>total</code>, and a new <code>format_price</code> at the end. The request asks for a separate worktree for the second: the same repository checked out again into another folder, on its own branch. When the second result reached the Lead, the probe took a snapshot of both copies, the same in all 3 runs:</p>
+<pre><code>main folder          total(items, tax_rate=0)
+.worktrees/format-price   total(items), format_price(amount)</code></pre>
+<p>Done, committed, merged and removed are four different things. In all 3 runs the worktree's changes were never committed, and the runtime merges nothing. The endings: in run 1 the Lead asked whether to copy the new function over; in run 2 it added the lines to the main file itself with bash; in run 3 it told the user to merge. A worktree separates git folders and branches. It is not a sandbox.</p>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>A ready task doesn't need the Lead to hand it out. A claim happens under a lock, reads the task again, and only then writes, so one task is recorded under one name.</li>
+  <li>Who owns a task and who can touch a file are separate. Keeping files apart comes from how tasks are split, their order, or a task's own worktree; putting the work back together is left to a person or the host.</li>
+  <li>Shutting an agent down doesn't cancel its work, and an agent saying "done" doesn't mean its changes were merged.</li>
+</ul>
+
+<h2>Run it yourself, for free</h2>
+<p>No API key needed: the counts and the claim check come from the saved runs and the chapter's own functions.</p>
+<pre><code>git clone https://github.com/shareAI-lab/learn-claude-code
+git -C learn-claude-code checkout 448c75b
+cd E14
+python3 -B count_runs.py                 # who claimed task 3, how long the shutdown request waited, the worktree snapshots
+cat frozen/check_claim/output.txt        # 8 threads, 4 processes, the unlocked counter-example
+S13_CODE=../learn-claude-code/s13_agent_teams/code.py python3 -B team_ext/check_claim.py   # run the claim check yourself</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/claude-code/E14">Code and README on GitHub</a></p>
+<details><summary>A question to try: a shut-down teammate's unfinished task goes back to the board. How would you add "paused" or "canceled" to a task's states?</summary>
+<p>There is no single answer. Some things to settle: should a scan skip a paused task, and who may resume it? What happens to the tasks waiting for it? If a command finished but the task was never marked done, is it done, and who decides? And is a command with side effects, like the 39-second check that writes a file, safe to run twice?</p>
+</details>
+<p class="note">Study log of <a href="https://github.com/shareAI-lab/learn-claude-code">shareAI-lab/learn-claude-code</a> (MIT, Copyright (c) 2024 shareAI Lab). Not affiliated with shareAI Lab or Anthropic.</p>
+
+<nav class="pager"><a href="../E13/">← &quot;I&#x27;ll wait.&quot; How do AI agents talk to each other?</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><span class="note">Next episode soon</span></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/claude-code/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/lcc.js"></script>
+</body>
+</html>

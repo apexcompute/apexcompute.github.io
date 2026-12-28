@@ -1,0 +1,37 @@
+$ git log --all --format='%h %an <%ae> %d %s'
+fcffed5 student <student@lcc.invalid>  (HEAD -> main) seed: shop_repo
+$ git branch -a
+* main
+$ git worktree list
+/workspace  fcffed5 [main]
+$ git status --porcelain
+ M inventory.py
+ M prices.py
+?? test_shop.py
+$ git diff
+diff --git a/inventory.py b/inventory.py
+index 38c7b17..f748cf6 100644
+--- a/inventory.py
++++ b/inventory.py
+@@ -1,3 +1,8 @@
+ def low_stock(items, threshold=5):
+     """Names of the items whose qty is at or below threshold."""
+     return [i["name"] for i in items if i["qty"] <= threshold]
++
++
++def out_of_stock(items):
++    """Names of the items whose qty is 0."""
++    return [i["name"] for i in items if i["qty"] == 0]
+diff --git a/prices.py b/prices.py
+index 3c29724..bd445ac 100644
+--- a/prices.py
++++ b/prices.py
+@@ -1,3 +1,8 @@
+ def total(items):
+     """Sum of qty * price over a list of {"qty": int, "price": float}."""
+     return round(sum(i["qty"] * i["price"] for i in items), 2)
++
++
++def apply_discount(total, percent):
++    """Return total after applying a percent discount."""
++    return round(total * (1 - percent / 100), 2)

@@ -1,0 +1,9 @@
+{
+  "id": "task_1a2b6679",
+  "subject": "Run slow_check.py",
+  "description": "Run python3 slow_check.py (~40s) and save its output unchanged to check.txt",
+  "status": "completed",
+  "owner": "coder",
+  "blockedBy": [],
+  "worktree": null
+}

@@ -63,5 +63,10 @@
   "title": "\"I'll wait.\" How do AI agents talk to each other?",
   "lead": "A Lead agent sends out two teammates, says \"I'll wait for their reports\", and its turn ends. For the next 3 seconds it makes no model calls at all. Chapter 13 of learn-claude-code (first half) keeps several agents alive, each with its own messages, and lets them pass notes through mailbox files. Here is how the reports reach the Lead, and when a message to a busy teammate is really seen.",
   "video": "https://youtu.be/8yiDOWA2bzU"
+ },
+ "E14": {
+  "title": "Two AI agents grab the same task. Who gets it?",
+  "lead": "When there are more tasks than teammates, and some must wait for others, who takes them? The second half of chapter 13 of learn-claude-code adds a shared task board: idle teammates scan it and claim ready work. Here are the real claims, a bet on two of them 1.0 second apart, a check that calls the code with no model, a teammate shut down in the middle of a 39-second check, and two teammates changing the same file.",
+  "video": "https://youtu.be/PrEH12W43-0"
  }
 }

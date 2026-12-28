@@ -1,0 +1,3 @@
+replay.py could not rebuild this run from trace.jsonl (the teammates' threads print in a different order from
+the calls in trace.jsonl). verbose.log is a byte copy of the live terminal.log (for one-thread runs replay.py
+checks that the two are identical). See prereg.yaml, the 2026-11-18 note.

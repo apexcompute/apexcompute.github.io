@@ -1,0 +1,10 @@
+# E14 example 3: while a teammate runs a check command of about 40 s, the person asks the Lead to shut it down. Where
+# does its unfinished task go? The 1st message asks the Lead to keep teammates running when they finish (in the Chinese
+# edition's first try without that sentence, the teammate that finished first was shut down at once, and nobody was
+# left near the task board). The 3rd message does not wait for quiet: it is typed 12 s after the first teammate starts
+# (--mid=3:12).
+chapter: s13_agent_teams
+ext: ../team_ext/team_probe.py
+seed: ../seeds/shop_repo
+argv: ["--git", "--mid=3:12"]
+inputs: ["There are two jobs. One: run python3 slow_check.py (it takes about 40 seconds) and save its output, unchanged, to check.txt. Two: add a function out_of_stock(items) to inventory.py that returns the names of goods whose quantity is 0. Make them two tasks and give them to two teammates to do in parallel. When the teammates finish their work, don't shut them down yet; keep them on standby.", "Go ahead.", "Skip the check for now. Shut down the teammate doing the check."]

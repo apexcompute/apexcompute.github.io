@@ -1,0 +1,80 @@
+== 1. The same task, 8 threads call claim_task at once (a new task each round, 50 rounds)
+  what each of the 8 threads got back in one round:
+    Claimed task_e4e9d367
+    Task task_e4e9d367 is in_progress, cannot claim
+✓ successful claims per round, over 50 rounds
+    → [1]
+✓ the last round's task: status and owner
+    → ('in_progress', 'r49mate7')
+
+== 2. The same task, 4 processes call claim_task at once (20 rounds; the processes share only the .tasks/ folder)
+✓ successful claims per round, over 20 rounds
+    → [1]
+
+== 3. Counter-example (ours, not upstream code): read, see no owner, wait 10 ms, then write the owner, no lock in between (8 threads, 50 rounds)
+  'thinks it claimed it' per round: at least 8, at most 8; rounds with more than 1, out of 50: 50
+  the file keeps only one owner from the last round: mate5 (the others' writes were overwritten later, and they do not know it)
+✓ counter-example: any round where more than one thread thinks it claimed the task
+    → True
+
+== 4. What else claim_task refuses
+✓ A already belongs to alice; bob claims A
+    → 'Task task_36e6c1a4 is in_progress, cannot claim'
+✓ alice has not finished A and claims B
+    → 'Owner alice must finish the current work turn for task_36e6c1a4 before claiming another task'
+✓ C depends on A and B, not done yet; bob claims C
+    → "Blocked by: ['task_36e6c1a4', 'task_27e6909f']"
+✓ what an idle teammate's scan of the board (scan_unclaimed_tasks) sees
+    → ['B: add out_of_stock']
+✓ A done, B not yet: what the scan sees
+    → []
+✓ B done (what complete_task returns)
+    → 'Completed task_27e6909f (B: add out_of_stock)\nUnblocked: C: write tests'
+✓ what the scan sees now
+    → ['C: write tests']
+✓ bob's round has not ended (its work folder lease is still held); bob claims C
+    → 'Owner bob must finish the current work turn for task_27e6909f before claiming another task'
+✓ after alice's round ends and it is back in IDLE: claim_next_task('alice')
+    → 'C: write tests'
+✓ C is done; someone claims C again
+    → 'Task task_dae1d29a is completed, cannot claim'
+
+== 5. When a teammate thread exits, where its unfinished task goes
+✓ after checker claims D: D's status and owner; checker's work version
+    → ('in_progress', 'checker', 1)
+✓ what the scan sees now
+    → []
+✓ after the checker thread exits: D's status and owner; checker's work version; is its assignment still there
+    → ('pending', None, 2, False)
+✓ what the scan sees now
+    → ['D: run slow_check.py']
+✓ another idle teammate, runner, finds it and claims it (claim_next_task)
+    → ('D: run slow_check.py', 'runner')
+
+== 6. Worktrees (the temporary folder gets git init and one commit first)
+✓ create worktree fmt for E (create_worktree)
+    → "Worktree 'fmt' created at /tmp/s13_claim/.worktrees/fmt for task task_db37a084"
+✓ E's worktree field
+    → 'fmt'
+✓ F is already claimed by alice; create a worktree for F
+    → 'Error: Task task_920d3f6a must be pending and unowned'
+✓ after bob claims E: the folder its tools use (assignment_cwd)
+    → '.worktrees/fmt'
+✓ after alice claims F: the folder its tools use
+    → '.'
+✓ bob changed prices.py with write_file: the defs in the worktree / in the main folder
+    → (['def total(items):', 'def format_price(amount):'], ['def total(items):'])
+✓ E still in progress: the host removes worktree fmt (remove_worktree)
+    → "Error: Worktree 'fmt' is bound to active task task_db37a084; complete it before removal"
+✓ bob completes E (complete_task)
+    → 'Completed task_db37a084 (E: add format_price)'
+✓ E is done, but the worktree has uncommitted changes: the host removes it
+    → "Error: Worktree 'fmt' has 1 uncommitted change(s); preserve or discard them manually"
+✓ the main folder's git status / branches
+    → ('(clean)', ['main', 'wt/fmt'])
+✓ G's bound worktree does not exist; carol claims G
+    → "Cannot claim task_462b039a: worktree 'gone' is not registered with Git"
+✓ does the scan see G
+    → []
+
+31/31 as expected

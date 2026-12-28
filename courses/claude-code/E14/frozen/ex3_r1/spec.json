@@ -1,0 +1,18 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "There are two jobs. One: run python3 slow_check.py (it takes about 40 seconds) and save its output, unchanged, to check.txt. Two: add a function out_of_stock(items) to inventory.py that returns the names of goods whose quantity is 0. Make them two tasks and give them to two teammates to do in parallel. When the teammates finish their work, don't shut them down yet; keep them on standby.",
+  "Go ahead.",
+  "Skip the check for now. Shut down the teammate doing the check."
+ ],
+ "approvals": [],
+ "code": "/course/ext/team_probe.py",
+ "verbose": true,
+ "argv": [
+  "--git",
+  "--mid=3:12"
+ ],
+ "max_calls": 40,
+ "ext": "team_ext/team_probe.py"
+}

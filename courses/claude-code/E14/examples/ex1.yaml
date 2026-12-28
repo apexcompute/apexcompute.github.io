@@ -1,0 +1,9 @@
+# E14 example 1: three tasks, two teammates, and the third task must wait for the first two. Who starts the third, and
+# when? The 1st message states the request; the 2nd, "Go ahead.", is typed only after everyone has been quiet for 6 s
+# (team_probe.py's rule); then the program exits. Upstream code.py is unchanged; team_ext/team_probe.py first makes the
+# workspace a git repository (--git) and records claims, completions, inboxes and commands (/out/team.jsonl).
+chapter: s13_agent_teams
+ext: ../team_ext/team_probe.py
+seed: ../seeds/shop_repo
+argv: ["--git"]
+inputs: ["This repository has three small jobs. One: add a function apply_discount(total, percent) to prices.py that returns the total after the discount. Two: add a function out_of_stock(items) to inventory.py that returns the names of goods whose quantity is 0. Three: write test_shop.py, which tests these two new functions with assert, and run it; this one has to wait until the first two are both done. Make all three into tasks, set the dependencies, and start two teammates to work in parallel.", "Go ahead."]

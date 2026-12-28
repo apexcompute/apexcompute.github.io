@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "Both jobs change prices.py. One: give total(items) an optional parameter tax_rate (default 0), so it returns the total with tax. Two: add a function format_price(amount) at the end of prices.py that returns a string like $12.50. Give them to two teammates to do in parallel. Use a separate worktree for the second one, so the two don't overwrite each other's changes to the same file.",
+  "Go ahead."
+ ],
+ "approvals": [],
+ "code": "/course/ext/team_probe.py",
+ "verbose": true,
+ "argv": [
+  "--git"
+ ],
+ "max_calls": 40,
+ "ext": "team_ext/team_probe.py"
+}

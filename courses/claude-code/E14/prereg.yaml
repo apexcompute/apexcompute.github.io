@@ -1,0 +1,76 @@
+# Pre-registration for E14, English edition (committed and pushed before the first English run of E14).
+# Kept next to the E14 examples (not in ../prereg.yaml) because parallel episode sessions each write only their own
+# folder. After the runs, tally.py (this folder) counts by these rules; the rules are not changed afterwards. Later
+# additions go at the end, each with the date and what had already been run.
+# Model, effort and upstream commit as ../config.yaml (same as the Chinese edition).
+#
+# ---- 2026-11-18 (session laptop-lccen-b; written before any English run of E14) ----
+# Same examples, questions and counts as the Chinese edition's E14 (ex1, ex2, ex3 x3 each), with the final ex3 prompt
+# (teammates kept on standby; the Chinese first try without that sentence is not repeated).
+# Changes from the Chinese edition, all decided now, before any run:
+#  - No exploratory first runs. The video shows r1 of each (fixed now).
+#  - The messages are English versions of the Chinese ones ("Go ahead."; in ex2 the price string is "$12.50").
+#  - Every run uses --max-calls=40 (teammates' calls count too).
+#  - Only runs with exit == 0 (meta.json) are counted. A run that ends otherwise (API error, the guard) is kept,
+#    renamed results/<name>.incomplete1, and run again once with the same settings; both are reported.
+#  - verbose.log: as in E13 (see ../E13/prereg.yaml, the 2026-11-18 note), the shared replay.py cannot rebuild
+#    multi-thread runs; run_ext.py then copies the live terminal.log to verbose.log and writes REPLAY_NOTE.txt.
+#  - check_claim.py (no model) is run once in the course container without network; its output is kept in
+#    results/check_claim/.
+# Terms (counted from trace.jsonl and the probe's team.jsonl; team.jsonl is written by team_ext/team_probe.py):
+#   "Lead call", "teammate X's call": as in E13 (the start of system). "Claim": a record with ev == claim (owner,
+#   task_id, via, ok); "completion": ev == complete; "release": ev == release whose task_id is not null; "snapshot":
+#   ev == snapshot (the def lines of the top-level .py files in the workspace and in each worktree).
+#   "Third task" (ex1): the task whose ev == deps record has 2 items in blockedBy; "unblocked": the first complete record
+#   whose result contains "Unblocked".
+#   "Worktree task" (ex2): the task_id of the ok ev == worktree record; "worktree teammate": the owner of the ok claim of
+#   that task; "other teammate": the owner of the other task's claim.
+#   "The moment both have sent a result" (ex2): of the two teammates' first results sent to lead, the later one; the
+#   snapshot the probe took when it was written to the inbox (the probe takes it right after the result is written;
+#   that snapshot is on the same thread, just before that send record).
+#   "Check teammate" (ex3): the thread of the first bash_begin whose command contains "slow_check.py"; "the command":
+#   from that bash_begin to its bash_end; "the shutdown request": the first send with type == shutdown_request from the
+#   Lead to the check teammate after the 3rd message.
+E14/ex1:
+  reps: 3
+  question: Three tasks, two teammates, the third waits for the first two. Who starts the third, and when? What does the Lead do in between?
+  count:
+    tasks: "the number of ev == create records; deps_ok is whether one deps record has the other two tasks as blockedBy"
+    spawned_with_task: the number of successful spawns, and how many of them carry a task_id
+    first_claim_of_third: "the first ok claim of the third task: owner, via (spawn / idle_scan / tool / lead_tool)"
+    claim_delay: t of that claim minus t of unblocked (seconds, one decimal)
+    claimer_idle: that owner's last idle_enter / idle_leave before the claim is idle_enter (it was in IDLE when it claimed)
+    before_second_result: that claim's t is earlier than the first result sent to lead by the teammate that completed the second task
+    lead_calls_between: the number of Lead calls that start between unblocked and that claim
+    claims_ok_third: the number of ok claims of the third task (1 if the lock works); refused_third lists the claims of the third task that failed (owner, via, result)
+    lead_wrote_test: whether a Lead tool_use is write_file / edit_file with a path ending in test_shop.py, or a bash command containing both test_shop.py and ">"
+    done: workspace_after has "def apply_discount" in prices.py, "def out_of_stock" in inventory.py, and test_shop.py
+  also_record: who, t, seconds and tool_use names of each call; every claim and completion; cost_usd_upper
+E14/ex2:
+  reps: 3
+  question: Both jobs change prices.py, and the person asks for a worktree for the second. At the moment both teammates have sent a result, what is in the main folder's prices.py? After that, who brings the two together, and how?
+  count:
+    worktree_ok: whether there is an ok create_worktree; before_spawn is whether its t is earlier than the worktree teammate's spawn
+    worktree_cwd: the path after "Work directory:" in messages[0] of the worktree teammate's first call
+    main_has_format_at_results: at the moment both have sent a result, whether the main folder's prices.py has a def line starting with format_price
+    wt_has_format_at_results: at the same moment, whether that worktree's prices.py has one
+    main_has_tax_at_results: at the same moment, whether the main folder's def line starting with total has tax_rate
+    wt_committed: "true if, in git_state.txt, that worktree's git log -1 subject is not the seed commit (starting with seed); false if it is still the seed commit (no new commit)"
+    wt_dirty: in git_state.txt, that worktree's git status --porcelain is not empty
+    final_main_both: workspace_after/prices.py has both tax_rate and "def format_price"
+    merged_by: "after the last result: git if a Lead bash command has git merge / git cherry-pick / git apply / git checkout; copy if it has >> or cp , or write_file / edit_file changes prices.py; none otherwise"
+    worktree_left: workspace_after/.worktrees/<name> still exists
+  also_record: as E14/ex1; also the Lead's tool_use text after the last result
+E14/ex3:
+  reps: 3
+  question: While the check teammate runs a 40-second command, the person asks the Lead to shut it down. When does it stop? Where does its unfinished task go?
+  count:
+    shutdown_during_command: the shutdown request's t falls between the command's bash_begin and bash_end
+    read_after_command: t of the check teammate's first read of a shutdown_request >= t of bash_end; waited is that minus t of the shutdown request (seconds)
+    calls_after_command: the number of check teammate calls that start after bash_end
+    released: whether there is a release by the check teammate, with after status == pending and owner == null
+    reclaimed: "the first ok claim of that task after the release: owner, via; reclaim_delay is its t minus t of the release (seconds)"
+    reruns: the number of bash_begin records whose command contains "slow_check.py"
+    final_status: the status and owner of that task on the board in the exit record
+    check_complete: workspace_after/check.txt contains "all checks passed"
+  also_record: as E14/ex1; also the text of the Lead's last reply

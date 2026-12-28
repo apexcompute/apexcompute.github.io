@@ -1,0 +1,12 @@
+{
+  "id": "task_00a8fa77",
+  "subject": "Write and run test_shop.py",
+  "description": "Write test_shop.py testing both new functions with assert, then run it. Depends on the other two tasks.",
+  "status": "completed",
+  "owner": "stocker",
+  "blockedBy": [
+    "task_1ef0d236",
+    "task_1caea14f"
+  ],
+  "worktree": null
+}

@@ -1,0 +1,12 @@
+{
+  "id": "task_e22fdb9f",
+  "subject": "Write and run test_shop.py",
+  "description": "Write test_shop.py using assert to test apply_discount and out_of_stock, then run it. Waits for the other two tasks.",
+  "status": "completed",
+  "owner": "pricer",
+  "blockedBy": [
+    "task_05dd32fb",
+    "task_81de9dd0"
+  ],
+  "worktree": null
+}

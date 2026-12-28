@@ -1,0 +1,9 @@
+{
+  "id": "task_f2ce106d",
+  "subject": "Add tax_rate to total()",
+  "description": "In prices.py, give total(items) an optional tax_rate parameter (default 0) returning total with tax.",
+  "status": "completed",
+  "owner": "tax-dev",
+  "blockedBy": [],
+  "worktree": null
+}

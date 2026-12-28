@@ -1,0 +1,4 @@
+.tasks/
+.mailboxes/
+.worktrees/
+__pycache__/

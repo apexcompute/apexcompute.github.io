@@ -1,0 +1,9 @@
+{
+  "id": "task_ba61b911",
+  "subject": "Add format_price()",
+  "description": "Add format_price(amount) at the end of prices.py returning a string like $12.50.",
+  "status": "completed",
+  "owner": "format-dev",
+  "blockedBy": [],
+  "worktree": "format-price"
+}
