@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A robot arm in 9 unknowns · Finite Elements from Scratch</title>
+<meta name="description" content="In episode 12 a solid model of a cantilever took 5474 unknowns. Long thin parts, like a robot arm&#x27;s links, should need far fewer. Here a two-link arm, each link 100 mm, 10 N at the tip, is computed with bar and beam elements: a cross section enters as just two numbers, and each node gets a rotation. Guess which link does most of the sagging, then see how close 9 unknowns come to a solid model with tens of thousands.">
+<meta property="og:title" content="A robot arm in 9 unknowns">
+<meta property="og:description" content="In episode 12 a solid model of a cantilever took 5474 unknowns. Long thin parts, like a robot arm&#x27;s links, should need far fewer. Here a two-link arm, each link 100 mm, 10 N at the tip, is computed with bar and beam elements: a cross section enters as just two numbers, and each node gets a rotation. Guess which link does most of the sagging, then see how close 9 unknowns come to a solid model with tens of thousands.">
+<meta property="og:image" content="https://i.ytimg.com/vi/IaOj2R0u2Ig/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Finite Elements from Scratch</a> · Episode 14</p>
+<h1>A robot arm in 9 unknowns</h1>
+<p class="lead">In episode 12 a solid model of a cantilever took 5474 unknowns. Long thin parts, like a robot arm's links, should need far fewer. Here a two-link arm, each link 100 mm, 10 N at the tip, is computed with bar and beam elements: a cross section enters as just two numbers, and each node gets a rotation. Guess which link does most of the sagging, then see how close 9 unknowns come to a solid model with tens of thousands.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/IaOj2R0u2Ig" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. Guess first</h2>
+<p>The upper arm stands straight up from a fixed shoulder, the forearm goes across from a welded elbow, and 10 N hangs at the tip. The tip sags 2.287 mm in all. Which link does most of it?</p>
+<div data-fea="quiz" data-config='{"answer":"C",
+ "options":[{"id":"A","text":"the forearm bending, about three quarters"},{"id":"B","text":"about half each"},{"id":"C","text":"the upper arm bending, about three quarters"},{"id":"D","text":"mostly the upper arm being squeezed, not bent"}],
+ "explain":{"A":"The force hangs on the forearm, but its moment grows from 0 at the tip to 1000 N mm at the elbow, so only the part near the elbow bends hard. On its own it gives 0.571 mm, a quarter.",
+  "B":"The links match in length and cross section, but they carry different moments: the forearm from 0 up to 1000 N mm, the upper arm 1000 N mm all along.",
+  "C":"1.714 of the 2.287 mm. The welded elbow passes the moment of 10 N times 100 mm into the upper arm, and every point of it sits 100 mm sideways from the force&apos;s line. The elbow turns 0.017 rad, and the 100 mm forearm turns with it like a lever: about 1.7 mm at the tip.",
+  "D":"The upper arm and the force are both upright, so it is squeezed; but only by 0.001 mm. The welded elbow passes the moment down, and bending wins."},
+ "after":"The program finds each share by letting one part deform at a time, with the rest a million times stiffer."}'></div>
+<div class="widget">
+<svg viewBox="0 0 400 190" role="img" aria-label="Shares of the 2.287 mm tip sag: forearm bending 0.571 mm, upper arm bending 1.714 mm, upper arm squeezed 0.001 mm"><text x="168" y="42" text-anchor="end" font-size="15" fill="var(--fg)">forearm bending</text><rect x="178" y="26" width="35.0" height="24" fill="var(--s1)"/><text x="221.0" y="44" font-size="15" fill="var(--muted)">0.571 mm</text><text x="168" y="90" text-anchor="end" font-size="15" fill="var(--fg)">upper arm bending</text><rect x="178" y="74" width="104.9" height="24" fill="var(--accent)"/><text x="290.9" y="92" font-size="15" fill="var(--muted)">1.714 mm</text><text x="168" y="138" text-anchor="end" font-size="15" fill="var(--fg)">upper arm squeezed</text><rect x="178" y="122" width="1.5" height="24" fill="var(--muted)"/><text x="187.5" y="140" font-size="15" fill="var(--muted)">0.001 mm</text><text x="10" y="178" font-size="15" fill="var(--muted)">sum 2.287 mm; upper arm bending: three quarters</text></svg></div>
+<p>Shares of the tip sag from the program (one part deforming at a time). A truss has none of this: pinned bar ends cannot pass a moment, and the same arm made of bars leaves the program two equations short.</p>
+
+<h2>2. Estimate, then look</h2>
+<p>A 10 &times; 1 mm ruler, the cross section of both links. Lying flat it bends easily; stood on edge it barely bends. The area is the same 10 mm&sup2;. How many times stiffer is it on edge?</p>
+<div data-fea="quiz" data-config='{"answer":"C",
+ "options":[{"id":"A","text":"the same: the area did not change"},{"id":"B","text":"10 times"},{"id":"C","text":"100 times"},{"id":"D","text":"1000 times"}],
+ "explain":{"A":"Bending stiffness is not about the area but about how far the material sits from the center line.",
+  "B":"10 is the ratio of the two sides, but each strip counts with its distance squared, on top of its width.",
+  "C":"The second moment of area is b h&sup3; / 12: flat, 10 &times; 1&sup3; / 12 = 0.833 mm&#8308;; on edge, 1 &times; 10&sup3; / 12 = 83.333 mm&#8308;. A factor of 100.",
+  "D":"The height is cubed, but the width also changes from 10 to 1: 1000 &divide; 10 = 100."},
+ "after":"That one number, plus the area, is all a beam element needs to know about its cross section."}'></div>
+<p>Now the arm as beam elements against the same arm filled with a 2D solid mesh (episode 12&apos;s program, four-corner elements):</p>
+<div class="widget">
+<svg viewBox="0 0 480 340" role="img" aria-label="Tip sag of the two-link arm against the number of unknowns: beam elements give 2.287 mm with 9 unknowns; the 2D solid with four-corner elements climbs from 1.970 mm at 246 unknowns to 2.242 mm at 42306 unknowns, about 2 percent below"><line x1="70" y1="288" x2="440" y2="288" stroke="var(--muted)"/><line x1="70" y1="40" x2="70" y2="288" stroke="var(--muted)"/><text x="111.1" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">10</text><text x="193.3" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">100</text><text x="275.6" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">1000</text><text x="357.8" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">10 000</text><text x="440.0" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">100 000</text><line x1="70" y1="254.5" x2="440" y2="254.5" stroke="var(--line)"/><text x="64" y="258.5" text-anchor="end" font-size="15" fill="var(--muted)">2.0</text><line x1="70" y1="187.5" x2="440" y2="187.5" stroke="var(--line)"/><text x="64" y="191.5" text-anchor="end" font-size="15" fill="var(--muted)">2.1</text><line x1="70" y1="120.4" x2="440" y2="120.4" stroke="var(--line)"/><text x="64" y="124.4" text-anchor="end" font-size="15" fill="var(--muted)">2.2</text><line x1="70" y1="53.4" x2="440" y2="53.4" stroke="var(--line)"/><text x="64" y="57.4" text-anchor="end" font-size="15" fill="var(--muted)">2.3</text><text x="255.0" y="332" text-anchor="middle" font-size="15" fill="var(--muted)">unknowns (log scale)</text><text x="74" y="28" font-size="15" fill="var(--muted)">tip sag (mm)</text><line x1="70" y1="62.1" x2="440" y2="62.1" stroke="var(--s2)" stroke-dasharray="6 5"/><circle cx="107.3" cy="62.1" r="6" fill="var(--s2)"/><text x="117.3" y="52.1" font-size="16" fill="var(--s2)">beam elements: 9 unknowns, 2.287</text><polyline points="225.5,274.6 268.0,146.6 313.6,107.7 360.9,95.6 409.3,92.3" fill="none" stroke="var(--accent)" stroke-width="2.5"/><circle cx="225.5" cy="274.6" r="4.5" fill="var(--accent)"/><circle cx="268.0" cy="146.6" r="4.5" fill="var(--accent)"/><circle cx="313.6" cy="107.7" r="4.5" fill="var(--accent)"/><circle cx="360.9" cy="95.6" r="4.5" fill="var(--accent)"/><circle cx="409.3" cy="92.3" r="4.5" fill="var(--accent)"/><text x="440" y="235.0" text-anchor="end" font-size="16" fill="var(--accent)">2D solid, 42 306 unknowns:</text><text x="440" y="255.0" text-anchor="end" font-size="16" fill="var(--accent)">2.242</text><text x="233.5" y="278.6" font-size="15" fill="var(--accent)">246 unknowns, 1.970</text></svg></div>
+<p>Points from the runs: squares of 5, 2.5, 1.25, 0.625 and 0.3125 mm. The solid settles near 2.24 mm, about 2 % below the beam elements&apos; 2.287 with 9 unknowns. The two models make different assumptions: beam theory leaves out shear, while the solid&apos;s 10 &times; 10 mm elbow block is stiffer than two lines meeting at a point. With 200 mm links the gap is 1.2 %.</p>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>A cross section enters a beam as two numbers: the area A for stretching and the second moment of area I = b h&sup3; / 12 for bending. Stood on edge, the 10 &times; 1 mm ruler is 100 times stiffer.</li>
+  <li>Bars only stretch and squeeze; with pins at both ends a two-link arm is a mechanism. Beam elements add a rotation at each node, and with an end load one element gives beam theory&apos;s 2.000 mm exactly.</li>
+  <li>The two-link arm sags 2.287 mm with 9 unknowns, whether each link is one piece or eight; the upper arm&apos;s bending is three quarters of it. A solid model with over ten thousand unknowns is about 2 % lower.</li>
+</ul>
+
+<h2>Run it yourself</h2>
+<p>One script prints four parts: the ruler, one beam element on episode 12&apos;s cantilever, bars (a wall bracket and the arm as bars), and the two-link arm against the solid. The solid part reuses episode 12&apos;s program, so keep the episode folders side by side.</p>
+<pre><code>python3 frame_e14.py                  # all four parts, about 3 seconds
+python3 frame_e14.py --part arm       # the two-link arm (the run in the video)
+python3 frame_e14.py --part arm --L2 150   # the exercise below</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/finite-elements/E14">Code and README on GitHub</a></p>
+<details><summary>Exercise: make the forearm 150 mm long. Guess first: how many times larger does the tip sag become? Does the upper arm still do most of it?</summary>
+<p>Beam elements give 5.787 mm, about 2.5 times. The forearm&apos;s own bending is 1.929 mm (150&sup3; / 100&sup3; = 3.375 times); the upper arm&apos;s bending is 3.857 mm (the moment is 1.5 times larger, and so is the forearm&apos;s lever: 2.25 times). The upper arm still does about two thirds. The solid model with 0.625 mm squares gives 5.672 mm, again about 2 % lower.</p>
+</details>
+
+<nav class="pager"><a href="../E13/">← Can you trust the reddest point in a stress plot?</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><a href="../S1/">Nonlinear FEM: is one solve still enough? →</a></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/finite-elements/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/fea.js"></script>
+</body>
+</html>

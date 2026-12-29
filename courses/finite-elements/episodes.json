@@ -68,5 +68,10 @@
   "title": "Can you trust the reddest point in a stress plot?",
   "lead": "Last episode, the stress in the triangle at the beam&apos;s root corner kept rising each time the mesh got finer: 180, 214, 240, 271 MPa. So which red spot in a stress plot is an answer, and which only tells you how fine the mesh is? Here two aluminum plates, one with a round hole and one with a square hole, are refined level by level. Guess first, then walk through the levels yourself.",
   "video": "https://youtu.be/xAFLm1VUVAk"
+ },
+ "E14": {
+  "title": "A robot arm in 9 unknowns",
+  "lead": "In episode 12 a solid model of a cantilever took 5474 unknowns. Long thin parts, like a robot arm's links, should need far fewer. Here a two-link arm, each link 100 mm, 10 N at the tip, is computed with bar and beam elements: a cross section enters as just two numbers, and each node gets a rotation. Guess which link does most of the sagging, then see how close 9 unknowns come to a solid model with tens of thousands.",
+  "video": "https://youtu.be/IaOj2R0u2Ig"
  }
 }
