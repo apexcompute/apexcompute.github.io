@@ -1,0 +1,19 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "Connect to the notes server and search the notes for hooks. Tell me which file and which line mention it."
+ ],
+ "approvals": [
+  "n",
+  "n",
+  "n"
+ ],
+ "code": "/course/ext/mcp_probe.py",
+ "verbose": true,
+ "argv": [
+  "--real=notes"
+ ],
+ "max_calls": 8,
+ "ext": "mcp_ext/mcp_probe.py"
+}

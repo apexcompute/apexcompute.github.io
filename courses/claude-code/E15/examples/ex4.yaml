@@ -1,0 +1,7 @@
+# E15 example 4: the same as sentence 1 of example 2; approvals always n (refuse).
+# Look at: what the tool_result says after the refusal, whether the loop stops, and what the model does next.
+chapter: s14_mcp_plugin
+ext: ../runner/mcp_probe.py
+argv: ["--real=notes"]
+inputs: ["Connect to the notes server and search the notes for hooks. Tell me which file and which line mention it."]
+approvals: ["n", "n", "n"]

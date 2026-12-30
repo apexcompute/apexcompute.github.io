@@ -1,0 +1,10 @@
+# E15 example 1: the two sentences of upstream s14 README.md "Try It" (lines 179, 193), as they are. Upstream code.py
+# is not changed; our wrapper mcp_ext/mcp_probe.py only records the tool pool each round.
+# Only upstream's two mock servers (docs, deploy); our server is not attached. Approvals: always n (by the README,
+# neither sentence should ask).
+# Look at: the tool list sent to the model before and after connecting; whether docs' search and deploy's status stop
+# to ask a person.
+chapter: s14_mcp_plugin
+ext: ../runner/mcp_probe.py
+argv: []
+inputs: ["Connect to the docs server, search for agent hooks, and tell me the current documentation API version.", "Connect to the deploy server and check the web service status. Do not trigger a deployment."]

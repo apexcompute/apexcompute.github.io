@@ -1,0 +1,6 @@
+# Copyright (c) 2026 the course author. MIT License, see LICENSE in the materials package.
+# E15 derived image: the shared English course image lcc-course-en:v0.1 plus one pinned version of the MCP Python SDK
+# (our notes server uses it). The shared image and runner are not changed; E15/run_ext.py swaps the image name.
+#   docker build -t lcc-course-en-e15:v0.1-mcp -f runner/Dockerfile.e15 runner/
+FROM lcc-course-en:v0.1
+RUN pip install --no-cache-dir mcp==2.3.0

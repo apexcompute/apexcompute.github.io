@@ -1,0 +1,11 @@
+# E15 example 2 (the bet): our own notes server (mcp_ext/notes_server.py, official Python SDK, a stdio child process)
+# is attached at run time. The server itself declares its search and read_file readOnlyHint=True; upstream's host policy
+# (code.py lines 205-210) has no row for notes.
+# Sentence 1 uses only notes; sentence 2 also connects docs and searches there too (both servers have a tool named
+# search). Approvals: y when asked (up to three times), then n.
+# Look at: when the model calls mcp__notes__search, does the harness run it, stop and ask a person, or refuse it?
+chapter: s14_mcp_plugin
+ext: ../runner/mcp_probe.py
+argv: ["--real=notes"]
+inputs: ["Connect to the notes server and search the notes for hooks. Tell me which file and which line mention it.", "Now connect to the docs server too, and search for hooks there as well."]
+approvals: ["y", "y", "y"]

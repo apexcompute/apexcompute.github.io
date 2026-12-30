@@ -1,0 +1,14 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "Connect to the docs server, search for agent hooks, and tell me the current documentation API version.",
+  "Connect to the deploy server and check the web service status. Do not trigger a deployment."
+ ],
+ "approvals": [],
+ "code": "/course/ext/mcp_probe.py",
+ "verbose": true,
+ "argv": [],
+ "max_calls": 8,
+ "ext": "mcp_ext/mcp_probe.py"
+}

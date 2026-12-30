@@ -1,0 +1,9 @@
+# E15 example 3: the same as sentence 1 of example 2, with one more row of host configuration: ("notes", "search"):
+# "allow", in the format of upstream code.py lines 205-210 (--host-allow). Nothing on the server side changes.
+# Approvals: always n.
+# Look at: the same tool, the same self-description from the server; with one more row in the host's table, is there
+# still a question?
+chapter: s14_mcp_plugin
+ext: ../runner/mcp_probe.py
+argv: ["--real=notes", "--host-allow=notes:search"]
+inputs: ["Connect to the notes server and search the notes for hooks. Tell me which file and which line mention it."]

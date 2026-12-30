@@ -68,5 +68,10 @@
   "title": "Two AI agents grab the same task. Who gets it?",
   "lead": "When there are more tasks than teammates, and some must wait for others, who takes them? The second half of chapter 13 of learn-claude-code adds a shared task board: idle teammates scan it and claim ready work. Here are the real claims, a bet on two of them 1.0 second apart, a check that calls the code with no model, a teammate shut down in the middle of a 39-second check, and two teammates changing the same file.",
   "video": "https://youtu.be/PrEH12W43-0"
+ },
+ "E15": {
+  "title": "MCP: the tool says read-only. Does the agent ask?",
+  "lead": "We attached a small MCP server of our own to chapter 14's code, without changing a character of it. The model's tool list went from 6 tools to 8, and both new tools told the agent \"I only read\". How did tools from another process get into the list, and does the program around the model believe what they say about themselves? Here are the real runs, a bet, and what one row in a table changes.",
+  "video": "https://youtu.be/H8Ib3q7Nt4Y"
  }
 }

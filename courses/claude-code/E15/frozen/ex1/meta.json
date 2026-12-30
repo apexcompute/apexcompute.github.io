@@ -1,0 +1,16 @@
+{
+ "example": "ex1",
+ "chapter": "s14_mcp_plugin",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "image": "lcc-course-en-e15:v0.1-mcp",
+ "fork_head": "443220f",
+ "upstream": "448c75b",
+ "exit": 0,
+ "wall_seconds": 8.1,
+ "max_calls": 8,
+ "calls": 6,
+ "input_tokens": 8376,
+ "output_tokens": 408,
+ "cost_usd_upper": 0.0208
+}

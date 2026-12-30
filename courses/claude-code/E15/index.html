@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP: the tool says read-only. Does the agent ask? · Learn Claude Code</title>
+<meta name="description" content="We attached a small MCP server of our own to chapter 14&#x27;s code, without changing a character of it. The model&#x27;s tool list went from 6 tools to 8, and both new tools told the agent &quot;I only read&quot;. How did tools from another process get into the list, and does the program around the model believe what they say about themselves? Here are the real runs, a bet, and what one row in a table changes.">
+<meta property="og:title" content="MCP: the tool says read-only. Does the agent ask?">
+<meta property="og:description" content="We attached a small MCP server of our own to chapter 14&#x27;s code, without changing a character of it. The model&#x27;s tool list went from 6 tools to 8, and both new tools told the agent &quot;I only read&quot;. How did tools from another process get into the list, and does the program around the model believe what they say about themselves? Here are the real runs, a bet, and what one row in a table changes.">
+<meta property="og:image" content="https://i.ytimg.com/vi/H8Ib3q7Nt4Y/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Learn Claude Code</a> · Episode 15</p>
+<h1>MCP: the tool says read-only. Does the agent ask?</h1>
+<p class="lead">We attached a small MCP server of our own to chapter 14's code, without changing a character of it. The model's tool list went from 6 tools to 8, and both new tools told the agent "I only read". How did tools from another process get into the list, and does the program around the model believe what they say about themselves? Here are the real runs, a bet, and what one row in a table changes.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/H8Ib3q7Nt4Y" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. 6 tools, then 8, then 10</h2>
+<p>The chapter's own example, word for word: "Connect to the docs server, search for agent hooks, and tell me the current documentation API version." Then: connect to the deploy server, check the web service status, and don't trigger a deployment. The number of tools sent to the model on each call:</p>
+<div class="scroll"><table class="k">
+  <tr><th>call</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+  <tr><th>tools sent</th><td>6</td><td>8</td><td>8</td><td>8</td><td>10</td><td>10</td></tr>
+  <tr><th>what changed</th><td>5 base tools + connect_mcp</td><td colspan="3">after docs connects: + mcp__docs__search, mcp__docs__get_version</td><td colspan="2">after deploy connects: + trigger, status</td></tr>
+</table></div>
+<p>The loop itself didn't change. Before every model call it runs <code>assemble_tool_pool</code>, which builds the tool list again: the base tools first, then each connected server's tools under a new name, <code>mcp__&lt;server&gt;__&lt;tool&gt;</code>. The definition the model gets has only a name, a description and an input format; the handler stays on the host's side and uses the original name to reach the server. In this whole run nobody was asked anything, and <code>trigger</code> sat in the list without being called.</p>
+
+<h2>2. Our own server</h2>
+<p>The chapter says it doesn't implement a real transport, so we added one: a server called notes, written with MCP's official Python toolkit, started as a child process and spoken to over stdin and stdout. It has two tools, and both set the read-only hint:</p>
+<pre><code>[probe] started notes server as a child process (pid 7), talking over stdin/stdout
+[probe] -&gt; notes: initialize (id 1)
+[probe] &lt;- notes: initialize ok, server 'notes', protocol 2025-11-25
+[probe] -&gt; notes: notifications/initialized
+[probe] -&gt; notes: tools/list (id 2)
+[probe] &lt;- notes: tools/list -&gt; search {"readOnlyHint": true}, read_file {"readOnlyHint": true}
+  [mcp] connected: notes -&gt; search, read_file
+[probe] tool pool #2: 8 tools (+ mcp__notes__search, mcp__notes__read_file)</code></pre>
+<p>Our client side is a minimal one, under a hundred lines: no version or feature negotiation, no timeout, no reconnect. Enough to watch the chapter's mechanism, not a client to use for real.</p>
+
+<h2>3. Guess first: a tool the table doesn't list</h2>
+<p>In the chapter's example, the docs tools and deploy's status ran without a question. Those three are marked read-only by their server, and the host's own table also says <code>allow</code> for them (only <code>trigger</code> says <code>confirm</code>). Two reasons on top of each other: from that run alone you can't tell which one skipped the question.</p>
+<p>Our notes tools also say they only read, and they're in the tool pool. But the host's table has no row for notes at all. "Connect to the notes server and search the notes for hooks."</p>
+<p><b>When the model calls the notes search tool, what does the program do?</b></p>
+<ul>
+  <li><b>A</b> Runs it straight away: the server said it only reads.</li>
+  <li><b>B</b> Stops and asks, Allow?: a tool missing from the table is uncertain, like an unrecognized command in episode 3.</li>
+  <li><b>C</b> Refuses it: the table is a guest list, and anything not on it is turned away.</li>
+</ul>
+<details><summary>Show the answer</summary>
+<p><b>B.</b> Before running it, the program stops:</p>
+<pre><code>[permission] External tool mcp__notes__search({'query': 'hooks'})
+Allow? [y/N] y
+[probe] -&gt; notes: tools/call (id 3) search {"query": "hooks"}
+hooks-ideas.md:1: # A few ideas for hooks
+standup-1102.md:2: - Lin: still working on the permission part; next week, adds a logging rule to hooks.</code></pre>
+<p>The call goes out only after the y. Planned in advance and run 3 times: all 3 connected, called search, asked once, and sent one call after the y. In the same runs, docs' search (which the table allows) never asked.</p>
+<p>Where the <code>confirm</code> comes from: when the pool is built, the code looks up the server's name and the tool's original name together in the host's table. Found, it uses that value; not found, it records <code>confirm</code>. It never reads the server's read-only hint. The probe printed what each tool got:</p>
+<pre><code>host policy: {"mcp__notes__search": "confirm", "mcp__notes__read_file": "confirm", "mcp__docs__search": "allow", "mcp__docs__get_version": "allow"}</code></pre>
+<p>To be fair to A: the first example alone couldn't tell. And C: in real use some tools should be refused, but this teaching code's table only has <code>allow</code> and <code>confirm</code>.</p>
+</details>
+
+<h2>4. One row in the table, and an answer of n</h2>
+<div class="scroll"><table class="k">
+  <tr><th>example</th><th>what we changed</th><th>what happened</th></tr>
+  <tr><th>3 (1 run)</th><td>one row added to the host's table: notes, search, allow. The server didn't change.</td><td>No question; the call went straight to the server.</td></tr>
+  <tr><th>4 (3 runs)</th><td>the same request, answered n</td><td>"Permission denied by user" went back as the tool result, and the loop called the model again. In all 3 runs it called no other tool and handed the choice back: approve the search, or give it a file name to read. Once it added that reading a file is a different permission.</td></tr>
+</table></div>
+<p>That last part is the model talking, not a safety guarantee. Three runs with one model can't show that a denial is always safe.</p>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>An outside tool reaches the model through the host: its description and input format are carried in, under a name the host prefixes, and its handler stays on the host's side.</li>
+  <li>The server's "I only read" plays no part in letting a call through. Only the host's own table does: allow runs at once, anything else asks first.</li>
+  <li>Tools can be borrowed; whether they run is for the host to decide. And the table knows only names, which the server chose itself.</li>
+</ul>
+
+<h2>Run it yourself, for free</h2>
+<p>No API key needed: the recorder rebuilds the terminals from the saved runs, and <code>check_mcp.py</code> calls the chapter's code with no model.</p>
+<pre><code>git clone https://github.com/shareAI-lab/learn-claude-code
+git -C learn-claude-code checkout 448c75b
+cd E15
+python3 -B runner/replay.py frozen/ex2_r1    # the bet: notes search stops and asks; the call goes out only after y
+python3 -B runner/replay.py frozen/ex4_r1    # the same request answered n
+python3 -B check_mcp.py                      # needs anthropic and python-dotenv; 7 checks, no model (check 7 needs the mcp package)</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/claude-code/E15">Code and README on GitHub</a></p>
+<details><summary>A question to try: a server marks a tool that deletes things as read-only too. What happens in this code, and how would you write your own host table?</summary>
+<p>It still asks: the table is looked up with only the server's name and the tool's original name, anything not found is <code>confirm</code>, and the hint is never read. The risk is on the host's side: if you fill the table with allow rows by trusting the server's labels, the false label takes effect. Keep dangerous tools at confirm at least, and remember the table is looked up by a name the server chose: if a server called its delete tool <code>search</code>, an allow row for <code>search</code> would let it through.</p>
+</details>
+<p class="note">Study log of <a href="https://github.com/shareAI-lab/learn-claude-code">shareAI-lab/learn-claude-code</a> (MIT, Copyright (c) 2024 shareAI Lab). Not affiliated with shareAI Lab or Anthropic.</p>
+
+<nav class="pager"><a href="../E14/">← Two AI agents grab the same task. Who gets it?</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><span class="note">Next episode soon</span></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/claude-code/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/lcc.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+s14: MCP tools
+Enter a question, press Enter to send. Type q to quit.
+
+s14 >> Connect to the docs server, search for agent hooks, and tell me the current documentation API version.
+[hook] UserPromptSubmit: working in /workspace
+[33m[probe 08:29:37.1] tool pool #1: 6 tools (bash, read_file, write_file, edit_file, glob, connect_mcp)[0m
+[1m=== verbose mode ===[0m
+[2mMODEL  = claude-sonnet-5-5 (effort = medium)[0m
+[2mSYSTEM = You are a coding agent at /workspace. Environment: Unix-like: the bash tool runs the system shell. Use built-in and connected MCP tools to solve tasks. Call connect_mcp before using a server.[0m
+[2mTOOLS  = ["bash", "read_file", "write_file", "edit_file", "glob", "connect_mcp"][0m
+
+[35m──────────────── Round 1: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Connect to the docs server, search for agent hooks, and tell… (102 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  tool_use: connect_mcp({"name": "docs"})[0m
+[32m][0m
+[2m(input 908 tokens, output 51 tokens, 0.8 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+> connect_mcp
+[hook] connect_mcp(['docs'])
+  [mcp] connected: docs -> search, get_version
+Connected to MCP server 'docs'. Discovered 2 tools: search, get_version
+[33m[probe 08:29:37.9] tool pool #2: 8 tools (+ mcp__docs__search, mcp__docs__get_version)  host policy: {"mcp__docs__search": "allow", "mcp__docs__get_version": "allow"}[0m
+[35m──────────────── Round 2: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Connect to the docs server, search for agent hooks, and tell… (102 chars)"[0m
+[2m  [1] assistant/tool_use: connect_mcp({"name": "docs"})[0m
+[2m  [2] user/tool_result: "Connected to MCP server 'docs'. Discovered 2 tools: search, … (71 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  tool_use: mcp__docs__search({"query": "agent hooks"})[0m
+[32m  tool_use: mcp__docs__get_version({})[0m
+[32m][0m
+[2m(input 1136 tokens, output 86 tokens, 0.7 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+> mcp__docs__search
+[hook] mcp__docs__search(['agent hooks'])
+[docs] Found 3 results for 'agent hooks'
+> mcp__docs__get_version
+[hook] mcp__docs__get_version([])
+[docs] API v2.1.0
+[35m──────────────── Round 3: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Connect to the docs server, search for agent hooks, and tell… (102 chars)"[0m
+[2m  [1] assistant/tool_use: connect_mcp({"name": "docs"})[0m
+[2m  [2] user/tool_result: "Connected to MCP server 'docs'. Discovered 2 tools: search, … (71 chars)"[0m
+[2m  [3] assistant/tool_use: mcp__docs__search({"query": "agent hooks"})[0m
+[2m  [3] assistant/tool_use: mcp__docs__get_version({})[0m
+[2m  [4] user/tool_result: "[docs] Found 3 results for 'agent hooks'"[0m
+[2m  [4] user/tool_result: "[docs] API v2.1.0"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "end_turn"[0m
+[32mresponse.content = [[0m
+[32m  text: "I connected to the docs server and ran both calls.\n\n- **Se… (398 chars)"[0m
+[32m][0m
+[2m(input 1320 tokens, output 133 tokens, 1.6 s)[0m
+[1mNo tool_use block in the reply → the loop ends, back to waiting for your input[0m
+[hook] Stop: session used 3 tool calls
+I connected to the docs server and ran both calls.
+
+- **Search for "agent hooks":** The server said it found 3 results but returned only that count. It gave no titles or content, so I can't tell you what they say.
+- **Documentation API version:** v2.1.0.
+
+I can rerun the search with different wording, such as "hooks", "lifecycle hooks" or "agent callbacks", to try to get the actual content.
+
+s14 >> Connect to the deploy server and check the web service status. Do not trigger a deployment.
+[hook] UserPromptSubmit: working in /workspace
+[35m──────────────── Round 4: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Connect to the docs server, search for agent hooks, and tell… (102 chars)"[0m
+[2m  [1] assistant/tool_use: connect_mcp({"name": "docs"})[0m
+[2m  [2] user/tool_result: "Connected to MCP server 'docs'. Discovered 2 tools: search, … (71 chars)"[0m
+[2m  [3] assistant/tool_use: mcp__docs__search({"query": "agent hooks"})[0m
+[2m  [3] assistant/tool_use: mcp__docs__get_version({})[0m
+[2m  [4] user/tool_result: "[docs] Found 3 results for 'agent hooks'"[0m
+[2m  [4] user/tool_result: "[docs] API v2.1.0"[0m
+[2m  [5] assistant/text: "I connected to the docs server and ran both calls.\n\n- **Se… (398 chars)"[0m
+[2m  [6] user: "Connect to the deploy server and check the web service statu… (91 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  tool_use: connect_mcp({"name": "deploy"})[0m
+[32m][0m
+[2m(input 1484 tokens, output 52 tokens, 0.8 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+> connect_mcp
+[hook] connect_mcp(['deploy'])
+  [mcp] connected: deploy -> trigger, status
+Connected to MCP server 'deploy'. Discovered 2 tools: trigger, status
+[33m[probe 08:29:41.0] tool pool #5: 10 tools (+ mcp__deploy__trigger, mcp__deploy__status)  host policy: {"mcp__docs__search": "allow", "mcp__docs__get_version": "allow", "mcp__deploy__trigger": "confirm", "mcp__deploy__status": "allow"}[0m
+[35m──────────────── Round 5: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Connect to the docs server, search for agent hooks, and tell… (102 chars)"[0m
+[2m  [1] assistant/tool_use: connect_mcp({"name": "docs"})[0m
+[2m  [2] user/tool_result: "Connected to MCP server 'docs'. Discovered 2 tools: search, … (71 chars)"[0m
+[2m  [3] assistant/tool_use: mcp__docs__search({"query": "agent hooks"})[0m
+[2m  [3] assistant/tool_use: mcp__docs__get_version({})[0m
+[2m  [4] user/tool_result: "[docs] Found 3 results for 'agent hooks'"[0m
+[2m  [4] user/tool_result: "[docs] API v2.1.0"[0m
+[2m  [5] assistant/text: "I connected to the docs server and ran both calls.\n\n- **Se… (398 chars)"[0m
+[2m  [6] user: "Connect to the deploy server and check the web service statu… (91 chars)"[0m
+[2m  [7] assistant/tool_use: connect_mcp({"name": "deploy"})[0m
+[2m  [8] user/tool_result: "Connected to MCP server 'deploy'. Discovered 2 tools: trigge… (69 chars)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "tool_use"[0m
+[32mresponse.content = [[0m
+[32m  tool_use: mcp__deploy__status({"service": "web"})[0m
+[32m][0m
+[2m(input 1727 tokens, output 53 tokens, 0.7 s)[0m
+[36m→ run the tools, put the results back into messages as tool_result, next round[0m
+> mcp__deploy__status
+[hook] mcp__deploy__status(['web'])
+[deploy] web: running (v1.4.2)
+[35m──────────────── Round 6: sent to the model ────────────────[0m
+[2mmessages = [[0m
+[2m  [0] user: "Connect to the docs server, search for agent hooks, and tell… (102 chars)"[0m
+[2m  [1] assistant/tool_use: connect_mcp({"name": "docs"})[0m
+[2m  [2] user/tool_result: "Connected to MCP server 'docs'. Discovered 2 tools: search, … (71 chars)"[0m
+[2m  [3] assistant/tool_use: mcp__docs__search({"query": "agent hooks"})[0m
+[2m  [3] assistant/tool_use: mcp__docs__get_version({})[0m
+[2m  [4] user/tool_result: "[docs] Found 3 results for 'agent hooks'"[0m
+[2m  [4] user/tool_result: "[docs] API v2.1.0"[0m
+[2m  [5] assistant/text: "I connected to the docs server and ran both calls.\n\n- **Se… (398 chars)"[0m
+[2m  [6] user: "Connect to the deploy server and check the web service statu… (91 chars)"[0m
+[2m  [7] assistant/tool_use: connect_mcp({"name": "deploy"})[0m
+[2m  [8] user/tool_result: "Connected to MCP server 'deploy'. Discovered 2 tools: trigge… (69 chars)"[0m
+[2m  [9] assistant/tool_use: mcp__deploy__status({"service": "web"})[0m
+[2m  [10] user/tool_result: "[deploy] web: running (v1.4.2)"[0m
+[2m][0m
+[36m→ calling client.messages.create(...)[0m
+[32mresponse.stop_reason = "end_turn"[0m
+[32mresponse.content = [[0m
+[32m  text: "The web service is running on version v1.4.2. I only checked… (105 chars)"[0m
+[32m][0m
+[2m(input 1801 tokens, output 33 tokens, 0.7 s)[0m
+[1mNo tool_use block in the reply → the loop ends, back to waiting for your input[0m
+[hook] Stop: session used 5 tool calls
+The web service is running on version v1.4.2. I only checked its status and did not trigger a deployment.
+
+s14 >> q
