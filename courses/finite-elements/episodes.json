@@ -73,5 +73,10 @@
   "title": "A robot arm in 9 unknowns",
   "lead": "In episode 12 a solid model of a cantilever took 5474 unknowns. Long thin parts, like a robot arm's links, should need far fewer. Here a two-link arm, each link 100 mm, 10 N at the tip, is computed with bar and beam elements: a cross section enters as just two numbers, and each node gets a rotation. Guess which link does most of the sagging, then see how close 9 unknowns come to a solid model with tens of thousands.",
   "video": "https://youtu.be/IaOj2R0u2Ig"
+ },
+ "E15": {
+  "title": "Why does a heated chip bend?",
+  "lead": "A strip of silicon bonded to aluminum, 40 mm long, each layer 1 mm thick, bonded at 25 &deg;C. Heat it to 125 &deg;C: nobody pushes it, nothing holds it, and it bends by itself. Guess where the stress is, then see how close the finite element program gets to a formula from 1925.",
+  "video": "https://youtu.be/gCv0HfU5F6E"
  }
 }

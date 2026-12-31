@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why does a heated chip bend? · Finite Elements from Scratch</title>
+<meta name="description" content="A strip of silicon bonded to aluminum, 40 mm long, each layer 1 mm thick, bonded at 25 &amp;deg;C. Heat it to 125 &amp;deg;C: nobody pushes it, nothing holds it, and it bends by itself. Guess where the stress is, then see how close the finite element program gets to a formula from 1925.">
+<meta property="og:title" content="Why does a heated chip bend?">
+<meta property="og:description" content="A strip of silicon bonded to aluminum, 40 mm long, each layer 1 mm thick, bonded at 25 &amp;deg;C. Heat it to 125 &amp;deg;C: nobody pushes it, nothing holds it, and it bends by itself. Guess where the stress is, then see how close the finite element program gets to a formula from 1925.">
+<meta property="og:image" content="https://i.ytimg.com/vi/gCv0HfU5F6E/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Finite Elements from Scratch</a> · Episode 15</p>
+<h1>Why does a heated chip bend?</h1>
+<p class="lead">A strip of silicon bonded to aluminum, 40 mm long, each layer 1 mm thick, bonded at 25 &deg;C. Heat it to 125 &deg;C: nobody pushes it, nothing holds it, and it bends by itself. Guess where the stress is, then see how close the finite element program gets to a formula from 1925.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/gCv0HfU5F6E" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. Guess first</h2>
+<p>One material lying free and heated evenly only expands, without stress. Now the two-layer strip, also lying free and heated evenly to 125 &deg;C. Aluminum wants to grow 0.092 mm, silicon only 0.0104 mm. Is there stress inside?</p>
+<div data-fea="quiz" data-config='{"answer":"D",
+ "options":[{"id":"A","text":"no stress"},{"id":"B","text":"yes, only at the ends"},{"id":"C","text":"yes, only in the thin layer where the two layers touch"},{"id":"D","text":"yes, throughout both the aluminum and the silicon"}],
+ "explain":{"A":"That holds for one material. Here the layers are bonded, so at the interface both sides move together and neither can grow its own way: aluminum wants more, silicon holds it back.",
+  "B":"The end faces carry no force along the length, so the stress along the length drops to zero there. The ends are special in another way: the interface carries forces that peel and shear the layers.",
+  "C":"Half right: the largest stresses sit next to the interface. But the far sides are stressed too, tens of megapascals.",
+  "D":"In the middle section, bottom to top: aluminum +27.34 and &minus;77.60 MPa, silicon +122.34 and &minus;72.09 MPa. None is zero. On average aluminum is compressed and silicon stretched, &minus;25.13 and +25.13 MPa."},
+ "after":"Those two average forces sit on different lines, one in each layer. Together they make a moment, and with nothing outside to cancel it, the strip bends."}'></div>
+
+<h2>2. Estimate, then look</h2>
+<p>First one aluminum strip, 40 mm long, heated by 100 K but blocked at both ends by walls that do not move. Free, it would grow 0.092 mm, a strain of 0.0023. Young&apos;s modulus is 70000 MPa. What is the stress?</p>
+<div data-fea="quiz" data-config='{"answer":"C",
+ "options":[{"id":"A","text":"0: no load, no stress"},{"id":"B","text":"about &minus;16 MPa"},{"id":"C","text":"about &minus;161 MPa"},{"id":"D","text":"about &minus;1610 MPa"}],
+ "explain":{"A":"Lying free it is zero. Blocked, the walls push it back by the full 0.092 mm.",
+  "B":"Off by ten: 0.0023 &times; 70000 is 161, not 16.",
+  "C":"Pushing it back is a strain of &minus;0.0023; times 70000 MPa that is &minus;161 MPa. For scale, episode 12&apos;s cantilever with 35 N at its tip had 210 MPa at its root, and here there is no load at all.",
+  "D":"Off by ten the other way: the strain is 2.3 thousandths, not 23."},
+ "after":"The strain a material wants by itself is the thermal strain. Stress comes from whatever stops it, walls here, the other layer in the strip."}'></div>
+<p>Back to the free two-layer strip: the program says its ends lift 0.2974 mm, Timoshenko&apos;s bimetal formula 0.2986 mm. How close it gets depends on the mesh:</p>
+<div class="widget">
+<svg viewBox="0 0 480 340" role="img" aria-label="Lift of the two-layer strip from the program divided by the bimetal formula, on four meshes: 0.812 with 0.5 mm squares, 0.945 with 0.25 mm, 0.985 with 0.125 mm, 0.996 with 0.0625 mm"><line x1="70" y1="288" x2="440" y2="288" stroke="var(--muted)"/><line x1="70" y1="40" x2="70" y2="288" stroke="var(--muted)"/><text x="100.0" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">0.5</text><text x="203.3" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">0.25</text><text x="306.7" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">0.125</text><text x="410.0" y="306" text-anchor="middle" font-size="15" fill="var(--muted)">0.0625</text><line x1="70" y1="267.3" x2="440" y2="267.3" stroke="var(--line)"/><text x="64" y="271.3" text-anchor="end" font-size="15" fill="var(--muted)">0.80</text><line x1="70" y1="215.7" x2="440" y2="215.7" stroke="var(--line)"/><text x="64" y="219.7" text-anchor="end" font-size="15" fill="var(--muted)">0.85</text><line x1="70" y1="164.0" x2="440" y2="164.0" stroke="var(--line)"/><text x="64" y="168.0" text-anchor="end" font-size="15" fill="var(--muted)">0.90</text><line x1="70" y1="112.3" x2="440" y2="112.3" stroke="var(--line)"/><text x="64" y="116.3" text-anchor="end" font-size="15" fill="var(--muted)">0.95</text><line x1="70" y1="60.7" x2="440" y2="60.7" stroke="var(--line)"/><text x="64" y="64.7" text-anchor="end" font-size="15" fill="var(--muted)">1.00</text><text x="255.0" y="332" text-anchor="middle" font-size="15" fill="var(--muted)">square size of the mesh (mm)</text><text x="74" y="28" font-size="15" fill="var(--muted)">lift, program / formula</text><line x1="70" y1="60.7" x2="440" y2="60.7" stroke="var(--s2)" stroke-dasharray="6 5"/><text x="78" y="52.7" font-size="15" fill="var(--s2)">bimetal formula: 0.2986 mm</text><polyline points="100.0,254.9 203.3,117.5 306.7,76.2 410.0,64.8" fill="none" stroke="var(--accent)" stroke-width="2.5"/><circle cx="100.0" cy="254.9" r="4.5" fill="var(--accent)"/><text x="109.0" y="272.9" text-anchor="start" font-size="16" fill="var(--accent)">0.812</text><circle cx="203.3" cy="117.5" r="4.5" fill="var(--accent)"/><text x="212.3" y="135.5" text-anchor="start" font-size="16" fill="var(--accent)">0.945</text><circle cx="306.7" cy="76.2" r="4.5" fill="var(--accent)"/><text x="315.7" y="94.2" text-anchor="start" font-size="16" fill="var(--accent)">0.985</text><circle cx="410.0" cy="64.8" r="4.5" fill="var(--accent)"/><text x="410.0" y="86.8" text-anchor="end" font-size="16" fill="var(--accent)">0.996</text></svg></div>
+<p>Program&apos;s lift divided by the formula&apos;s, on four meshes from the run. The coarsest mesh has only 4 cells through the thickness, and linear triangles are too stiff in bending (episode 12). Each halving cuts the gap to about a quarter; the finest is within 1 %.</p>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>Heating alone makes no stress; stopping the growth does. Blocked at both ends, 100 K gives &minus;161 MPa in aluminum. In the program, the big table K does not change; only the right-hand side gets the thermal strain forces.</li>
+  <li>Two bonded layers block each other, so a free strip is stressed throughout. The pair of average forces sits off one line, makes a moment, and bends the strip: 0.2974 mm against the formula&apos;s 0.2986.</li>
+  <li>Power the middle 8 mm of the silicon with 1 W: the heat program gives 120.61 to 132.1 &deg;C, the deformation program then gives a lift of 0.3040 mm, 2 % more than at a uniform 125 &deg;C. Temperature first, then deformation, with no effect back: one-way coupling.</li>
+</ul>
+
+<h2>Run it yourself</h2>
+<p>One script prints five parts: free expansion, one triangle&apos;s thermal strain forces, an aluminum strip free and blocked, the two-layer strip against the formula on four meshes, and the powered strip. The temperature half reuses episodes 6 and 7, the deformation half episode 11, so keep the episode folders side by side.</p>
+<pre><code>python3 thermal_e15.py                 # all five parts, about 20 seconds
+python3 thermal_e15.py --part strip    # the two-layer strip against the bimetal formula
+python3 thermal_e15.py --part strip --t-ref 125 --t-hot 25   # the exercise below</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/finite-elements/E15">Code and README on GitHub</a></p>
+<details><summary>Exercise: bond the layers at 125 &deg;C and cool them to 25 &deg;C, as many real packages are made hot. Guess first: which way does it curl, by how much, and is the aluminum stretched or compressed?</summary>
+<p>The ends bend down 0.2974 mm, so the middle arches up: the same size as when heated, the other way. Over the middle part aluminum averages +25.13 MPa (stretched) and silicon &minus;25.13 MPa (compressed). Cooling, aluminum wants to shrink more, and the silicon holds it back.</p>
+</details>
+
+<nav class="pager"><a href="../E14/">← A robot arm in 9 unknowns</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><a href="../S1/">Nonlinear FEM: is one solve still enough? →</a></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/finite-elements/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/fea.js"></script>
+</body>
+</html>
