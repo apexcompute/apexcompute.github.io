@@ -1,0 +1,2 @@
+- [answer style](answer-style.md) - The user wants the conclusion first, then the details.
+- [notes_app project overview](notes_app-project-overview.md) - Basic facts about the notes_app project and its scripts

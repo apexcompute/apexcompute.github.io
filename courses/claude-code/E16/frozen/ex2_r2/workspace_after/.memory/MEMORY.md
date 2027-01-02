@@ -1,0 +1,2 @@
+- [answer style](answer-style.md) - The user wants the conclusion first, then the details.
+- [notes_app project overview and commands](notes_app-project-overview-and-commands.md) - What notes_app is, how it stores data, and the main commands, as described in README.md

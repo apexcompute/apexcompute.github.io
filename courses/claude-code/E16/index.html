@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nobody typed, but the AI agent ran two more turns · Learn Claude Code</title>
+<meta name="description" content="Chapter 15 of learn-claude-code adds no new mechanism. It puts the earlier ones (tools and permissions, hooks, todos, memory, compaction, background tasks, scheduled jobs, teams, MCP) back into one loop. Here is what that loop does with messages nobody typed: which turn takes them in, which thread runs them, and why the same bash tool asks &quot;Allow?&quot; in one turn and is refused without a question in the next.">
+<meta property="og:title" content="Nobody typed, but the AI agent ran two more turns">
+<meta property="og:description" content="Chapter 15 of learn-claude-code adds no new mechanism. It puts the earlier ones (tools and permissions, hooks, todos, memory, compaction, background tasks, scheduled jobs, teams, MCP) back into one loop. Here is what that loop does with messages nobody typed: which turn takes them in, which thread runs them, and why the same bash tool asks &quot;Allow?&quot; in one turn and is refused without a question in the next.">
+<meta property="og:image" content="https://i.ytimg.com/vi/TscRSyIrKxY/maxresdefault.jpg">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../../">ApexCompute</a>
+  <nav><a href="../../../courses/">Courses</a><a href="../../../privacy.html">Privacy</a></nav>
+</header>
+<main class="episode">
+<p class="kicker"><a href="../">Learn Claude Code</a> · Episode 16</p>
+<h1>Nobody typed, but the AI agent ran two more turns</h1>
+<p class="lead">Chapter 15 of learn-claude-code adds no new mechanism. It puts the earlier ones (tools and permissions, hooks, todos, memory, compaction, background tasks, scheduled jobs, teams, MCP) back into one loop. Here is what that loop does with messages nobody typed: which turn takes them in, which thread runs them, and why the same bash tool asks "Allow?" in one turn and is refused without a question in the next.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/TscRSyIrKxY" title="Watch the episode" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+
+<h2>1. One line, three jobs, three turns</h2>
+<p>The person types one line: run the tests in the background, read the README, and in 2 minutes run a check. The first turn sends three tool calls. The bash call for the tests stops and asks; the script answers y:</p>
+<pre><code>Allow? [y/N] y</code></pre>
+<p>Then nobody types again. The timeline of the first run (times from the probe):</p>
+<div class="scroll"><table class="k">
+  <tr><th>time</th><th>what happened</th></tr>
+  <tr><th>13:19:04.7</th><td>the person types the line</td></tr>
+  <tr><th>13:19:14.7</th><td>turn 1 ends</td></tr>
+  <tr><th>13:19:33.3</th><td>the background tests finish, about 25 seconds after they started; no turn is running</td></tr>
+  <tr><th>13:19:33.8</th><td>a turn starts by itself: "nobody typed; a background task finished"</td></tr>
+  <tr><th>13:21:00.9</th><td>the scheduled check comes due; no turn is running</td></tr>
+  <tr><th>13:21:01.0</th><td>another turn starts by itself, its first new message beginning with [Scheduled]</td></tr>
+</table></div>
+<p>In both of those turns the model wants bash, and both times the answer comes back at once, without a question:</p>
+<pre><code>Permission denied: interactive shell approval is unavailable during an asynchronous turn</code></pre>
+<p>This example was planned in advance and run 3 times. All 3 went the same way: the job came due with no turn running, it was taken into a turn the async event loop started, and the check was refused and never ran.</p>
+
+<h2>2. Guess first: the job comes due in the middle of a turn</h2>
+<p>The second example adds one step. 40 seconds before the job is due, the person types again: run the build script directly, not in the background; it takes over forty seconds. The build asks, gets a y, and starts. When the job comes due, the build is still running and the person's turn hasn't ended. (We picked that moment on purpose, so this is what happens with this timing.)</p>
+<p><b>What happens to the check?</b></p>
+<ul>
+  <li><b>A</b> It waits until the person's turn ends; then a new turn starts for it, and bash is refused as before.</li>
+  <li><b>B</b> As soon as the build finishes, before the next model call, it is taken into the person's turn, and the permission hook stops and asks, Allow?</li>
+  <li><b>C</b> It is taken into the person's turn, but it came from a scheduled job, so it is refused anyway.</li>
+</ul>
+<details><summary>Show the answer</summary>
+<p><b>B.</b> The scheduler thread doesn't need the agent's lock, so it queued the job while the build ran. About 6 seconds later the build printed <code>build ok</code>, and at the top of the next round the person's own turn took the job in. The last three messages of that call were:</p>
+<pre><code>[10] user/tool_result: "build ok: dist/notes.py (45 s)"
+[11] user: "[Scheduled] Run python3 check.py and tell me the result ..."
+[12] user: "&lt;reminder&gt;Update your todos.&lt;/reminder&gt;"</code></pre>
+<p>The model called bash, the terminal asked <code>Allow?</code>, the script answered y, and the check ran. In all 3 runs: taken in 6.4 to 7.1 seconds after it was due, on the main thread, asked, and ran.</p>
+<p>Why? At the top of the agent loop, inside <code>while True</code>, every round first takes jobs from the scheduled queue, then background notices, then the todo reminder, then compaction, memory selection and the tool pool, and only then calls the model. So a waiting message is taken in at the top of the next round, by whichever turn is running. Once it's in, it runs on that turn's thread. And the permission hook, after checking the command is text and not on the deny list, asks only one more thing: is this the main thread? If not, it refuses at once. It doesn't look at where the request came from.</p>
+<p>A is what episode 12's code did: there, the queue was read once per turn, outside the loop. C reads the refusal's words, "asynchronous turn", as being about where the request came from; the code checks the thread.</p>
+</details>
+
+<h2>3. Put together: 20 calls, and a missing result</h2>
+<div class="scroll"><table class="k">
+  <tr><th>first run of example 1</th><th>calls</th></tr>
+  <tr><th>main loop (with tools)</th><td>7</td></tr>
+  <tr><th>memory selection (no tools)</th><td>10</td></tr>
+  <tr><th>memory extraction (no tools)</th><td>3</td></tr>
+  <tr><th>all</th><td>20</td></tr>
+</table></div>
+<p>Memory selection now sits inside the loop, so every round adds one. Across the 6 runs there were 16 to 24 calls, 5 to 9 of them main-loop calls.</p>
+<p>And a result went missing. In 5 of the 6 runs the model sent the test output into a file in <code>/tmp</code>, so the background notice said only <code>(no output)</code>. In the asynchronous turn its bash read of that file was refused, and the file tool can't read outside the work folder. In 4 of those 5 runs the model finally said the tests didn't run; in 3 of those 4 the command had run for about 25 seconds and completed with exit code 0. In the one run without a file, the notice carried the output and the model reported 3 tests passed. We didn't register this in advance; it is only what these 6 runs showed.</p>
+
+<h2>What this episode shows</h2>
+<ul>
+  <li>Due jobs and finished background tasks wait in line and are taken in at the top of a round: into the person's turn if it comes back to the top in time, otherwise into a turn the program starts by itself.</li>
+  <li>The turn decides the thread, and the permission hook asks a person only on the main thread. It doesn't look at where a request came from.</li>
+  <li>Each mechanism is unchanged; what comes first, which turn takes a message in and which thread runs it are only settled once they are put together.</li>
+</ul>
+
+<h2>Run it yourself, for free</h2>
+<p>No API key needed: the recorder rebuilds every terminal from the saved runs.</p>
+<pre><code>git clone https://github.com/shareAI-lab/learn-claude-code
+git -C learn-claude-code checkout 448c75b
+cd E16
+python3 runner/replay.py frozen/ex1_r1     # turn 1, then two turns nobody typed, both refused
+python3 runner/replay.py frozen/ex2_r2     # the job comes due during the build: taken into that turn, Allow? y
+grep '"ev": "turn_begin"' frozen/ex1_r1/harness.jsonl      # why each of the three turns started</code></pre>
+<p><a class="button" href="https://github.com/apexcompute/apexcompute.github.io/tree/main/courses/claude-code/E16">Code and README on GitHub</a></p>
+<details><summary>A question to try: you want the scheduled check to run even when nobody is there. What would you change, and which step then has no person confirming it?</summary>
+<p>One direction: let the permission hook look up a rule for scheduled jobs (an allow list of exact commands, say) instead of refusing every bash call off the main thread. Then the check runs unattended, and nobody confirms that command at the moment it runs: whoever wrote the rule decided in advance. A second thing to think about: in example 2 the check got through because the person answered y, but it wasn't something the person asked for in that turn. Can you tell from the Allow row where it came from?</p>
+</details>
+<p class="note">Study log of <a href="https://github.com/shareAI-lab/learn-claude-code">shareAI-lab/learn-claude-code</a> (MIT, Copyright (c) 2024 shareAI Lab). Not affiliated with shareAI Lab or Anthropic.</p>
+
+<nav class="pager"><a href="../E15/">← MCP: the tool says read-only. Does the agent ask?</a><a class="button sub" href="https://www.youtube.com/@apexcompute372?sub_confirmation=1">Subscribe on YouTube</a><span class="note">Next episode soon</span></nav>
+<p class="note">Code license: <a href="https://github.com/apexcompute/apexcompute.github.io/blob/main/courses/claude-code/NOTICE.md">NOTICE.md</a>.</p>
+</main>
+<footer>
+  <p>© 2026 ApexCompute · <a href="../../../privacy.html">Privacy</a></p>
+</footer>
+<script src="../../../assets/lcc.js"></script>
+</body>
+</html>

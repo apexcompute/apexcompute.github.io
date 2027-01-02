@@ -73,5 +73,10 @@
   "title": "MCP: the tool says read-only. Does the agent ask?",
   "lead": "We attached a small MCP server of our own to chapter 14's code, without changing a character of it. The model's tool list went from 6 tools to 8, and both new tools told the agent \"I only read\". How did tools from another process get into the list, and does the program around the model believe what they say about themselves? Here are the real runs, a bet, and what one row in a table changes.",
   "video": "https://youtu.be/H8Ib3q7Nt4Y"
+ },
+ "E16": {
+  "title": "Nobody typed, but the AI agent ran two more turns",
+  "lead": "Chapter 15 of learn-claude-code adds no new mechanism. It puts the earlier ones (tools and permissions, hooks, todos, memory, compaction, background tasks, scheduled jobs, teams, MCP) back into one loop. Here is what that loop does with messages nobody typed: which turn takes them in, which thread runs them, and why the same bash tool asks \"Allow?\" in one turn and is refused without a question in the next.",
+  "video": "https://youtu.be/TscRSyIrKxY"
  }
 }

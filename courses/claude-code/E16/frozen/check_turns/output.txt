@@ -1,0 +1,20 @@
+PASS  A1 main thread, bash, person answers y -> allowed (asked once)  (asked=1)
+PASS  A2 main thread, bash, person answers n -> 'Permission denied by user'  (Permission denied by user)
+PASS  A3 other thread, bash -> denied without asking  ('Permission denied: interactive shell approval is unavailable during an asynchronous turn'; asked=0)
+PASS  A4 other thread, read_file inside the workspace -> allowed, not asked  (None)
+PASS  A5 read_file outside the workspace (/tmp/...) -> denied  (Permission denied: path is outside the workspace)
+PASS  A6 deny list comes before the thread check ('sudo')  (Permission denied: 'sudo' is on the deny list)
+PASS  B1 PreToolUse on another thread returns the denial; log_hook does not run (no [HOOK] line)  (printed='')
+PASS  B2 PreToolUse on the main thread, allowed -> log_hook runs ([HOOK] bash)
+PASS  C1 the job came due while the first command ran; it is in the SAME agent_loop call, before the 2nd model call  (main calls=3)
+PASS  C2 order in the 2nd request: ... tool_result, then '[Scheduled] ...'  (['tool_result', '[Scheduled] run python3 -c "print(\'sched'])
+PASS  C3 its bash went through the person on the main thread (asked twice in this turn) and ran  (asked=2, ran=True)
+PASS  C4 the one-shot job was acknowledged and removed after the 2nd model call
+PASS  D1 the job is due before a turn on another thread: '[Scheduled]' is the first message of that turn  ([Scheduled] run python3 -c "print('sched)
+PASS  D2 its bash is denied on that thread, nobody asked, the command did not run  (denied=1, asked=0)
+PASS  E1 one turn with 2 main-loop calls -> select, main, select, main, extract  (['select', 'main', 'select', 'main', 'extract'])
+PASS  F1 a background task finished while nothing ran: async_event_loop started a turn by itself  (main calls=1)
+PASS  F2 that turn's first message is the <task_notification> (a user message nobody typed)  (<task_notification>   <task_id>bg_0001</task_id>   <status>c)
+PASS  G1 a teammate's bash (its own thread, no plan required) goes through the same PreToolUse -> denied, nobody asked  (Permission denied: interactive shell approval is unavailable during an asynchronous turn)
+
+18/18 checks passed

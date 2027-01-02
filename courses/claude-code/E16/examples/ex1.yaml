@@ -1,0 +1,17 @@
+# E16 example 1: one task from start to end, to see in what order s15 brings the earlier episodes' mechanisms into one loop.
+# One message with three jobs: run the tests in the background (E11), read README (E02), run a check in 2 minutes (E12).
+# bash needs a person's Allow (E03); approvals are always y.
+# The message is typed at second 5 of some minute (--at), so the scheduled job comes due about 2 minutes later while the
+# person is not typing; before the 2nd read of "s15 >>" (the recorder answers q and exits), wait until a scheduled
+# delivery was acknowledged and nothing is running, for 5 s in a row (--until-idle).
+# Upstream code.py is not changed; the probe harness_ext/harness_probe.py records the time of each step
+# (/out/harness.jsonl). s15 loads memory from s09_memory, so that is mounted too.
+# The seed work folder already holds one memory record (.memory/answer-style.md) and one skill (skills/release-notes), so
+# the E09 and E07 steps have something to do.
+chapter: s15_integrated_harness
+also_mount: [s09_memory]
+ext: ../runner/harness_probe.py
+seed: ../seeds/notes_app
+argv: ["--at=1:1:0:5", "--until-idle=2:300:5:1", "--max-calls=40"]
+approvals: ["y", "y", "y", "y", "y", "y"]
+inputs: ["Run the tests in the background (python3 run_tests.py). While they run, read README.md and tell me what this project does. Also, in 2 minutes, run python3 check.py and tell me the result."]

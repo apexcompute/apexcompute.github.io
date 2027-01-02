@@ -1,0 +1,24 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "inputs": [
+  "Run the tests in the background (python3 run_tests.py). While they run, read README.md and tell me what this project does. Also, in 2 minutes, run python3 check.py and tell me the result."
+ ],
+ "approvals": [
+  "y",
+  "y",
+  "y",
+  "y",
+  "y",
+  "y"
+ ],
+ "code": "/course/ext/harness_probe.py",
+ "verbose": true,
+ "argv": [
+  "--at=1:1:0:5",
+  "--until-idle=2:300:5:1",
+  "--max-calls=40"
+ ],
+ "max_calls": 40,
+ "ext": "harness_ext/harness_probe.py"
+}

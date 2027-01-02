@@ -1,0 +1,63 @@
+{"ev": "start", "memory_records": ["answer-style.md"], "skills": ["release-notes"], "t": 1795008074.005, "clock": "2026-11-18T13:21:14.004", "thread": "main"}
+{"ev": "memory_select", "records": 1, "model_call": false, "picked": [], "t": 1795008074.006, "clock": "2026-11-18T13:21:14.006", "thread": "main"}
+{"ev": "wait_begin", "k": 1, "mode": "at", "minute_mod": 1, "minute_rem": 0, "second": 5.0, "t": 1795008074.007, "clock": "2026-11-18T13:21:14.006", "thread": "main"}
+{"ev": "wait_end", "k": 1, "waited": 50.7, "t": 1795008124.701, "clock": "2026-11-18T13:22:04.700", "thread": "main"}
+{"ev": "hook", "event": "UserPromptSubmit", "tool": null, "result": null, "t": 1795008124.701, "clock": "2026-11-18T13:22:04.701", "thread": "main"}
+{"ev": "turn_begin", "why": "user typed a line", "messages": 1, "t": 1795008124.701, "clock": "2026-11-18T13:22:04.701", "thread": "main"}
+{"ev": "memory_select", "records": 1, "model_call": true, "picked": ["answer-style.md"], "t": 1795008125.935, "clock": "2026-11-18T13:22:05.935", "thread": "main"}
+{"ev": "round", "round": 1, "messages": 1, "compact": [1, 1, 220, 220], "tools": 26, "mcp_tools": [], "memory_in_system": true, "todo_reminder": false, "model": "claude-sonnet-5-5", "t": 1795008125.935, "clock": "2026-11-18T13:22:05.935", "thread": "main"}
+{"ev": "hook", "event": "PreToolUse", "tool": "bash", "result": null, "input": {"command": "python3 run_tests.py > /tmp/tests.log 2>&1 &", "run_in_background": true}, "t": 1795008128.273, "clock": "2026-11-18T13:22:08.273", "thread": "main"}
+{"ev": "bg_start", "bg": "bg_0001", "command": "python3 run_tests.py > /tmp/tests.log 2>&1 &", "t": 1795008128.274, "clock": "2026-11-18T13:22:08.273", "thread": "main"}
+{"ev": "hook", "event": "PreToolUse", "tool": "read_file", "result": null, "input": {"path": "README.md"}, "t": 1795008128.274, "clock": "2026-11-18T13:22:08.274", "thread": "main"}
+{"ev": "hook", "event": "PostToolUse", "tool": "read_file", "result": null, "t": 1795008128.274, "clock": "2026-11-18T13:22:08.274", "thread": "main"}
+{"ev": "hook", "event": "PreToolUse", "tool": "schedule_cron", "result": null, "input": {"cron": "24 13 18 11 *", "prompt": "Run python3 check.py and tell me the result (conclusion first).", "recurring": false}, "t": 1795008128.274, "clock": "2026-11-18T13:22:08.274", "thread": "main"}
+{"ev": "cron_scheduled", "job": "cron_468560", "cron": "24 13 18 11 *", "prompt": "Run python3 check.py and tell me the result (conclusion first).", "recurring": false, "durable": true, "next_due": "2026-11-18 13:24:00", "t": 1795008128.275, "clock": "2026-11-18T13:22:08.274", "thread": "main"}
+{"ev": "hook", "event": "PostToolUse", "tool": "schedule_cron", "result": null, "t": 1795008128.275, "clock": "2026-11-18T13:22:08.274", "thread": "main"}
+{"ev": "hook", "event": "PostToolUse", "tool": "bash", "result": null, "t": 1795008128.376, "clock": "2026-11-18T13:22:08.375", "thread": "Thread-3 (worker)"}
+{"ev": "bg_done", "bg": "bg_0001", "status": "completed", "turn_running": true, "t": 1795008128.455, "clock": "2026-11-18T13:22:08.454", "thread": "probe-bg-watch"}
+{"ev": "memory_select", "records": 1, "model_call": true, "picked": ["answer-style.md"], "t": 1795008129.475, "clock": "2026-11-18T13:22:09.475", "thread": "main"}
+{"ev": "round", "round": 2, "messages": 3, "compact": [3, 3, 1853, 1853], "tools": 26, "mcp_tools": [], "memory_in_system": true, "todo_reminder": false, "model": "claude-sonnet-5-5", "t": 1795008129.476, "clock": "2026-11-18T13:22:09.476", "thread": "main"}
+{"ev": "hook", "event": "Stop", "tool": null, "result": null, "t": 1795008131.305, "clock": "2026-11-18T13:22:11.304", "thread": "main"}
+{"ev": "memory_extract_begin", "t": 1795008131.305, "clock": "2026-11-18T13:22:11.304", "thread": "main"}
+{"ev": "memory_extract", "stored": 0, "t": 1795008134.411, "clock": "2026-11-18T13:22:14.410", "thread": "main"}
+{"ev": "turn_end", "rounds": 2, "messages": 4, "t": 1795008134.411, "clock": "2026-11-18T13:22:14.411", "thread": "main"}
+{"ev": "memory_select", "records": 1, "model_call": true, "picked": ["answer-style.md"], "t": 1795008135.408, "clock": "2026-11-18T13:22:15.407", "thread": "main"}
+{"ev": "wait_begin", "k": 2, "mode": "before-due", "lead": 40.0, "cap": 300.0, "due": "2026-11-18 13:24:00", "t": 1795008135.408, "clock": "2026-11-18T13:22:15.408", "thread": "main"}
+{"ev": "turn_begin", "why": "nobody typed; a background task finished", "messages": 4, "t": 1795008135.409, "clock": "2026-11-18T13:22:15.408", "thread": "async"}
+{"ev": "bg_delivered", "n": 1, "where": "appended as its own user message at the top of a round", "round": 0, "t": 1795008135.409, "clock": "2026-11-18T13:22:15.408", "thread": "async"}
+{"ev": "memory_select", "records": 1, "model_call": true, "picked": ["answer-style.md"], "t": 1795008136.072, "clock": "2026-11-18T13:22:16.071", "thread": "async"}
+{"ev": "round", "round": 1, "messages": 5, "compact": [5, 5, 2887, 2887], "tools": 26, "mcp_tools": [], "memory_in_system": true, "todo_reminder": false, "model": "claude-sonnet-5-5", "t": 1795008136.072, "clock": "2026-11-18T13:22:16.072", "thread": "async"}
+{"ev": "hook", "event": "PreToolUse", "tool": "bash", "result": "Permission denied: interactive shell approval is unavailable during an asynchronous turn", "input": {"command": "cat /tmp/tests.log; pgrep -f run_tests.py"}, "t": 1795008136.903, "clock": "2026-11-18T13:22:16.902", "thread": "async"}
+{"ev": "memory_select", "records": 1, "model_call": true, "picked": ["answer-style.md"], "t": 1795008137.616, "clock": "2026-11-18T13:22:17.616", "thread": "async"}
+{"ev": "round", "round": 2, "messages": 7, "compact": [7, 7, 3333, 3333], "tools": 26, "mcp_tools": [], "memory_in_system": true, "todo_reminder": false, "model": "claude-sonnet-5-5", "t": 1795008137.616, "clock": "2026-11-18T13:22:17.616", "thread": "async"}
+{"ev": "hook", "event": "Stop", "tool": null, "result": null, "t": 1795008140.129, "clock": "2026-11-18T13:22:20.129", "thread": "async"}
+{"ev": "memory_extract_begin", "t": 1795008140.129, "clock": "2026-11-18T13:22:20.129", "thread": "async"}
+{"ev": "memory_extract", "stored": 0, "t": 1795008140.725, "clock": "2026-11-18T13:22:20.725", "thread": "async"}
+{"ev": "turn_end", "rounds": 2, "messages": 8, "t": 1795008140.725, "clock": "2026-11-18T13:22:20.725", "thread": "async"}
+{"ev": "memory_select", "records": 1, "model_call": true, "picked": ["answer-style.md"], "t": 1795008141.397, "clock": "2026-11-18T13:22:21.397", "thread": "async"}
+{"ev": "wait_end", "k": 2, "waited": 64.7, "seconds_before_due": 39.9, "t": 1795008200.086, "clock": "2026-11-18T13:23:20.086", "thread": "main"}
+{"ev": "hook", "event": "UserPromptSubmit", "tool": null, "result": null, "t": 1795008200.087, "clock": "2026-11-18T13:23:20.087", "thread": "main"}
+{"ev": "turn_begin", "why": "user typed a line", "messages": 9, "t": 1795008200.087, "clock": "2026-11-18T13:23:20.087", "thread": "main"}
+{"ev": "memory_select", "records": 1, "model_call": true, "picked": ["answer-style.md"], "t": 1795008201.369, "clock": "2026-11-18T13:23:21.369", "thread": "main"}
+{"ev": "round", "round": 1, "messages": 9, "compact": [9, 9, 5326, 5326], "tools": 26, "mcp_tools": [], "memory_in_system": true, "todo_reminder": false, "model": "claude-sonnet-5-5", "t": 1795008201.37, "clock": "2026-11-18T13:23:21.369", "thread": "main"}
+{"ev": "hook", "event": "PreToolUse", "tool": "bash", "result": null, "input": {"command": "python3 build.py"}, "t": 1795008202.082, "clock": "2026-11-18T13:23:22.082", "thread": "main"}
+{"ev": "cron_due", "job": "cron_468560", "turn_running": true, "t": 1795008240.045, "clock": "2026-11-18T13:24:00.045", "thread": "Thread-1 (cron_scheduler_loop)"}
+{"ev": "hook", "event": "PostToolUse", "tool": "bash", "result": null, "t": 1795008247.131, "clock": "2026-11-18T13:24:07.130", "thread": "main"}
+{"ev": "cron_taken", "jobs": ["cron_468560"], "after_model_calls_in_turn": 1, "waited": {"cron_468560": 7.09}, "t": 1795008247.131, "clock": "2026-11-18T13:24:07.131", "thread": "main"}
+{"ev": "memory_select", "records": 1, "model_call": true, "picked": ["answer-style.md"], "t": 1795008248.68, "clock": "2026-11-18T13:24:08.680", "thread": "main"}
+{"ev": "round", "round": 2, "messages": 13, "compact": [13, 13, 5869, 5869], "tools": 26, "mcp_tools": [], "memory_in_system": true, "todo_reminder": true, "model": "claude-sonnet-5-5", "t": 1795008248.681, "clock": "2026-11-18T13:24:08.680", "thread": "main"}
+{"ev": "cron_acked", "jobs": ["cron_468560"], "t": 1795008249.969, "clock": "2026-11-18T13:24:09.969", "thread": "main"}
+{"ev": "hook", "event": "PreToolUse", "tool": "bash", "result": null, "input": {"command": "python3 check.py"}, "t": 1795008249.969, "clock": "2026-11-18T13:24:09.969", "thread": "main"}
+{"ev": "hook", "event": "PostToolUse", "tool": "bash", "result": null, "t": 1795008249.994, "clock": "2026-11-18T13:24:09.993", "thread": "main"}
+{"ev": "hook", "event": "PreToolUse", "tool": "todo_write", "result": null, "input": {"todos": [{"content": "Run tests in background", "status": "completed"}, {"content": "Read README and summarize", "status": "completed"}, {"content": "Run build.py", "status": "completed"}, {"content": "Run scheduled check.py", "status": "completed"}]}, "t": 1795008249.994, "clock": "2026-11-18T13:24:09.993", "thread": "main"}
+{"ev": "hook", "event": "PostToolUse", "tool": "todo_write", "result": null, "t": 1795008249.994, "clock": "2026-11-18T13:24:09.993", "thread": "main"}
+{"ev": "memory_select", "records": 1, "model_call": true, "picked": ["answer-style.md"], "t": 1795008251.331, "clock": "2026-11-18T13:24:11.330", "thread": "main"}
+{"ev": "round", "round": 3, "messages": 15, "compact": [15, 15, 6752, 6752], "tools": 26, "mcp_tools": [], "memory_in_system": true, "todo_reminder": false, "model": "claude-sonnet-5-5", "t": 1795008251.331, "clock": "2026-11-18T13:24:11.331", "thread": "main"}
+{"ev": "hook", "event": "Stop", "tool": null, "result": null, "t": 1795008252.899, "clock": "2026-11-18T13:24:12.899", "thread": "main"}
+{"ev": "memory_extract_begin", "t": 1795008252.9, "clock": "2026-11-18T13:24:12.899", "thread": "main"}
+{"ev": "memory_extract", "stored": 0, "t": 1795008253.542, "clock": "2026-11-18T13:24:13.541", "thread": "main"}
+{"ev": "turn_end", "rounds": 3, "messages": 16, "t": 1795008253.542, "clock": "2026-11-18T13:24:13.541", "thread": "main"}
+{"ev": "memory_select", "records": 1, "model_call": true, "picked": ["answer-style.md"], "t": 1795008254.786, "clock": "2026-11-18T13:24:14.786", "thread": "main"}
+{"ev": "wait_begin", "k": 3, "mode": "until-idle", "cap": 300.0, "settle": 5.0, "need_acks": 1, "t": 1795008254.787, "clock": "2026-11-18T13:24:14.786", "thread": "main"}
+{"ev": "wait_end", "k": 3, "waited": 5.0, "reached": true, "t": 1795008259.791, "clock": "2026-11-18T13:24:19.791", "thread": "main"}
+{"ev": "exit", "jobs": [], "queue": [], "background": {}, "model_calls": 20, "t": 1795008259.799, "clock": "2026-11-18T13:24:19.798", "thread": "main"}

@@ -1,0 +1,1 @@
+- [answer style](answer-style.md) - The user wants the conclusion first, then the details.
